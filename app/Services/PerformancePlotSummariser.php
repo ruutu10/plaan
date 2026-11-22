@@ -64,16 +64,18 @@ class PerformancePlotSummariser
         // A shared evening is one video of every act, so the summary is of all
         // of them, and no single act's group or title speaks for the night.
         if ($acts->count() > 1) {
+            $details = ['Formaat: '.$performance->format->name, 'Kuupäev: '.$performance->startDate()];
+
+            if (filled($performance->format->description)) {
+                $details[] = "Formaadi kirjeldus:\n".$performance->format->description;
+            }
+
             return $this->summariseNight(
-                array_values(array_filter([
-                    'Formaat: '.$performance->format->name,
-                    'Kuupäev: '.$performance->startDate(),
-                    filled($performance->format->description) ? "Formaadi kirjeldus:\n".$performance->format->description : null,
-                ])),
+                $details,
                 array_values($acts->flatMap(fn (Performance $act) => $act->onStage->pluck('name'))->unique()->sort()->all()),
                 $srt,
                 ['performance_id' => $performance->getKey(), 'acts' => $acts->count()],
-                $acts->map(fn (Performance $act): string => self::describeAct($act))->values()->all(),
+                array_values($acts->map(fn (Performance $act): string => self::describeAct($act))->all()),
             );
         }
 
