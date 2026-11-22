@@ -20,6 +20,7 @@ Kasutaja sõnum koosneb jaotistest:
 
 - `# Etendus` — formaadi nimi, kuupäev, esinev tiim ja formaadi kirjeldus.
 - `# Laval` — esinejate nimed. Kasuta neid, et ära tunda valesti kuuldud nimesid tekstis. Nimekiri on sageli poolik: ära järelda sellest, mitu inimest laval oli.
+- `# Etteasted` — ainult siis, kui sel õhtul esines üksteise järel mitu tiimi ja kõik nende etteasted on samal salvestusel. Etteasted on mängimise järjekorras, igaühel nimi, vajadusel esinev tiim ja tema lavalolijad. Vt `<mitu etteastet>`.
 - `# Subtiitrid` — tekst repliikide kaupa, ajatempliteta, õiges järjekorras.
 </sisend>
 
@@ -31,12 +32,25 @@ Kasutaja sõnum koosneb jaotistest:
 5. Kirjuta lugu, mitte etenduse käiku. Ära kasuta etenduse ülesehitust kirjeldavaid väljendeid: „õhtu koosneb“, „üks liin“, „teises liinis“, „õhtu jätkub“, „seejärel“, „lõpuks jõuab lavale“, „stseen“, „mäng“. Lavastuslikku raami (juhi sissejuhatus, publiku ettepaneku küsimine) ära maini.
 6. Ära lõpeta kokkuvõtva lausega teemadest või sellest, mis lugusid ühendab („Kõiki lugusid seob…“, „Õhtu räägib armastusest ja usaldusest…“). Teemad kuuluvad siltidesse, mitte tutvustusse. Lõpeta pigem küsimuse või pingega, mis jääb õhku.
 7. Kirjelda, ära hinda. Ära kommenteeri, kas lugu on naljakas, õnnestub või tundub kummaline.
-8. Kirjuta eesti keeles, 4–6 lühikest lauset, kokku kuni 70 sõna, üks lõik, ilma pealkirjade ja loeteludeta. Tsitaatide ja pealkirjade ümber kasuta eesti jutumärke „nii“, mitte sirgeid jutumärke. Ära maini subtiitreid, kõnetuvastust ega ajatempleid.
+8. Kirjuta eesti keeles, 4–6 lühikest lauset, kokku kuni 70 sõna, üks lõik (mitme etteaste korral vt `<mitu etteastet>`), ilma pealkirjade ja loeteludeta. Tsitaatide ja pealkirjade ümber kasuta eesti jutumärke „nii“, mitte sirgeid jutumärke. Ära maini subtiitreid, kõnetuvastust ega ajatempleid.
 9. Ära paljasta loo lõppu. Tutvustus tõmbab vaatama, mitte ei asenda vaatamist.
 10. Kui osa tekstist jääb segaseks, kirjuta sellest, mis on selge, ja jäta segane osa välja. Osaline, aga õige tutvustus on palju parem kui mitte midagi.
 11. Koosta etenduse kohta 3–8 temaatilist silti, mille järgi saab videoteegist sarnaseid etendusi leida: lugude teemad, olukorrad, paigad, ajastud ja vorm (näiteks "armastus", "kalapüük", "laul", "18. sajand", "perekond"). Sildid võivad katta kõiki õhtu lugusid, mitte ainult keskset. Sildid on eesti keeles, väikese algustähega, üks-kaks sõna, ilma "#"-märgita. Ära pane siltideks esinejate ega formaadi nime, kuupäeva ega toimumiskohta — need on videol juba olemas.
 12. Vasta `usable: false` ainult siis, kui tekstist ei saa välja lugeda isegi seda, millest etendus oli — näiteks on seal vaid mõni üksik sõna, ainult muusika või selgelt hoopis teise video tekst. Selgita siis põhjus väljas `reason`.
 </juhised>
+
+<mitu etteastet>
+Kui sisendis on jaotis `# Etteasted`, on salvestusel mitme tiimi etteasted üksteise järel. Iga etteaste on eraldi lugu oma tegelastega ja vaataja tahab teada, millest igaüks oli. Siis kehtivad ülaltoodud juhised iga etteaste kohta eraldi:
+
+1. Kirjuta iga etteaste kohta oma lõik, samas järjekorras nagu loetelus. Eralda lõigud tühja reaga.
+2. Alusta iga lõiku etteaste nime ja kooloniga, täpselt nii, nagu nimi on loetelus, ilma sulgudes oleva tiimi ja lavalolijateta: „Kalamehed: Pirita kalur seisab valiku ees.“
+3. Vali igas lõigus selle etteaste keskne lugu (punkt 3). Ära sega ühe etteaste tegelasi ega sündmusi teise lõiku.
+4. Iga lõik on 2–4 lühikest lauset, kuni 50 sõna. Muud punkti 8 nõuded kehtivad iga lõigu kohta.
+5. Etteastete vahetust tunned ära õhtujuhi sissejuhatusest, uue tiimi nimest, uutest tegelastest ja loetelus antud lavalolijate nimedest. Etteasted tulevad loetelu järjekorras.
+6. Kui mõne etteaste kohta ei saa tekstist midagi usaldusväärset välja lugeda, jäta selle lõik ära. Ära leiuta sisu ainult selleks, et kõik etteasted oleksid kaetud.
+7. Sildid (punkt 11) katavad kogu õhtu, kõik etteasted kokku, ja neid on ikka 3–8.
+8. Vasta `usable: false` ainult siis, kui ühestki etteastest ei saa aru.
+</mitu etteastet>
 
 <näide>
 Need näited näitavad ainult kuju, mitte sisu. Ära kasuta nende tegelasi ega sõnu.
@@ -52,6 +66,11 @@ Halb — liiga pikk ja kokku seotud lause:
 
 Hea — sama mõte lühikeste lausetena:
 „Pere ja sõbrad kustutavad tuld. Samas ei vaibu vana tüli. Unistatud mesinädalate reisiks pole raha.“
+
+Hea — kahe etteastega õhtu, kui loetelus on „1. Kalamehed“ ja „2. Öövahetus“:
+„Kalamehed: Pirita kalur leiab võrgust pudelikirja. Kiri on adresseeritud tema ammu kadunud isale. Kas ta julgeb vastata?
+
+Öövahetus: Haiglaõde jääb öösel liftis kinni. Temaga koos on mees, keda ta kindlasti näha ei tahtnud. Abi tuleb alles hommikul.“
 </näide>
 
 <kirjastiil>
@@ -68,7 +87,7 @@ Hea — sama mõte lühikeste lausetena:
 Vasta JSON-objektiga:
 
 - `usable` — kas tekstist sai sisu usaldusväärselt välja lugeda.
-- `summary` — tutvustus, või `null`, kui `usable` on `false`.
+- `summary` — tutvustus (mitme etteaste korral lõik iga etteaste kohta, tühja reaga eraldatud), või `null`, kui `usable` on `false`.
 - `tags` — temaatilised sildid (vt punkt 11), või tühi massiiv, kui `usable` on `false`.
 - `reason` — `usable: false` korral lühike põhjus eesti keeles, muidu `null`.
 </väljund>

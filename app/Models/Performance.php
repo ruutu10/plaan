@@ -385,6 +385,28 @@ class Performance extends Model
     }
 
     /**
+     * Every act of the evening this performance belongs to, itself included,
+     * in the order they were played: the format's performances on the same
+     * day on the venue's clock. A night one group fills alone is just itself.
+     *
+     * @return Collection<int, Performance>
+     */
+    public function actsOfTheEvening(): Collection
+    {
+        $startOfDay = $this->startsAt()->copy()->startOfDay();
+        $endOfDay = $startOfDay->copy()->addDay();
+
+        return self::query()
+            ->where('format_id', $this->format_id)
+            ->where('date', '>=', $startOfDay->utc())
+            ->where('date', '<', $endOfDay->utc())
+            ->with(['format.team', 'team', 'onStage'])
+            ->orderBy('date')
+            ->orderBy('id')
+            ->get();
+    }
+
+    /**
      * The same group as an id — see {@see performerName()}.
      */
     public function performingTeamId(): ?int

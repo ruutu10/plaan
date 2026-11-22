@@ -22,7 +22,7 @@
     </p>
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-        Salvestis on mõeldud eelkõige esinejatele endile: oma show analüüsiks ja grupi tutvustamiseks sotsiaalmeedias. Enne avalikku jagamist küsi palun nõusolekut kõigilt grupi liikmetelt.
+        Salvestis on mõeldud eelkõige esinejatele endile: oma show analüüsiks ja grupi tutvustamiseks sotsiaalmeedias.
     </p>
 
     @if ($recordingUrl || $downloadUrl)

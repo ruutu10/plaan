@@ -10,6 +10,7 @@ use App\Events\PerformancePlotSummaryWritten;
 use App\Models\Format;
 use App\Models\Performance;
 use App\Models\PerformanceRecording;
+use App\Models\Team;
 use App\Models\User;
 use App\Services\PerformancePlotSummariser;
 use GuzzleHttp\Psr7\Response;
@@ -243,6 +244,50 @@ class PerformancePlotSummaryTest extends TestCase
             && str_contains((string) $request['Overview'], "\n\nTrupp lendas kosmoselaevaga Saaremaale.")
             && in_array('kosmos', $request['Tags'], true)
             && in_array('reis', $request['Tags'], true));
+    }
+
+    /**
+     * A shared evening is one video of every act, so the model is told the
+     * acts in the order played and who was on stage in each, and writes a part
+     * for every one of them.
+     */
+    public function test_a_shared_evening_is_summarised_act_by_act(): void
+    {
+        $this->fakeLibrary();
+        $this->bindModelAnswering($this->usable("Kalamehed: Kalur leiab kirja.\n\nÖövahetus: Õde jääb liftis kinni."));
+
+        $format = Format::factory()->create(['name' => 'Õppelava']);
+        $second = Performance::factory()->for($format)->performedBy(Team::factory()->create(['name' => 'Tiim B']), 'Öövahetus')->startingAt('2026-11-20', '20:30')->create();
+        $first = Performance::factory()->for($format)->performedBy(Team::factory()->create(['name' => 'Kalamehed']))->startingAt('2026-11-20', '19:00')->create();
+        // Another night of the same format is not an act of this one.
+        Performance::factory()->for($format)->performedBy(Team::factory()->create(['name' => 'Tiim C']))->startingAt('2026-11-21', '19:00')->create();
+
+        $second->staff()->attach(User::factory()->create(['name' => 'Mari Maasikas']), ['role' => PerformanceStaffRole::Performer->value]);
+        $first->staff()->attach(User::factory()->create(['name' => 'Jüri Juurikas']), ['role' => PerformanceStaffRole::Performer->value]);
+
+        $recording = PerformanceRecording::factory()->forItem(self::ITEM_ID)->create(['performance_id' => $second->id]);
+
+        PerformancePlotSummaryRequested::dispatch($recording);
+
+        $prompt = $this->sentBodies[0]['messages'][0]['content'];
+        $this->assertStringContainsString("# Etteasted\n1. Kalamehed\n   Laval: Jüri Juurikas\n2. Öövahetus (esineja: Tiim B)\n   Laval: Mari Maasikas", $prompt);
+        $this->assertStringContainsString("# Laval\n- Jüri Juurikas\n- Mari Maasikas", $prompt);
+        $this->assertStringNotContainsString('Tiim C', $prompt);
+        // The night as a whole, not the act whose recording this happens to be.
+        $this->assertStringContainsString('Formaat: Õppelava', $prompt);
+        $this->assertStringNotContainsString('Formaat: Õppelava — Öövahetus', $prompt);
+
+        $this->assertSame("Kalamehed: Kalur leiab kirja.\n\nÖövahetus: Õde jääb liftis kinni.", $recording->fresh()->plot_summary);
+    }
+
+    public function test_a_night_one_group_fills_lists_no_acts(): void
+    {
+        $this->fakeLibrary();
+        $this->bindModelAnswering($this->usable('Trupp lendas kosmoselaevaga Saaremaale.'));
+
+        PerformancePlotSummaryRequested::dispatch($this->recording());
+
+        $this->assertStringNotContainsString('# Etteasted', $this->sentBodies[0]['messages'][0]['content']);
     }
 
     public function test_unreadable_subtitles_are_given_up_on(): void

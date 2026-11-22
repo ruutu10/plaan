@@ -59,6 +59,24 @@ class PerformancePlotSummariser
     {
         $performance->loadMissing(['format', 'onStage']);
 
+        $acts = $performance->actsOfTheEvening();
+
+        // A shared evening is one video of every act, so the summary is of all
+        // of them, and no single act's group or title speaks for the night.
+        if ($acts->count() > 1) {
+            return $this->summariseNight(
+                array_values(array_filter([
+                    'Formaat: '.$performance->format->name,
+                    'Kuupäev: '.$performance->startDate(),
+                    filled($performance->format->description) ? "Formaadi kirjeldus:\n".$performance->format->description : null,
+                ])),
+                array_values($acts->flatMap(fn (Performance $act) => $act->onStage->pluck('name'))->unique()->sort()->all()),
+                $srt,
+                ['performance_id' => $performance->getKey(), 'acts' => $acts->count()],
+                $acts->map(fn (Performance $act): string => self::describeAct($act))->values()->all(),
+            );
+        }
+
         $details = array_values(array_filter([
             'Formaat: '.$performance->displayName(),
             'Kuupäev: '.$performance->startDate(),
@@ -75,16 +93,34 @@ class PerformancePlotSummariser
     }
 
     /**
+     * One act of a shared evening as the prompt lists it: what the house calls
+     * it, the group playing it, and who of them was on stage.
+     */
+    private static function describeAct(Performance $act): string
+    {
+        $name = $act->title ?? $act->performerName() ?? $act->format->name;
+        $group = $act->performerName();
+
+        $line = $group !== null && $group !== $name ? $name.' (esineja: '.$group.')' : $name;
+        $onStage = $act->onStage->pluck('name')->implode(', ');
+
+        return $onStage === '' ? $line : $line."\n   Laval: ".$onStage;
+    }
+
+    /**
      * Summarise a night described by plain lines rather than a model — for a
      * library episode this app holds no record of.
      *
      * @param  list<string>  $details  "Label: value" lines about the night, in Estonian.
      * @param  list<string>  $onStage  Names of the people on stage.
      * @param  array<string, mixed>  $logContext
+     * @param  list<string>  $acts  The evening's acts in the order played, when
+     *                              more than one shares the video; one summary
+     *                              part is written for each.
      *
      * @throws RuntimeException when the model's answer is not the JSON asked for
      */
-    public function summariseNight(array $details, array $onStage, string $srt, array $logContext = []): PlotSummary
+    public function summariseNight(array $details, array $onStage, string $srt, array $logContext = [], array $acts = []): PlotSummary
     {
         $transcript = self::transcriptFrom($srt);
 
@@ -92,7 +128,7 @@ class PerformancePlotSummariser
             return new PlotSummary(null, 'Subtiitrites pole teksti.');
         }
 
-        $userPrompt = $this->buildUserPrompt($details, $onStage, $transcript);
+        $userPrompt = $this->buildUserPrompt($details, $onStage, $transcript, $acts);
         $systemPrompt = view('performance.ai-plot-summary-prompt')->render();
 
         $startedAt = microtime(true);
@@ -274,18 +310,33 @@ class PerformancePlotSummariser
     /**
      * The night and its transcript, in the sections the system prompt names.
      *
+     * A shared evening also lists its acts in the order played, which is what
+     * tells the model to write a part for each.
+     *
      * @param  list<string>  $details
      * @param  list<string>  $onStage
+     * @param  list<string>  $acts
      */
-    protected function buildUserPrompt(array $details, array $onStage, string $transcript): string
+    protected function buildUserPrompt(array $details, array $onStage, string $transcript, array $acts = []): string
     {
         $onStage = implode("\n", array_map(fn (string $name): string => '- '.$name, $onStage));
 
-        return implode("\n\n", [
+        $sections = [
             "# Etendus\n".implode("\n", $details),
             "# Laval\n".($onStage === '' ? 'teadmata' : $onStage),
-            "# Subtiitrid\n".$transcript,
-        ]);
+        ];
+
+        if (count($acts) > 1) {
+            $sections[] = "# Etteasted\n".implode("\n", array_map(
+                fn (string $act, int $index): string => ($index + 1).'. '.$act,
+                $acts,
+                array_keys($acts),
+            ));
+        }
+
+        $sections[] = "# Subtiitrid\n".$transcript;
+
+        return implode("\n\n", $sections);
     }
 
     /**
@@ -304,7 +355,7 @@ class PerformancePlotSummariser
                 ],
                 'summary' => [
                     'anyOf' => [['type' => 'string'], ['type' => 'null']],
-                    'description' => 'A synopsis of the central story in Estonian, one paragraph of 4–6 short sentences, at most 70 words; null when not usable.',
+                    'description' => 'A synopsis of the central story in Estonian, one paragraph of 4–6 short sentences, at most 70 words; on an evening of several acts, one paragraph per act instead, each opening with the act\'s name; null when not usable.',
                 ],
                 'tags' => [
                     'type' => 'array',
