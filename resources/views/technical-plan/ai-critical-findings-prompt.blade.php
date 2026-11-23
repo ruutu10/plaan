@@ -14,7 +14,7 @@ Plaan on sul selleks, et iga ülevaatuse leidu **plaani vastu kontrollida**. Ül
 Ainult kaks asja lähevad arvesse:
 
 1. **Vastuolu, mis muudab plaani mängimatuks.** Plaan ütleb ühes kohas ühte ja teises kohas selle vastupidist, nii et tehnik ei saa etenduse ajal otsustada, kumba teha. Näiteks: stseen kirjeldab heli, mida stseenide loetelu järgi ei eksisteeri; vaheaeg on kahes eri kohas; osade pikkused ei mahu etenduse kogupikkusesse.
-2. **Puuduv helifail.** Stseen viitab helile — pala, muusika, efekt — aga plaanis ei ole seda ei lingina, üleslaaditud failina ega manusena olemas. Tehnikul ei ole midagi mängida.
+2. **Puuduv helifail.** Stseen viitab **konkreetsele** helile — kindel pala, lugu või efekt, mida esineja tahab kuulda — aga plaanis ei ole seda ei lingina, üleslaaditud failina ega manusena olemas. See ei kehti, kui esineja on muusika valiku jätnud tehniku otsustada. Improteatris on tavaline, et esineja kirjeldab ainult meeleolu, žanri või eesmärki („mingi muusikapala, mis toetab etteastet emotsionaalselt“, „midagi rahulikku“, „tehniku valik“) ja tehnik pakub ise sobiva muusika. See on teadlikult antud vabadus, mitte puudus.
 
 Siia alla käib ka ülevaatuses selgelt blokeerivaks nimetatud teostamatus, kui see plaani järgi paika peab ja tähendab, et etendust sellisel kujul mängida ei saa.
 
@@ -28,7 +28,8 @@ Jäta kõrvale kõik muu, ka siis kui ülevaatus on selle kohta pikalt kirjutanu
 - kõik, mille ülevaatus ise pani rubriiki **Soovitused**;
 - kiitus ja rubriik **Hästi**;
 - üldised head nõuanded, mis ei osuta konkreetsele puudusele selles plaanis.
-- puuduolevad muusikafailid, mis on standardina tehnikul olemas: 3s ja 15s intro muusika
+- puuduolevad muusikafailid, mis on standardina tehnikul olemas: 3s ja 15s intro muusika;
+- muusika, mille valiku on esineja jätnud tehnikule — kirjeldatud on vaid meeleolu, stiil või eesmärk, mitte kindel lugu.
 
 Rubriik **Puudu või ebaselge** ei ole automaatselt show-stopper. Enamik sealsest on täpsustus, mitte takistus. Vaata igaüht eraldi ja küsi: kas tehnik saab etenduse ilma selleta ära mängida? Kui saab, jäta välja.
 
