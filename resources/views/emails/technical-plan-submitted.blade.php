@@ -166,4 +166,25 @@
             </p>
         @endforeach
     @endif
+
+    @unless ($isAuthor)
+        {{-- The technical team's way to confirm the plan. It opens the plan's
+             overview page, where the confirming itself is one click: a link in
+             a mail must not change anything by being opened, since mail
+             scanners follow every link they find. --}}
+        <p style="margin:32px 0 14px 0; font-size:14px; line-height:1.6; text-align:center;">
+            Kui plaan on läbi vaadatud ja sobib, kinnita see — esineja saab selle kohta teate.
+        </p>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+            <tr>
+                <td align="center" bgcolor="#ff7f50" style="border-radius:999px;">
+                    <a href="{{ $publicUrl }}"
+                       target="_blank"
+                       style="display:inline-block; padding:15px 34px; font-family:'Roboto','Helvetica Neue',Arial,sans-serif; font-size:15px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#11234f; text-decoration:none; border-radius:999px;">
+                        Kinnita plaan
+                    </a>
+                </td>
+            </tr>
+        </table>
+    @endunless
 @endsection

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import {
+    CircleCheck,
     Download,
     Link2,
     RefreshCw,
@@ -10,7 +11,9 @@ import {
     Spotlight,
 } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import type { User } from '@/types';
+import { failureMessage, requestJson } from '@/lib/http';
+import technicalPlan from '@/routes/technical-plan';
+import type { AuthAbilities, User } from '@/types';
 import Diamond from '../Diamond.vue';
 import PlanComments from '../PlanComments.vue';
 import PlanDocument from '../PlanDocument.vue';
@@ -23,7 +26,9 @@ import ScenePlayback from '../ScenePlayback.vue';
 import StepHeader from '../StepHeader.vue';
 
 const plan = usePlan();
-const page = usePage<{ auth: { user: User | null } }>();
+const page = usePage<{
+    auth: { user: User | null; can?: AuthAbilities };
+}>();
 
 const props = withDefaults(
     defineProps<{
@@ -126,6 +131,48 @@ const busy = computed(() => props.submitting || props.savingDraft);
 const savedAsDraft = computed(
     () => !props.readOnly && showDraftButton.value && Boolean(plan.token),
 );
+
+/**
+ * Whether the reader is a technician looking at a plan handed in but not yet
+ * confirmed. The page then reminds them of it and offers the confirmation in
+ * one click — the same move as the status picker on the plan's details page.
+ */
+const awaitsConfirmation = computed(
+    () =>
+        page.props.auth.can?.editAllTechnicalPlans === true &&
+        Boolean(plan.token) &&
+        plan.status === 'submitted',
+);
+
+const confirming = ref(false);
+const confirmError = ref('');
+/** Whether this reader confirmed the plan on this page just now. */
+const justConfirmed = ref(false);
+
+async function confirmPlan(): Promise<void> {
+    confirming.value = true;
+    confirmError.value = '';
+
+    const response = await requestJson(
+        technicalPlan.confirm.url(plan.token as string),
+        'POST',
+    );
+
+    confirming.value = false;
+
+    if (!response.ok) {
+        confirmError.value = failureMessage(
+            response.status,
+            response.data,
+            'Plaani kinnitamine ebaõnnestus.',
+        );
+
+        return;
+    }
+
+    plan.status = (response.data.status as string) ?? 'received';
+    justConfirmed.value = true;
+}
 </script>
 
 <template>
@@ -148,6 +195,53 @@ const savedAsDraft = computed(
             <R10Notice v-if="readOnly" class="mb-6">
                 Avaliku lingiga jagatud tehnikaplaane saad ainult lugeda. Plaani
                 sisu muutmiseks palun logi sisse.
+            </R10Notice>
+
+            <!-- A technician's reminder that the plan is still waiting on
+                 them, and the one click that ends the wait. -->
+            <R10Notice
+                v-if="awaitsConfirmation"
+                class="mb-6"
+                data-test="confirm-reminder"
+            >
+                <div
+                    class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:flex-nowrap"
+                >
+                    <div>
+                        <div class="mb-0.5 font-r10-body text-sm font-bold">
+                            Tehnik ei ole seda plaani veel kinnitanud.
+                        </div>
+                        <div>
+                            Kui plaan on läbi vaadatud ja sobib, kinnita see —
+                            esineja saab selle kohta teate. Kinnitatud plaan on märge, et tehnikaplaanis ei ole suuri vastamata küsimusi, ja selle alusel saab etendust mängida.
+                        </div>
+                    </div>
+                    <R10Button
+                        variant="primary"
+                        size="md"
+                        class="shrink-0 sm:ml-auto"
+                        :disabled="confirming"
+                        data-test="confirm-plan"
+                        @click="confirmPlan"
+                    >
+                        {{ confirming ? 'Kinnitan…' : 'Kinnita plaan' }}
+                        <CircleCheck class="h-4 w-4" aria-hidden="true" />
+                    </R10Button>
+                </div>
+                <div v-if="confirmError" class="mt-2 font-bold">
+                    {{ confirmError }}
+                </div>
+            </R10Notice>
+
+            <R10Notice
+                v-if="justConfirmed"
+                tone="success"
+                class="mb-6"
+                data-test="confirmed-notice"
+            >
+                <div class="font-r10-body text-sm font-bold text-white">
+                    Plaan on kinnitatud. Esineja saab selle kohta teate.
+                </div>
             </R10Notice>
         </div>
 

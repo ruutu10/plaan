@@ -18,6 +18,7 @@ use App\Notifications\TechnicalPlanSubmitted;
 use App\Services\TechnicalPlanReviewer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
@@ -1282,6 +1283,35 @@ class TechnicalPlanTest extends TestCase
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
         $this->assertStringContainsString(PlanDocument::NO_TECHNICIAN, $html);
+    }
+
+    /**
+     * The technical team's letter ends on the way to confirm the plan: a button
+     * opening the plan's overview page, where the confirming is one click.
+     */
+    public function test_the_technical_teams_submission_mail_ends_with_a_confirm_button(): void
+    {
+        $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'submit' => true,
+        ]))->assertOk();
+
+        $plan = TechnicalPlan::first();
+        $html = (new TechnicalPlanSubmitted($plan))->toMail(new AnonymousNotifiable)->render();
+
+        $this->assertStringContainsString('Kinnita plaan', $html);
+        $this->assertStringContainsString('href="'.route('technical-plan.public', $plan).'"', $html);
+        $this->assertGreaterThan(strrpos($html, 'Lisainfo'), strrpos($html, 'Kinnita plaan'));
+    }
+
+    public function test_the_authors_own_submission_mail_has_no_confirm_button(): void
+    {
+        $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'submit' => true,
+        ]))->assertOk();
+
+        $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
+
+        $this->assertStringNotContainsString('Kinnita plaan', $html);
     }
 
     public function test_an_attachment_can_be_uploaded_and_returns_a_handle(): void

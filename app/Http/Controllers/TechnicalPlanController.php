@@ -165,24 +165,34 @@ class TechnicalPlanController extends Controller
      */
     public function updateStatus(UpdateTechnicalPlanStatusRequest $request, TechnicalPlan $plan): RedirectResponse
     {
-        $newStatus = TechnicalPlanStatus::from($request->validated('status'));
-        $previousStatus = $plan->status;
-
-        $plan->update(['status' => $newStatus]);
-
-        // What happens off the back of a status change — mailing the author
-        // once a plan is received, and whatever else joins it later — is
-        // between the event and its listeners, not this controller's concern.
-        TechnicalPlanStatusChanged::dispatch($plan, $previousStatus, $newStatus, $request->user());
-
-        Log::notice('Technical plan status changed from its details page', [
-            'plan_id' => $plan->id,
-            'from_status' => $previousStatus->value,
-            'to_status' => $newStatus->value,
-            'changed_by' => $request->user()->id,
-        ]);
+        $this->changeStatus($plan, TechnicalPlanStatus::from($request->validated('status')), $request->user(), 'details page');
 
         return to_route('technical-plans.show', $plan);
+    }
+
+    /**
+     * Confirm a submitted plan in one click, from the plan's own overview page
+     * — the same move as picking "Tehniku kinnitatud" from the details page's
+     * status picker, listeners and all. The route is closed to anyone without
+     * {@see TechnicalPlan::EDIT_ALL_PERMISSION}.
+     *
+     * Only a submitted plan is confirmed here: a draft has not been handed in,
+     * and an archived plan's night is over. A plan already confirmed — say, by
+     * a colleague a moment earlier — is left as it is and answered as success,
+     * so the second click does not mail the author a second time.
+     */
+    public function confirm(Request $request, TechnicalPlan $plan): JsonResponse
+    {
+        if ($plan->status === TechnicalPlanStatus::Submitted) {
+            $this->changeStatus($plan, TechnicalPlanStatus::Received, $request->user(), 'overview page');
+        } elseif ($plan->status !== TechnicalPlanStatus::Received) {
+            return response()->json([
+                'message' => 'Kinnitada saab ainult esitatud plaani.',
+                'status' => $plan->status->value,
+            ], HttpResponse::HTTP_CONFLICT);
+        }
+
+        return response()->json(['status' => $plan->status->value]);
     }
 
     /**
@@ -553,6 +563,30 @@ class TechnicalPlanController extends Controller
      *
      * @return SupportCollection<int, Performance>
      */
+    /**
+     * Move a plan to a new status at a signed-in user's hand, and say so.
+     *
+     * @param  string  $from  The page the change was made from, for the log.
+     */
+    private function changeStatus(TechnicalPlan $plan, TechnicalPlanStatus $newStatus, User $changedBy, string $from): void
+    {
+        $previousStatus = $plan->status;
+
+        $plan->update(['status' => $newStatus]);
+
+        // What happens off the back of a status change — mailing the author
+        // once a plan is received, and whatever else joins it later — is
+        // between the event and its listeners, not this controller's concern.
+        TechnicalPlanStatusChanged::dispatch($plan, $previousStatus, $newStatus, $changedBy);
+
+        Log::notice('Technical plan status changed from its '.$from, [
+            'plan_id' => $plan->id,
+            'from_status' => $previousStatus->value,
+            'to_status' => $newStatus->value,
+            'changed_by' => $changedBy->id,
+        ]);
+    }
+
     private function reassignablePerformances(TechnicalPlan $plan): SupportCollection
     {
         // Registers the stand-in night if the house has not needed one yet, so

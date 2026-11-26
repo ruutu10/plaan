@@ -758,6 +758,108 @@ class TechnicalPlanAdminTest extends TestCase
         $this->assertSame(TechnicalPlanStatus::Submitted, $plan->fresh()->status);
     }
 
+    public function test_guests_cannot_confirm_a_plan(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create();
+
+        $this->postJson(route('technical-plan.confirm', $plan))->assertUnauthorized();
+
+        $this->assertSame(TechnicalPlanStatus::Submitted, $plan->fresh()->status);
+    }
+
+    public function test_a_plans_own_author_cannot_confirm_it(): void
+    {
+        $author = User::factory()->create();
+        $plan = TechnicalPlan::factory()->submitted()->create(['user_id' => $author->id]);
+
+        $this->actingAs($author)
+            ->postJson(route('technical-plan.confirm', $plan))
+            ->assertForbidden();
+
+        $this->assertSame(TechnicalPlanStatus::Submitted, $plan->fresh()->status);
+    }
+
+    public function test_technicians_can_confirm_a_submitted_plan_in_one_click(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create();
+
+        $this->actingAs($this->technician())
+            ->postJson(route('technical-plan.confirm', $plan))
+            ->assertOk()
+            ->assertExactJson(['status' => TechnicalPlanStatus::Received->value]);
+
+        $this->assertSame(TechnicalPlanStatus::Received, $plan->fresh()->status);
+    }
+
+    public function test_confirming_a_plan_dispatches_the_same_event_as_the_status_picker(): void
+    {
+        Event::fake([TechnicalPlanStatusChanged::class]);
+
+        $plan = TechnicalPlan::factory()->submitted()->create();
+        $technician = $this->technician();
+
+        $this->actingAs($technician)->postJson(route('technical-plan.confirm', $plan));
+
+        Event::assertDispatched(
+            TechnicalPlanStatusChanged::class,
+            fn (TechnicalPlanStatusChanged $event): bool => $event->plan->is($plan)
+                && $event->previousStatus === TechnicalPlanStatus::Submitted
+                && $event->newStatus === TechnicalPlanStatus::Received
+                && $event->changedBy->is($technician),
+        );
+    }
+
+    public function test_confirming_a_plan_mails_its_author(): void
+    {
+        Notification::fake();
+
+        $author = User::factory()->create();
+        $technician = $this->technician();
+        $plan = TechnicalPlan::factory()->submitted()->create(['user_id' => $author->id]);
+
+        $this->actingAs($technician)->postJson(route('technical-plan.confirm', $plan));
+
+        Notification::assertSentTo(
+            $author,
+            fn (TechnicalPlanReceived $notification): bool => $notification->plan->is($plan)
+                && $notification->confirmedBy->is($technician),
+        );
+    }
+
+    public function test_confirming_an_already_confirmed_plan_changes_nothing_and_mails_no_one(): void
+    {
+        Event::fake([TechnicalPlanStatusChanged::class]);
+
+        $plan = TechnicalPlan::factory()->create(['status' => TechnicalPlanStatus::Received]);
+
+        $this->actingAs($this->technician())
+            ->postJson(route('technical-plan.confirm', $plan))
+            ->assertOk()
+            ->assertExactJson(['status' => TechnicalPlanStatus::Received->value]);
+
+        Event::assertNotDispatched(TechnicalPlanStatusChanged::class);
+    }
+
+    public function test_a_plan_that_was_never_submitted_or_is_archived_cannot_be_confirmed(): void
+    {
+        Event::fake([TechnicalPlanStatusChanged::class]);
+
+        $technician = $this->technician();
+
+        foreach ([TechnicalPlanStatus::Draft, TechnicalPlanStatus::Archived] as $status) {
+            $plan = TechnicalPlan::factory()->create(['status' => $status]);
+
+            $this->actingAs($technician)
+                ->postJson(route('technical-plan.confirm', $plan))
+                ->assertConflict()
+                ->assertJsonPath('status', $status->value);
+
+            $this->assertSame($status, $plan->fresh()->status);
+        }
+
+        Event::assertNotDispatched(TechnicalPlanStatusChanged::class);
+    }
+
     /**
      * The ids of the nights a plan's details page offers to move it to.
      *

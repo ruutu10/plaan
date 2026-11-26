@@ -127,6 +127,11 @@ Route::prefix('api/tehnikaplaan')
                 Route::post('ai-review', [TechnicalPlanController::class, 'aiReview'])->name('ai')->middleware('throttle:15,10,plan-ai-review');
                 Route::get('plans/{plan:token}', [TechnicalPlanController::class, 'show'])->name('show');
                 Route::post('plans/{plan:token}/copy', [TechnicalPlanController::class, 'copy'])->name('copy');
+                // A technician confirming a submitted plan from its overview
+                // page — the details page's status change, in a single click.
+                Route::post('plans/{plan:token}/confirm', [TechnicalPlanController::class, 'confirm'])
+                    ->name('confirm')
+                    ->middleware('can:'.TechnicalPlan::EDIT_ALL_PERMISSION);
                 // Saying something about a plan. Throttled well under the group's
                 // own allowance: a comment is typed by hand, and a burst of them
                 // is a mailbox filling up on the far side.
