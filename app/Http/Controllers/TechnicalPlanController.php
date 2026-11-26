@@ -549,21 +549,6 @@ class TechnicalPlanController extends Controller
     }
 
     /**
-     * The nights a plan may be moved to: everything the house has vouched for
-     * from the recent past onwards, plus the plan's own night whenever that
-     * falls, so the picker can always show what it is filed under now.
-     *
-     * The stand-in performance is deliberately among them, since a plan filed
-     * under the wrong night has to be able to go back to the drawer it came
-     * from. Its date sits years out, which puts it last.
-     *
-     * Left without a limit, unlike the wizard's own picker: this one has to
-     * offer every night the house has booked, and the window above is what
-     * keeps the list to the evenings anybody is re-filing plans under.
-     *
-     * @return SupportCollection<int, Performance>
-     */
-    /**
      * Move a plan to a new status at a signed-in user's hand, and say so.
      *
      * @param  string  $from  The page the change was made from, for the log.
@@ -587,6 +572,21 @@ class TechnicalPlanController extends Controller
         ]);
     }
 
+    /**
+     * The nights a plan may be moved to: everything the house has vouched for
+     * from the recent past onwards, plus the plan's own night whenever that
+     * falls, so the picker can always show what it is filed under now.
+     *
+     * The stand-in performance is deliberately among them, since a plan filed
+     * under the wrong night has to be able to go back to the drawer it came
+     * from. Its date sits years out, which puts it last.
+     *
+     * Left without a limit, unlike the wizard's own picker: this one has to
+     * offer every night the house has booked, and the window above is what
+     * keeps the list to the evenings anybody is re-filing plans under.
+     *
+     * @return SupportCollection<int, Performance>
+     */
     private function reassignablePerformances(TechnicalPlan $plan): SupportCollection
     {
         // Registers the stand-in night if the house has not needed one yet, so
