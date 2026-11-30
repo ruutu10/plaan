@@ -2,14 +2,20 @@
 import StepHeader from '../StepHeader.vue';
 
 const points = [
-    'Tehnik istub tehnikalauas, publiku selja taga',
-    'Esinejatele on lavalt nähtav suur taimer-kell. Kella käivitab tehnik etenduse alguses (kui õhtujuht on esinejad lavale kutsunud). Kell tiksub maha, nullini.',
-    'Kui stseenide tabelis pole teisiti kirjeldatud, lõpetab etenduse tehnik valguse kustutamisega (fadeout või kiire blackout). Head lõpukohta hakatakse otsima, kui aega on jäänud alla 3 minuti.',
-    'Etenduse lõpetav blackout kestab 5–10 sekundit — tüüpiliselt hakatakse plaksutama.',
+    'Esita tehnikaplaan hiljemalt 24 h enne etenduse algust. Hilisemaid detailsemaid soove ei pruugi arvestada - tehnik vajab varuaega ettevalmistusteks.',
+    'Tehnik istub tehnikalauas, publiku selja taga.',
     'Saal avatakse publikule 30 min enne algust. Tehnilised läbimängud valguse ja heliga on (võimalusel) 60 min enne algust - täpsusta tehnikaplaanis, kui soovid kindlasti tehnikuga briifi ja proovi aega.',
-    'Kui pole märgitud teisiti, võib valgus etenduse ajal muutuda — valgustaja võib pimendada kasutamata lavaosa või kasutada värvilist valgust meeleolu rõhutamiseks.',
-    'Kui pole märgitud teisiti, võib tehnik teha omapoolseid helipakkumisi',
-    'Tehnik on improviseerija, ja saab aru, mis etenduses impro, stseeni ja formaadi mõttes toimub',
+    'Enne etendust ja vaheajal mängib majamuusika - energiline ja pigem helge muusika.',
+    'Esinejatele on lavalt nähtav suur taimer-kell. Kella käivitab tehnik etenduse alguses (kui õhtujuht on esinejad lavale kutsunud). Kell tiksub maha, nullini.',
+    'Etendust mängitakse mikrofonideta, kuid vähemalt üks mikrofon on lava kõrval saadaval, et esinejad saaksid vajadusel teha voiceover-pakkumisi (telefon, „jumal“ jne).',
+    'Stseenide vahelise editi ajal on fade-out 1–2 sekundit ja fade-in, kui uus stseen algab. Editi võib käivitada nii improviseerija kui ka tehnik (valgusega).',
+    'Kui pole märgitud teisiti, võib valgus etenduse ajal muutuda - valgustaja võib pimendada kasutamata lavaosa või kasutada värvilist valgust meeleolu rõhutamiseks.',
+    'Kui pole märgitud teisiti, võib tehnik teha omapoolseid helipakkumisi.',
+    'Kui stseenide tabelis pole teisiti kirjeldatud, lõpetab etenduse tehnik valguse kustutamisega (fade-out või kiire blackout). Head lõpukohta hakatakse otsima, kui aega on jäänud alla 3 minuti. Erandjuhtudel võib etendus minna kuni minuti võrra üle aja, kui tehnik otsib parimat loogilist lõpukohta.',
+    'Etenduse lõpetav blackout kestab 5–10 sekundit - tüüpiliselt hakatakse plaksutama.',
+    'Tehnik on improviseerija ja saab aru, mis etenduses impro, stseeni ja formaadi mõttes toimub.',
+    'Õppelava etendustel võib osaleda õppiv tehnik - kõrvalekalded esitatud plaanist on võimalikud ja on õppimise loomulik osa.',
+    'Esitatud tehnikaplaan on esineja soovide ideaalse teostuse väljendus. Kui etendust mängib formaadi ja trupiga võõras tehnik, ei pruugi soovitud visioon ja reaalsus 1:1 kattuda. Parima tulemuse saavutamiseks kutsu tehnik eelnevalt proovi või kasuta võimalust enne etenduse algust tehnilist läbimängu teostada.',
 ];
 </script>
 
