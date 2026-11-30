@@ -27,6 +27,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property int $id
  * @property string $token
  * @property TechnicalPlanStatus $status
+ * @property int $revision Which save of its content the plan is at, counted from 1. See App\Actions\SaveTechnicalPlan.
  * @property int|null $user_id
  * @property int $performance_id
  * @property array<string, mixed> $sound
@@ -96,6 +97,24 @@ class TechnicalPlan extends Model implements HasMedia
      * wrote or their teams sent.
      */
     public const EDIT_ALL_PERMISSION = 'technical_plans.edit_all';
+
+    /**
+     * The attributes that make up what the plan says. A change to any of them
+     * — or to the files attached to it — is a new revision; a status change is
+     * not. See docs/adr/0004-guarding-against-unsaved-plan-copies.md.
+     *
+     * @var list<string>
+     */
+    public const CONTENT_ATTRIBUTES = ['performance_id', 'sound', 'scenes', 'equipment', 'extra'];
+
+    /**
+     * A plan's first save is its first revision.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'revision' => 1,
+    ];
 
     protected string $attachmentsCollection = 'technical-plan';
 
@@ -315,6 +334,16 @@ class TechnicalPlan extends Model implements HasMedia
     }
 
     /**
+     * Whether a stored plan's unsaved attributes change what it says, making
+     * the next save a new revision. A new plan is not counted: its first save
+     * is revision 1 as it stands.
+     */
+    public function hasContentChanges(): bool
+    {
+        return $this->exists && $this->isDirty(self::CONTENT_ATTRIBUTES);
+    }
+
+    /**
      * Determine whether the user may write to this plan. Three ways in: they
      * hold the plan's key — handing out the share link is how a plan's author
      * lets somebody else work on it — {@see editableBy()} covers them on the
@@ -489,6 +518,7 @@ class TechnicalPlan extends Model implements HasMedia
     {
         return [
             'status' => TechnicalPlanStatus::class,
+            'revision' => 'integer',
             'sound' => 'array',
             'scenes' => 'array',
             'equipment' => 'array',

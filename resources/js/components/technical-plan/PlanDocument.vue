@@ -72,6 +72,9 @@ const linkClass =
                         class="h-[7px] w-[7px] rotate-45 rounded-[1px] bg-current"
                     />
                     {{ doc.statusLabel }}
+                    <span class="text-r10-grey-500" data-test="plan-revision">
+                        · {{ doc.revisionLabel }}
+                    </span>
                 </div>
                 <div>
                     <span class="font-bold text-r10-navy">Etendus:</span>

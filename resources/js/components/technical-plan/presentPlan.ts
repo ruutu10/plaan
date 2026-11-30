@@ -32,6 +32,7 @@ export function presentPlan(plan: Plan, contact: string | null): PlanDocument {
     return {
         token: plan.token,
         statusLabel: statusLabel(plan.status),
+        revisionLabel: revisionLabel(plan.revision),
 
         formatName: dash(plan.meta.formatName),
         performer: dash(plan.meta.performer),
@@ -154,6 +155,16 @@ const STATUS_LABELS: Record<string, string> = {
  */
 export function statusLabel(status: string | null | undefined): string {
     return STATUS_LABELS[status ?? ''] ?? STATUS_LABELS.draft;
+}
+
+/**
+ * Which save of the plan the document shows, so a printed copy can be held up
+ * against the plan as it stands. A plan never saved has no revision yet.
+ */
+export function revisionLabel(revision: number | null | undefined): string {
+    return typeof revision === 'number'
+        ? `Versioon ${revision}`
+        : 'Salvestamata';
 }
 
 /**

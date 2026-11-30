@@ -43,6 +43,7 @@ class SavedTechnicalPlan extends JsonResource
         return [
             'token' => $plan->token,
             'status' => $plan->status->value,
+            'revision' => $plan->revision,
             'publicUrl' => route('technical-plan.public', $plan),
             'files' => Attachment::collection($plan->attachments())->resolve($request),
             'scenes' => PlanScene::forPlan($plan, $request),

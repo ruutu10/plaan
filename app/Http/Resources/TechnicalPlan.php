@@ -56,6 +56,7 @@ class TechnicalPlan extends JsonResource
         return [
             'token' => $plan->token,
             'status' => $plan->status->value,
+            'revision' => $plan->revision,
             'submittedAt' => $plan->submitted_at?->toIso8601String(),
             'authorEmail' => self::authorEmail($plan, $request),
             'meta' => [

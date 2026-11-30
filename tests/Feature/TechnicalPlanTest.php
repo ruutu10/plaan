@@ -22,6 +22,7 @@ use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -2600,6 +2601,188 @@ class TechnicalPlanTest extends TestCase
         $this->assertStringContainsString('>Ei</td>', $html);
     }
 
+    public function test_a_new_plan_starts_at_revision_one(): void
+    {
+        $response = $this->savePlan()->assertOk();
+
+        $this->assertSame(1, $response->json('revision'));
+        $this->assertSame(1, TechnicalPlan::first()->revision);
+    }
+
+    public function test_a_save_that_changes_the_plan_moves_it_on_a_revision(): void
+    {
+        $token = $this->savePlan()->json('token');
+
+        $response = $this->savePlan([
+            'token' => $token,
+            'baseRevision' => 1,
+            'extra' => ['notes' => 'Uus märkus.'],
+        ])->assertOk();
+
+        $this->assertSame(2, $response->json('revision'));
+        $this->assertSame(2, TechnicalPlan::first()->revision);
+    }
+
+    public function test_a_save_that_changes_nothing_keeps_the_revision(): void
+    {
+        $token = $this->savePlan()->json('token');
+
+        $response = $this->savePlan(['token' => $token, 'baseRevision' => 1])->assertOk();
+
+        $this->assertSame(1, $response->json('revision'));
+        $this->assertSame(1, TechnicalPlan::first()->revision);
+    }
+
+    public function test_submitting_an_unchanged_draft_keeps_the_revision(): void
+    {
+        $token = $this->savePlan()->json('token');
+
+        $this->savePlan(['token' => $token, 'baseRevision' => 1, 'submit' => true])->assertOk();
+
+        $plan = TechnicalPlan::first();
+        $this->assertSame(TechnicalPlanStatus::Submitted, $plan->status);
+        $this->assertSame(1, $plan->revision);
+    }
+
+    public function test_resaving_a_plan_with_its_files_as_the_server_returned_them_keeps_the_revision(): void
+    {
+        Storage::fake('local');
+
+        $saved = $this->savePlan([
+            'scenes' => [
+                ['id' => 'stseen-1', 'name' => 'Lavale tulek', 'light' => '', 'sounds' => [$this->soundCue($this->soundHandle())], 'sound' => '', 'notes' => ''],
+            ],
+            'extra' => ['files' => [['id' => $this->uploadHandle(), 'name' => 'plaan.pdf', 'size' => 120]]],
+        ])->assertOk();
+
+        // The wizard adopts the stored handles the save hands back, and sends
+        // those the next time.
+        $scene = $saved->json('scenes.0');
+        $files = array_map(
+            fn (array $file): array => ['id' => $file['id'], 'name' => $file['name'], 'size' => $file['size']],
+            $saved->json('files'),
+        );
+
+        $response = $this->savePlan([
+            'token' => $saved->json('token'),
+            'baseRevision' => 1,
+            'scenes' => [
+                ['id' => 'stseen-1', 'name' => 'Lavale tulek', 'light' => '', 'sounds' => [[
+                    'id' => $scene['sounds'][0]['id'],
+                    'url' => '',
+                    'file' => [
+                        'id' => $scene['sounds'][0]['file']['id'],
+                        'name' => $scene['sounds'][0]['file']['name'],
+                        'size' => $scene['sounds'][0]['file']['size'],
+                    ],
+                ]], 'sound' => '', 'notes' => ''],
+            ],
+            'extra' => ['files' => $files],
+        ])->assertOk();
+
+        $this->assertSame(1, $response->json('revision'));
+    }
+
+    public function test_attaching_a_file_alone_moves_the_plan_on_a_revision(): void
+    {
+        Storage::fake('local');
+
+        $token = $this->savePlan()->json('token');
+
+        $response = $this->savePlan([
+            'token' => $token,
+            'baseRevision' => 1,
+            'extra' => ['files' => [['id' => $this->uploadHandle(), 'name' => 'plaan.pdf', 'size' => 120]]],
+        ])->assertOk();
+
+        $this->assertSame(2, $response->json('revision'));
+    }
+
+    public function test_a_save_made_from_an_outdated_revision_is_refused(): void
+    {
+        $token = $this->planSavedByAnotherEditor();
+
+        $this->savePlan([
+            'token' => $token,
+            'baseRevision' => 1,
+            'extra' => ['notes' => 'Minu muudatus.'],
+        ])
+            ->assertStatus(409)
+            ->assertJson(['stale' => true, 'revision' => 2]);
+
+        $plan = TechnicalPlan::first();
+        $this->assertSame('Teise inimese muudatus.', $plan->extra['notes']);
+        $this->assertSame(2, $plan->revision);
+    }
+
+    public function test_an_outdated_save_is_refused_even_when_it_changes_nothing(): void
+    {
+        $token = $this->planSavedByAnotherEditor();
+
+        $this->savePlan([
+            'token' => $token,
+            'baseRevision' => 1,
+            'extra' => ['notes' => 'Teise inimese muudatus.'],
+        ])->assertStatus(409);
+    }
+
+    public function test_an_outdated_submission_is_refused_and_tells_nobody(): void
+    {
+        Notification::fake();
+
+        $token = $this->planSavedByAnotherEditor();
+
+        $this->savePlan(['token' => $token, 'baseRevision' => 1, 'submit' => true])->assertStatus(409);
+
+        $this->assertSame(TechnicalPlanStatus::Draft, TechnicalPlan::first()->status);
+        Notification::assertNothingSent();
+    }
+
+    public function test_an_editor_may_overwrite_a_newer_revision_on_purpose(): void
+    {
+        $token = $this->planSavedByAnotherEditor();
+
+        $response = $this->savePlan([
+            'token' => $token,
+            'baseRevision' => 1,
+            'force' => true,
+            'extra' => ['notes' => 'Minu muudatus.'],
+        ])->assertOk();
+
+        $this->assertSame(3, $response->json('revision'));
+        $this->assertSame('Minu muudatus.', TechnicalPlan::first()->extra['notes']);
+    }
+
+    public function test_a_save_without_a_base_revision_is_not_checked(): void
+    {
+        // A wizard loaded before revisions existed sends none; its save goes
+        // through as it always has.
+        $token = $this->savePlan()->json('token');
+
+        TechnicalPlan::first()->forceFill(['revision' => 5])->save();
+
+        $this->savePlan(['token' => $token, 'extra' => ['notes' => 'Muudatus.']])
+            ->assertOk()
+            ->assertJson(['revision' => 6]);
+    }
+
+    public function test_the_wizard_is_handed_the_plans_revision(): void
+    {
+        $plan = TechnicalPlan::factory()->create(['user_id' => $this->user->id, 'revision' => 4]);
+
+        $this->get(route('technical-plan.public', $plan))
+            ->assertInertia(fn (Assert $page) => $page->where('initialPlan.revision', 4));
+    }
+
+    public function test_the_plan_document_names_its_revision(): void
+    {
+        $plan = TechnicalPlan::factory()->create(['revision' => 7]);
+
+        $document = PlanDocument::make(TechnicalPlanResource::make($plan)->resolve())->resolve();
+
+        $this->assertSame('Versioon 7', $document['revisionLabel']);
+    }
+
     /**
      * An upcoming performance of a format put on by a team the signed-in user is a
      * member of — the setting in which a plan is somebody else's but still the
@@ -2613,6 +2796,34 @@ class TechnicalPlanTest extends TestCase
         return Performance::factory()
             ->for(Format::factory()->state(['team_id' => $team->id]))
             ->create(['date' => now()->addWeek()->toDateString()]);
+    }
+
+    /**
+     * Save through the wizard's endpoint, with the given fields over a valid
+     * payload.
+     *
+     * @param  array<string, mixed>  $overrides
+     */
+    private function savePlan(array $overrides = []): TestResponse
+    {
+        return $this->postJson(route('technical-plan.store'), $this->validPayload($overrides));
+    }
+
+    /**
+     * A plan that somebody else has saved over since it was first written, so
+     * it stands at revision 2 with their note. Returns its token.
+     */
+    private function planSavedByAnotherEditor(): string
+    {
+        $token = $this->savePlan()->json('token');
+
+        $this->savePlan([
+            'token' => $token,
+            'baseRevision' => 1,
+            'extra' => ['notes' => 'Teise inimese muudatus.'],
+        ])->assertOk();
+
+        return $token;
     }
 
     /**

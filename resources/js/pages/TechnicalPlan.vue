@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { Head, router } from '@inertiajs/vue3';
-import { computed, onMounted, provide, reactive, ref, watch } from 'vue';
+import {
+    computed,
+    onBeforeUnmount,
+    onMounted,
+    provide,
+    reactive,
+    ref,
+    watch,
+} from 'vue';
 import {
     clearDraft,
     outgrowsLocalDraft,
@@ -30,6 +38,11 @@ import ScenesStep from '@/components/technical-plan/steps/ScenesStep.vue';
 import ShowStep from '@/components/technical-plan/steps/ShowStep.vue';
 import SoundStep from '@/components/technical-plan/steps/SoundStep.vue';
 import StandardInfoStep from '@/components/technical-plan/steps/StandardInfoStep.vue';
+import {
+    hasUnsavedChanges,
+    hasUploadsInFlight,
+} from '@/components/technical-plan/unsavedChanges';
+import UnsavedChangesNotice from '@/components/technical-plan/UnsavedChangesNotice.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { failureMessage, requestJson } from '@/lib/http';
 import technicalPlan from '@/routes/technical-plan';
@@ -137,6 +150,54 @@ const justUpdated = ref(false);
 const publicLink = ref('');
 const linkCopied = ref(false);
 const saveError = ref('');
+/**
+ * A save refused because somebody else saved the plan while this screen still
+ * showed an older revision: the revision they saved it at, and whether the
+ * refused save was a hand-in, so overwriting repeats the same one. Null when
+ * nothing has been refused.
+ */
+const conflict = ref<{ revision: number; submit: boolean } | null>(null);
+
+/* ---- Unsaved changes ------------------------------------------------- */
+
+/** The content as it was last saved, or null for a plan never saved. */
+const savedFingerprint = ref<string | null>(null);
+const currentFingerprint = computed(() => JSON.stringify(planContent()));
+
+/**
+ * Whether the plan on screen differs from what the server holds — in which
+ * case printing it or handing out its link would give somebody a plan nobody
+ * else can see. See `hasUnsavedChanges()`.
+ */
+const unsavedChanges = computed(() =>
+    hasUnsavedChanges({
+        editable: props.canEdit,
+        savedFingerprint: savedFingerprint.value,
+        currentFingerprint: currentFingerprint.value,
+        uploading: hasUploadsInFlight(plan),
+    }),
+);
+
+/** Note that what is on screen is now what the server holds. */
+function markSaved(): void {
+    savedFingerprint.value = currentFingerprint.value;
+}
+
+/**
+ * Ask before the browser leaves a saved plan with changes on it. A plan never
+ * saved is not asked about: this browser keeps it as its local draft, so
+ * nothing is lost by leaving. A saved one has no such copy.
+ */
+function warnBeforeLeaving(event: BeforeUnloadEvent): void {
+    if (unsavedChanges.value && plan.token !== null) {
+        event.preventDefault();
+    }
+}
+
+onMounted(() => window.addEventListener('beforeunload', warnBeforeLeaving));
+onBeforeUnmount(() =>
+    window.removeEventListener('beforeunload', warnBeforeLeaving),
+);
 
 // AI state
 const aiLoading = ref(false);
@@ -189,6 +250,7 @@ function resetTransient(): void {
     publicLink.value = '';
     linkCopied.value = false;
     saveError.value = '';
+    conflict.value = null;
     aiResult.value = '';
     aiError.value = '';
     submitting.value = false;
@@ -201,12 +263,16 @@ function loadIntoWizard(payload: Partial<Plan> | null, asNew = false): void {
 
     if (asNew) {
         plan.token = null;
+        plan.revision = null;
         // Nothing of the source plan's identity carries over: the copy is this
         // user's plan to hand in, so it is their address the document names.
         plan.authorEmail = null;
     }
 
     resetTransient();
+    // Whatever is loaded here has not been saved as it stands: a blank plan,
+    // or a copy that is about to become a plan of its own.
+    savedFingerprint.value = null;
     step.value = 0;
     scrollTop();
 }
@@ -327,10 +393,24 @@ async function sendLoginLink(email: string): Promise<void> {
 
 /* ---- Save / submit --------------------------------------------------- */
 
-function buildPayload(submit: boolean): Record<string, unknown> {
+/**
+ * What a save sends: the plan's key, whether it is a hand-in, the revision the
+ * editor has been working from, and the plan's own content. `force` is the
+ * editor choosing to save over a plan somebody else has saved since.
+ */
+function buildPayload(submit: boolean, force = false): Record<string, unknown> {
     return {
         token: plan.token,
         submit,
+        baseRevision: plan.revision,
+        force,
+        ...planContent(),
+    };
+}
+
+/** The plan's own content, exactly as a save would send it. */
+function planContent(): Record<string, unknown> {
+    return {
         meta: { ...plan.meta },
         sound: { ...plan.sound },
         scenes: plan.scenes.map((s) => ({
@@ -399,16 +479,26 @@ function adoptPlanUrl(url: string): void {
     });
 }
 
-async function savePlan(submit: boolean): Promise<boolean> {
+async function savePlan(submit: boolean, force = false): Promise<boolean> {
     saveError.value = '';
+    conflict.value = null;
 
     const wasUnsaved = plan.token === null;
 
     const { ok, status, data } = await requestJson(
         '/api/tehnikaplaan',
         'POST',
-        buildPayload(submit),
+        buildPayload(submit, force),
     );
+
+    // Somebody else saved the plan since this screen loaded it. Their work is
+    // not undone behind their back: the editor is asked to reload or to
+    // overwrite on purpose, see ReviewStep.
+    if (status === 409 && data.stale) {
+        conflict.value = { revision: Number(data.revision), submit };
+
+        return false;
+    }
 
     if (!ok) {
         // A rejected key means the plan behind it is gone, so saving over it
@@ -431,6 +521,8 @@ async function savePlan(submit: boolean): Promise<boolean> {
 
     plan.token = (data.token as string) ?? plan.token;
     plan.status = (data.status as string) ?? plan.status;
+    plan.revision =
+        typeof data.revision === 'number' ? data.revision : plan.revision;
 
     if (data.publicUrl) {
         publicLink.value = data.publicUrl as string;
@@ -498,6 +590,10 @@ async function savePlan(submit: boolean): Promise<boolean> {
         });
     }
 
+    // Taken after the server's handles have been adopted, so what is on screen
+    // now is what the server holds.
+    markSaved();
+
     return true;
 }
 
@@ -507,7 +603,7 @@ async function savePlan(submit: boolean): Promise<boolean> {
  * the server's rules ask for the missing detail only on a hand-in; see
  * App\Http\Requests\StoreTechnicalPlanRequest.
  */
-async function saveDraft(): Promise<void> {
+async function saveDraft(force = false): Promise<void> {
     if (savingDraft.value || submitting.value) {
         return;
     }
@@ -516,7 +612,7 @@ async function saveDraft(): Promise<void> {
     justSavedDraft.value = false;
 
     savingDraft.value = true;
-    const ok = await savePlan(false);
+    const ok = await savePlan(false, force);
     savingDraft.value = false;
 
     if (ok) {
@@ -524,7 +620,7 @@ async function saveDraft(): Promise<void> {
     }
 }
 
-async function submitPlan(): Promise<void> {
+async function submitPlan(force = false): Promise<void> {
     if (submitting.value || savingDraft.value) {
         return;
     }
@@ -545,7 +641,7 @@ async function submitPlan(): Promise<void> {
     const wasDelivered = isDelivered(plan.status);
 
     submitting.value = true;
-    const ok = await savePlan(true);
+    const ok = await savePlan(true, force);
     submitting.value = false;
 
     if (ok) {
@@ -559,19 +655,44 @@ async function submitPlan(): Promise<void> {
     }
 }
 
-async function createPublicLink(): Promise<void> {
-    if (submitting.value || savingDraft.value) {
+/**
+ * Hand out the link of the plan as the server holds it. Never saves: a link
+ * that quietly wrote the editor's changes would update a plan the crew already
+ * has without anybody pressing a save button, so it is only offered once
+ * there is nothing unsaved to send.
+ */
+function createPublicLink(): void {
+    if (unsavedChanges.value || !plan.token) {
         return;
     }
 
-    submitting.value = true;
     linkCopied.value = false;
-    const ok = await savePlan(false);
-    submitting.value = false;
+    publicLink.value = new URL(
+        technicalPlan.public.url(plan.token),
+        window.location.origin,
+    ).href;
+    copyLink();
+}
 
-    if (ok && publicLink.value) {
-        copyLink();
-    }
+/** Write the editor's version over the one somebody else saved since. */
+function overwrite(): void {
+    const submit = conflict.value?.submit ?? false;
+    conflict.value = null;
+
+    void (submit ? submitPlan(true) : saveDraft(true));
+}
+
+/**
+ * Throw away this screen's changes and load the plan as the server now holds
+ * it. The page's own state goes with them, so the wizard starts again from the
+ * stored plan; an Inertia visit, so the browser's leave prompt does not ask
+ * again about what the notice has already warned of.
+ */
+function reloadLatest(): void {
+    router.visit(window.location.pathname, {
+        preserveState: false,
+        preserveScroll: true,
+    });
 }
 
 function flashCopied(): void {
@@ -627,6 +748,10 @@ async function aiReview(): Promise<void> {
 
 onMounted(() => {
     if (props.initialPlan) {
+        // Taken once the steps have settled the plan on mount (the smoke rule,
+        // say), so their own tidying does not count as the editor's change.
+        markSaved();
+
         return;
     }
 
@@ -690,6 +815,7 @@ watch(
                 :wizard-clickable="canEdit || viewingOnly"
                 :login-clickable="!canEdit"
                 :show-reset="canEdit"
+                :unsaved-changes="unsavedChanges"
                 @go="goTo"
                 @login="openLogin"
                 @reset="reset"
@@ -729,16 +855,27 @@ watch(
                         :ai-loading="aiLoading"
                         :ai-result="aiResult"
                         :ai-error="aiError"
-                        @submit="submitPlan"
-                        @save-draft="saveDraft"
+                        :unsaved-changes="unsavedChanges"
+                        :stale-revision="conflict?.revision ?? null"
+                        @submit="submitPlan()"
+                        @save-draft="saveDraft()"
                         @download="download"
                         @create-link="createPublicLink"
                         @copy-link="copyLink"
                         @ai-review="aiReview"
+                        @reload-latest="reloadLatest"
+                        @overwrite="overwrite"
                     />
 
                     <!-- Both buttons and the counter rarely fit one phone-width
                          line, so the counter takes its own line above them. -->
+                    <!-- The Stepper's warning is out of sight once it folds
+                         away on a narrow screen, so it is said here too. -->
+                    <UnsavedChangesNotice
+                        v-if="unsavedChanges"
+                        class="r10-no-print mt-9 lg:hidden"
+                    />
+
                     <div
                         v-if="canEdit"
                         class="r10-no-print mt-9 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-r10-grey-200 pt-6"

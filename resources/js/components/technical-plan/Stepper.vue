@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { STEP_LABELS } from './plan';
+import UnsavedChangesNotice from './UnsavedChangesNotice.vue';
 
 const props = withDefaults(
     defineProps<{
@@ -15,8 +16,15 @@ const props = withDefaults(
         loginClickable?: boolean;
         /** Whether to show the "start over" link. */
         showReset?: boolean;
+        /**
+         * Whether the plan on screen has changes the server does not hold. Said
+         * at the foot of the rail on a wide screen; on a narrow one the page
+         * says it beside the step buttons instead.
+         */
+        unsavedChanges?: boolean;
     }>(),
     {
+        unsavedChanges: false,
         optionalSteps: () => [],
         loginActive: false,
         wizardClickable: true,
@@ -280,5 +288,11 @@ function onNodeClick(node: StepNode): void {
         >
             Alusta otsast
         </button>
+
+        <!-- Wrapped, because the notice's own `flex` would fight a `hidden`
+             set on it directly. -->
+        <div v-if="unsavedChanges" class="mt-5 hidden lg:block">
+            <UnsavedChangesNotice />
+        </div>
     </aside>
 </template>

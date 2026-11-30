@@ -5,9 +5,11 @@ namespace App\Actions;
 use App\Data\PlanContent;
 use App\Enums\TechnicalPlanStatus;
 use App\Events\TechnicalPlanStatusChanged;
+use App\Exceptions\StalePlanRevision;
 use App\Models\Performance;
 use App\Models\TechnicalPlan;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -16,17 +18,67 @@ use Illuminate\Support\Facades\Log;
  *
  * The caller is expected to have settled whether this user may write to the
  * plan at all; by the time it gets here that question is closed.
+ *
+ * Every save that changes what the plan says moves it on by one revision, so a
+ * printed or shared copy can be told apart from the plan as it now stands. A
+ * save made from an older revision than the stored one is refused unless the
+ * editor has chosen to overwrite; see docs/adr/0004-guarding-against-unsaved-plan-copies.md.
  */
 class SaveTechnicalPlan
 {
     /**
      * @param  TechnicalPlan  $plan  An existing plan, or a new one carrying the token to save under.
      * @param  array<string, mixed>  $data  Validated wizard input.
+     * @param  int|null  $baseRevision  The revision the editor's screen was showing. Null skips the check: a wizard loaded before revisions existed sends none.
+     * @param  bool  $force  Whether the editor chose to overwrite a plan saved by somebody else since.
+     *
+     * @throws StalePlanRevision When the plan has moved past `$baseRevision` and the save is not forced.
      */
-    public function handle(TechnicalPlan $plan, array $data, User $user, bool $submitting): TechnicalPlan
-    {
+    public function handle(
+        TechnicalPlan $plan,
+        array $data,
+        User $user,
+        bool $submitting,
+        ?int $baseRevision = null,
+        bool $force = false,
+    ): TechnicalPlan {
+        return DB::transaction(fn (): TechnicalPlan => $this->write($plan, $data, $user, $submitting, $baseRevision, $force));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function write(
+        TechnicalPlan $plan,
+        array $data,
+        User $user,
+        bool $submitting,
+        ?int $baseRevision,
+        bool $force,
+    ): TechnicalPlan {
         $wasNew = ! $plan->exists;
         $previousStatus = $wasNew ? null : $plan->status;
+
+        // Read under a lock, so two saves landing together cannot both pass
+        // the check against the same revision.
+        $storedRevision = $wasNew
+            ? null
+            : (int) TechnicalPlan::query()->whereKey($plan->getKey())->lockForUpdate()->value('revision');
+
+        if ($storedRevision !== null) {
+            $plan->revision = $storedRevision;
+
+            if (! $force && $baseRevision !== null && $baseRevision !== $storedRevision) {
+                Log::info('Refused a save made from an outdated revision of a plan', [
+                    'plan_id' => $plan->id,
+                    'user_id' => $user->id,
+                    'base_revision' => $baseRevision,
+                    'stored_revision' => $storedRevision,
+                ]);
+
+                throw new StalePlanRevision($plan);
+            }
+        }
 
         $attributes = PlanContent::fromValidated($data, Performance::find((int) $data['meta']['performanceId'])) + [
             'performance_id' => $data['meta']['performanceId'],
@@ -45,6 +97,9 @@ class SaveTechnicalPlan
         }
 
         $plan->fill($attributes);
+
+        $contentChanged = $plan->hasContentChanges();
+        $filesBefore = $wasNew ? [] : $this->storedFiles($plan);
 
         // A technician approved this plan for one night. Anybody holding the
         // share link can re-point it from the wizard, so the approval must not
@@ -68,16 +123,41 @@ class SaveTechnicalPlan
         $plan->syncAttachments($data['extra']['files'] ?? []);
         $plan->syncSceneSoundFiles();
 
+        // Counted once the files are in place: swapping an attachment while
+        // leaving the text alone is still a different plan from the one that
+        // was printed.
+        if ($contentChanged || (! $wasNew && $this->storedFiles($plan) !== $filesBefore)) {
+            $plan->revision++;
+            $plan->save();
+        }
+
         Log::info($submitting ? 'Technical plan submitted' : 'Technical plan saved as a draft', [
             'plan_id' => $plan->id,
             'user_id' => $user->id,
             'performance_id' => $plan->performance_id,
             'status' => $plan->status->value,
+            'revision' => $plan->revision,
             'created' => $wasNew,
+            'forced' => $force,
             'scenes' => count($plan->scenes),
             'attachments' => count($data['extra']['files'] ?? []),
         ]);
 
         return $plan;
+    }
+
+    /**
+     * The files stored on the plan right now, in every collection, as a sorted
+     * list of their keys.
+     *
+     * @return list<string>
+     */
+    private function storedFiles(TechnicalPlan $plan): array
+    {
+        return array_values($plan->media()
+            ->orderBy('uuid')
+            ->pluck('uuid')
+            ->map(fn (mixed $uuid): string => (string) $uuid)
+            ->all());
     }
 }

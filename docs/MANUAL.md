@@ -280,19 +280,41 @@ järel saadetud kirjas. Siit saad:
 
 ### 4.3 Salvestamine ja mustandid
 
-- Kirjutamise ajal ei salvestata serverisse midagi. Sinu edenemine (sealhulgas
-  see, millisel sammul olid) hoitakse **sinu brauseris** ja taastatakse, kui
-  vormi samas brauseris uuesti avad.
-- Plaan kirjutatakse serverisse esimest korda siis, kui teed avaliku lingi või
-  esitad plaani. Seni on see olemas ainult kohapeal.
+- Serverisse kirjutatakse plaan ainult siis, kui vajutad salvestamise nuppu
+  (**„Salvesta mustand“** / **„Uuenda mustandit“**, **„Esita plaan“** või
+  **„Salvesta muudatused“**). Automaatset salvestamist ei ole.
+- Kuni plaani pole kordagi salvestatud, hoitakse sinu edenemist (sealhulgas
+  seda, millisel sammul olid) **sinu brauseris** ja see taastatakse, kui vormi
+  samas brauseris uuesti avad. Seni on plaan olemas ainult kohapeal.
+- Pärast esimest salvestust elab plaan serveris ja brauser oma koopiat enam ei
+  hoia. Salvestamata muudatused on ainult avatud lehel, seega küsib brauser
+  enne lehelt lahkumist kinnitust.
+- **Salvestamata muudatused.** Kui ekraanil olev plaan erineb serveris olevast
+  (või mõni fail alles laadib üles), on vasakul sammude all (kitsal ekraanil
+  nuppude kohal) hoiatus **„Salvestamata muudatused“**. Seni ei saa plaani
+  PDF-ina avada ega jagatavat linki kopeerida ning salvestamise nupp vilgub
+  vaikselt. Nii ei lähe kellegi kätte plaani koopia, mida teised ei näe. Kui
+  muudatuse käsitsi tagasi võtad, kaob ka hoiatus.
+- **Versioon.** Igal salvestatud plaanil on versiooninumber, mis algab 1-st ja
+  kasvab iga salvestusega, mis plaani sisu (või manuseid) muudab. Staatuse
+  muutmine ja kommentaarid versiooni ei muuda. Versioon on kirjas plaani päises
+  (ka väljatrükil), detailivaates ja plaanide ülevaates, nii et paberil oleva
+  plaani saab serveris olevaga kokku viia.
+- **Kui keegi teine salvestas vahepeal.** Kui plaani on pärast sinu avamist
+  keegi teine salvestanud, sinu salvestust vastu ei võeta. Ekraanile tuleb
+  teade, kus saad valida: **„Lae uuesti“** toob ette uusima versiooni (sinu
+  salvestamata muudatused lähevad kaotsi) või **„Kirjuta üle“** salvestab sinu
+  versiooni teise inimese muudatuste peale.
 - Jagamislingiga avatud plaani ei hoita sinu brauseri kohaliku
   mustandina.
 - Kui meeldetuletuse link nimetab etenduse ja sinu kohalik mustand on *mõne
   teise* etenduse oma, võidab link. Kui mustand on sellesama etenduse oma,
   taastatakse sinu mustand - see on töö, mille oled juba alustanud.
-- Uuesti esitamine on tavaline: esitatud plaani saab uuesti avada, parandada ja
-  uuesti esitada ning tehnikatiimi teavitatakse iga kord, nii et nende käes on
-  alati kehtiv versioon.
+- Parandamine pärast esitamist on tavaline: esitatud plaani saab uuesti avada,
+  parandada ja **„Salvesta muudatused“** nupuga salvestada. E-kiri läheb
+  tehnikatiimile ainult esimesel esitamisel - hilisemad parandused uuendavad
+  plaani vaikselt. Plaani link avab alati kehtiva versiooni ja versiooninumber
+  näitab, kas käes olev väljatrükk on veel värske.
 
 ### 4.4 Kes tohib plaani muuta
 
@@ -320,6 +342,10 @@ Igal salvestatud plaanil on püsiv link (`/tehnikaplaan/p/{tunnus}`), mis:
 Link ei aegu. Igaüks, kelle käes see on, saab plaani lugeda ja sisse logides ka
 muuta.
 
+Nupp **Jagatav link** ülevaatelehel kopeerib salvestatud plaani lingi. Plaani
+ennast see ei salvesta: kui plaanil on salvestamata muudatusi või seda pole
+veel kordagi salvestatud, on nupp suletud.
+
 ### 4.6 AI ülevaatus
 
 „AI ülevaatus“ saadab plaani sellisena, nagu see parajasti on, AI-ülevaatajale,
@@ -336,8 +362,10 @@ vt [4.7 Esitamine](#47-esitamine).
 
 ### 4.7 Esitamine
 
-Nupp **Esita tehnikatiimile** salvestab plaani, seab selle staatuseks
-**Esitatud** ja märgib esitamise aja. Kohe seejärel:
+Nupp **Esita plaan** salvestab plaani, seab selle staatuseks **Esitatud** ja
+märgib esitamise aja. Kui tehnikatiimil on plaan juba käes, on samas kohas nupp
+**Salvesta muudatused**, mis salvestab parandused samale plaanile. Kohe pärast
+esimest esitamist:
 
 - plaani autor saab e-postiga terve plaani kirjeldusena sellest, mida ta saatis,
 - tehnikatiimi aadressile läheb sama dokument,
@@ -460,7 +488,8 @@ registreeritud, tõstab tehnik plaani selle alla.
 Valikus on kõik kinnitatud etendused viimasest kuust alates, asendusetendus ning
 alati ka see etendus, mille all plaan praegu on - ka siis, kui see on ammu
 mängitud. Ülevaatamata etendusi (§7.3) ei pakuta ega võeta vastu. Iga
-tõstmine logitakse koos muutjaga.
+tõstmine logitakse koos muutjaga ja tõstab plaani [versiooni](#43-salvestamine-ja-mustandid)
+ühe võrra, sest plaani päis muutub.
 
 ---
 

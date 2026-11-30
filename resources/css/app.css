@@ -230,6 +230,21 @@
     }
 }
 
+/* A soft ring breathing out of the save button while the plan has unsaved
+   changes — enough to draw the eye, not enough to nag. */
+@keyframes r10pulse {
+    0% {
+        box-shadow: 0 0 0 0
+            color-mix(in srgb, var(--color-r10-orange) 55%, transparent);
+    }
+    70% {
+        box-shadow: 0 0 0 10px transparent;
+    }
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
 @page {
     size: A4 portrait;
     margin: 14mm;
