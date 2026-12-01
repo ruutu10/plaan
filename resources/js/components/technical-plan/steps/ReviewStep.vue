@@ -4,7 +4,6 @@ import {
     CircleCheck,
     Download,
     Link2,
-    RefreshCw,
     Save,
     Send,
     Sparkles,
@@ -18,7 +17,7 @@ import Diamond from '../Diamond.vue';
 import PlanComments from '../PlanComments.vue';
 import PlanDocument from '../PlanDocument.vue';
 import { usePlan } from '../planKey';
-import { canSaveDraft, isDelivered } from '../planStatus';
+import { canSaveDraft, isDelivered, primaryActionLabel } from '../planStatus';
 import { presentPlan } from '../presentPlan';
 import R10Button from '../R10Button.vue';
 import R10Notice from '../R10Notice.vue';
@@ -57,8 +56,19 @@ const props = withDefaults(
          * plan — or spend the house's money on an AI review — is gone with it.
          */
         readOnly?: boolean;
+        /**
+         * Whether the plan on screen has changes the server does not hold. The
+         * PDF and the share link wait for them to be saved, so no copy of the
+         * plan leaves this browser that nobody else can see.
+         */
+        unsavedChanges?: boolean;
+        /**
+         * The revision somebody else saved the plan at since this screen loaded
+         * it, which is why the last save was refused. Null when none was.
+         */
+        staleRevision?: number | null;
     }>(),
-    { readOnly: false },
+    { readOnly: false, unsavedChanges: false, staleRevision: null },
 );
 
 defineEmits<{
@@ -68,6 +78,8 @@ defineEmits<{
     'create-link': [];
     'copy-link': [];
     'ai-review': [];
+    'reload-latest': [];
+    overwrite: [];
 }>();
 
 /**
@@ -87,22 +99,26 @@ const doc = computed(() =>
 const playbackOpen = ref(false);
 
 /**
- * A plan the technical team is already holding is not handed in again — it is
- * updated — and the button says so, so nobody presses it expecting the crew to
- * be told all over again.
+ * A plan the technical team is already holding is not handed in again — its
+ * changes are saved onto it — and the button says so, so nobody presses it
+ * expecting the crew to be told all over again. See {@see primaryActionLabel}.
  */
 const alreadySubmitted = computed(() => isDelivered(plan.status));
 
-const submitLabel = computed(() => {
-    if (alreadySubmitted.value) {
-        return props.submitting ? 'Uuendan…' : 'Uuenda esitatud plaani';
-    }
+const submitLabel = computed(() =>
+    primaryActionLabel(plan.status, props.submitting),
+);
 
-    return props.submitting ? 'Esitan…' : 'Esita tehnikatiimile';
-});
+/** Why the PDF and the link are shut, said on the buttons themselves. */
+const unsavedHint = 'Salvesta enne muudatused';
 
-/** The icon says what the label says: a hand-in sends, an update refreshes. */
-const submitIcon = computed(() => (alreadySubmitted.value ? RefreshCw : Send));
+/** Whether there is a saved plan whose link can be handed out as it stands. */
+const linkAvailable = computed(
+    () => Boolean(plan.token) && !props.unsavedChanges,
+);
+
+/** The icon says what the label says: a hand-in sends, an update saves. */
+const submitIcon = computed(() => (alreadySubmitted.value ? Save : Send));
 
 /**
  * A plan the crew is holding is not saved as a draft any more — the only thing
@@ -189,7 +205,7 @@ async function confirmPlan(): Promise<void> {
                 v-else
                 eyebrow="Samm 7 / 7 · Ülevaade"
                 title="Vaata üle & saada"
-                lead="Kontrolli plaan üle. Salvesta see mustandina, et hiljem edasi teha, või esita tehnikatiimile. Plaani saab ka PDF-ina alla laadida või jagatava lingina välja saata."
+                lead="Kontrolli plaan üle. Salvesta see mustandina, et hiljem edasi teha, või esita tehnikatiimile. Salvestatud plaani saab ka PDF-ina alla laadida või jagatava lingina välja saata."
             />
 
             <R10Notice v-if="readOnly" class="mb-6">
@@ -213,7 +229,9 @@ async function confirmPlan(): Promise<void> {
                         </div>
                         <div>
                             Kui plaan on läbi vaadatud ja sobib, kinnita see —
-                            esineja saab selle kohta teate. Kinnitatud plaan on märge, et tehnikaplaanis ei ole suuri vastamata küsimusi, ja selle alusel saab etendust mängida.
+                            esineja saab selle kohta teate. Kinnitatud plaan on
+                            märge, et tehnikaplaanis ei ole suuri vastamata
+                            küsimusi, ja selle alusel saab etendust mängida.
                         </div>
                     </div>
                     <R10Button
@@ -278,8 +296,8 @@ async function confirmPlan(): Promise<void> {
                 </template>
             </div>
             <div>
-                Kui plaan on valmis, vajuta „Esita tehnikatiimile“ — alles siis
-                saab tehnikatiim sellest teate.
+                Kui plaan on valmis, vajuta „Esita plaan“ — alles siis saab
+                tehnikatiim sellest teate.
             </div>
         </R10Notice>
 
@@ -289,7 +307,14 @@ async function confirmPlan(): Promise<void> {
                  label nothing the words do not already say, so they stay
                  `aria-hidden` and the button reads the same to a screen
                  reader as it did without them. -->
-            <R10Button variant="outline" size="lg" @click="$emit('download')">
+            <R10Button
+                variant="outline"
+                size="lg"
+                :disabled="unsavedChanges"
+                :title="unsavedChanges ? unsavedHint : undefined"
+                data-test="open-pdf"
+                @click="$emit('download')"
+            >
                 Ava PDF
                 <Download class="h-4 w-4" aria-hidden="true" />
             </R10Button>
@@ -297,7 +322,9 @@ async function confirmPlan(): Promise<void> {
                 <R10Button
                     variant="outline"
                     size="md"
-                    :disabled="busy"
+                    :disabled="busy || !linkAvailable"
+                    :title="unsavedChanges ? unsavedHint : undefined"
+                    data-test="share-link"
                     @click="$emit('create-link')"
                 >
                     Jagatav link
@@ -327,6 +354,11 @@ async function confirmPlan(): Promise<void> {
                     variant="primary"
                     size="md"
                     :disabled="busy"
+                    :class="
+                        unsavedChanges
+                            ? 'animate-[r10pulse_2s_ease-out_infinite] motion-reduce:animate-none'
+                            : undefined
+                    "
                     data-test="submit-plan"
                     @click="$emit('submit')"
                 >
@@ -339,6 +371,46 @@ async function confirmPlan(): Promise<void> {
                 </R10Button>
             </template>
         </div>
+
+        <!-- Somebody else saved the plan while this screen showed an older
+             version. Neither way out is taken for the editor: reloading loses
+             their changes, overwriting loses the other person's. -->
+        <R10Notice
+            v-if="staleRevision !== null"
+            class="r10-no-print mt-4"
+            data-test="stale-revision"
+        >
+            <div class="mb-0.5 font-r10-body text-sm font-bold">
+                Plaani on vahepeal muudetud — nüüd versioon
+                {{ staleRevision }}.
+            </div>
+            <div>
+                Keegi teine salvestas plaani pärast seda, kui sa selle avasid.
+                „Lae uuesti“ toob ette uusima versiooni — sinu salvestamata
+                muudatused lähevad kaotsi. „Kirjuta üle“ salvestab sinu
+                versiooni teise inimese muudatuste üle - tema muudatused lähevad
+                kaotsi.
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2.5">
+                <R10Button
+                    variant="outline"
+                    size="sm"
+                    data-test="reload-latest"
+                    @click="$emit('reload-latest')"
+                >
+                    Lae uuesti
+                </R10Button>
+                <R10Button
+                    variant="primary"
+                    size="sm"
+                    :disabled="busy"
+                    data-test="overwrite"
+                    @click="$emit('overwrite')"
+                >
+                    Kirjuta üle
+                </R10Button>
+            </div>
+        </R10Notice>
 
         <R10Notice v-if="saveError" class="r10-no-print mt-4">
             {{ saveError }}

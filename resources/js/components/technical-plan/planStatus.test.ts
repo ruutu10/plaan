@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { blankPlan } from './plan';
-import { canSaveDraft, isArchived, isDelivered, isDraft } from './planStatus';
+import {
+    canSaveDraft,
+    isArchived,
+    isDelivered,
+    isDraft,
+    primaryActionLabel,
+} from './planStatus';
 
 describe('isDelivered', () => {
     it('counts the statuses the technical team is already holding', () => {
@@ -71,5 +77,23 @@ describe('canSaveDraft', () => {
         expect(
             canSaveDraft({ token: 'R10-2026-abc', status: 'archived' }),
         ).toBe(false);
+    });
+});
+
+describe('primaryActionLabel', () => {
+    it('hands in a plan the crew has not been given yet', () => {
+        expect(primaryActionLabel('draft', false)).toBe('Esita plaan');
+        expect(primaryActionLabel('archived', false)).toBe('Esita plaan');
+        expect(primaryActionLabel('draft', true)).toBe('Esitan…');
+    });
+
+    it('saves the changes onto a plan the crew is already holding', () => {
+        expect(primaryActionLabel('submitted', false)).toBe(
+            'Salvesta muudatused',
+        );
+        expect(primaryActionLabel('received', false)).toBe(
+            'Salvesta muudatused',
+        );
+        expect(primaryActionLabel('received', true)).toBe('Salvestan…');
     });
 });

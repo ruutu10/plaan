@@ -74,6 +74,11 @@ class StoreTechnicalPlanRequest extends FormRequest
             'token' => ['nullable', 'string', 'exists:technical_plans,token'],
             'submit' => ['boolean'],
 
+            // The revision the editor's screen was showing, and whether they
+            // chose to save over a newer one; see App\Actions\SaveTechnicalPlan.
+            'baseRevision' => ['nullable', 'integer', 'min:1'],
+            'force' => ['boolean'],
+
             // The night is the only thing the wizard's first block contributes:
             // the format, the group, the date and the running time are read off
             // the performance rather than taken from the client, so whatever

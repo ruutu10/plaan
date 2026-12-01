@@ -25,6 +25,7 @@
             "plan": {
                 "token": "R10-2026-abc123def456",
                 "status": "submitted",
+                "revision": 3,
                 "submittedAt": "2026-07-20T10:00:00+00:00",
                 "meta": {
                     "performanceId": 7,
@@ -202,6 +203,7 @@
             "expected": {
                 "token": "R10-2026-abc123def456",
                 "statusLabel": "Esitatud",
+                "revisionLabel": "Versioon 3",
                 "formatName": "Öölaul",
                 "performer": "Teater Kuu",
                 "contact": "esineja@example.com",
@@ -356,6 +358,7 @@
             "plan": {
                 "token": null,
                 "status": "draft",
+                "revision": null,
                 "submittedAt": null,
                 "meta": {
                     "performanceId": null,
@@ -388,6 +391,7 @@
             "expected": {
                 "token": null,
                 "statusLabel": "Mustand",
+                "revisionLabel": "Salvestamata",
                 "formatName": "—",
                 "performer": "—",
                 "contact": "—",
@@ -413,6 +417,7 @@
             "plan": {
                 "token": "R10-2026-000000000000",
                 "status": "received",
+                "revision": 1,
                 "submittedAt": null,
                 "meta": {
                     "performanceId": null,
@@ -446,6 +451,7 @@
             "expected": {
                 "token": "R10-2026-000000000000",
                 "statusLabel": "Tehniku kinnitatud",
+                "revisionLabel": "Versioon 1",
                 "formatName": "Proov",
                 "performer": "Trupp",
                 "contact": "tehnik@example.com",

@@ -513,6 +513,52 @@ class TechnicalPlanAdminTest extends TestCase
         $this->assertSame($performance->id, $plan->fresh()->performance_id);
     }
 
+    public function test_moving_a_plan_to_another_performance_moves_it_on_a_revision(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create(['revision' => 2]);
+        $performance = Performance::factory()->create(['date' => now()->addDays(10)]);
+
+        $this->actingAs($this->technician())
+            ->patch(route('technical-plans.update-performance', $plan), ['performance_id' => $performance->id]);
+
+        $this->assertSame(3, $plan->fresh()->revision);
+    }
+
+    public function test_picking_the_night_a_plan_is_already_under_keeps_its_revision(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create(['revision' => 2]);
+
+        $this->actingAs($this->technician())
+            ->patch(route('technical-plans.update-performance', $plan), ['performance_id' => $plan->performance_id]);
+
+        $this->assertSame(2, $plan->fresh()->revision);
+    }
+
+    public function test_confirming_a_plan_keeps_its_revision(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create(['revision' => 2]);
+
+        $this->actingAs($this->technician())
+            ->postJson(route('technical-plan.confirm', $plan))
+            ->assertOk();
+
+        $this->assertSame(2, $plan->fresh()->revision);
+    }
+
+    public function test_the_overview_and_the_details_page_show_the_revision(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create(['revision' => 5]);
+        $technician = $this->technician();
+
+        $this->actingAs($technician)
+            ->get(route('technical-plans.index'))
+            ->assertInertia(fn (Assert $page) => $page->where('plans.0.revision', 5));
+
+        $this->actingAs($technician)
+            ->get(route('technical-plans.show', $plan))
+            ->assertInertia(fn (Assert $page) => $page->where('plan.revision', 5));
+    }
+
     public function test_moving_a_plan_to_another_performance_dispatches_an_event(): void
     {
         Event::fake([TechnicalPlanPerformanceChanged::class]);

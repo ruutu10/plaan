@@ -213,7 +213,16 @@ class TechnicalPlanController extends Controller
             return to_route('technical-plans.show', $plan);
         }
 
-        $plan->update(['performance_id' => $performance->getKey()]);
+        // Another night is another header on the printed plan, so it is a new
+        // revision of it. No stale check: the move is one field picked on a
+        // page that has just been loaded.
+        $plan->performance_id = $performance->getKey();
+
+        if ($plan->hasContentChanges()) {
+            $plan->revision++;
+        }
+
+        $plan->save();
 
         TechnicalPlanPerformanceChanged::dispatch($plan, $previousPerformance, $performance, $request->user());
 
@@ -425,7 +434,14 @@ class TechnicalPlanController extends Controller
         // already holding this plan is what decides if submitting mails again.
         $previousStatus = $plan->exists ? $plan->status : null;
 
-        $plan = $save->handle($plan, $data, $user, $submitting);
+        $plan = $save->handle(
+            $plan,
+            $data,
+            $user,
+            $submitting,
+            $request->filled('baseRevision') ? $request->integer('baseRevision') : null,
+            $request->boolean('force'),
+        );
 
         // Only once the files are in place does the plan mail out complete —
         // the notification links to the plan's stored attachments.

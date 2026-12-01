@@ -168,6 +168,11 @@ export interface PlanExtra {
 export interface Plan {
     token: string | null;
     status: string;
+    /**
+     * Which save of its content the plan is at, counted from 1. Null while it
+     * has never been saved.
+     */
+    revision: number | null;
     submittedAt: string | null;
     /**
      * The email of whoever handed the plan in — the document's contact, shown
@@ -229,6 +234,8 @@ export interface PlanDocumentFile {
 export interface PlanDocument {
     token: string | null;
     statusLabel: string;
+    /** "Versioon N", or "Salvestamata" for a plan never saved. */
+    revisionLabel: string;
     formatName: string;
     performer: string;
     contact: string;
@@ -307,6 +314,8 @@ export interface AdminPlanRow {
     submittedByEmail: string | null;
     status: string;
     statusLabel: string;
+    /** Which save of its content the plan is at, counted from 1. */
+    revision: number;
     /** ISO 8601 UTC instant. */
     submittedAt: string | null;
     /** When a technician approved the plan; null while it is unapproved. */

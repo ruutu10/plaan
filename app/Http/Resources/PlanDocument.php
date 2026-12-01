@@ -65,6 +65,7 @@ class PlanDocument extends JsonResource
         return [
             'token' => $plan['token'] ?? null,
             'statusLabel' => self::statusLabel($plan['status'] ?? null),
+            'revisionLabel' => self::revisionLabel($plan['revision'] ?? null),
 
             'formatName' => self::dash($meta['formatName'] ?? null),
             'performer' => self::dash($meta['performer'] ?? null),
@@ -181,6 +182,16 @@ class PlanDocument extends JsonResource
     public static function statusLabel(mixed $status): string
     {
         return (TechnicalPlanStatus::tryFrom((string) $status) ?? TechnicalPlanStatus::Draft)->label();
+    }
+
+    /**
+     * Which save of the plan the document shows, so a printed copy can be held
+     * up against the plan as it stands. A plan that has never been saved has
+     * no revision yet, and says so.
+     */
+    public static function revisionLabel(mixed $revision): string
+    {
+        return is_numeric($revision) ? 'Versioon '.(int) $revision : 'Salvestamata';
     }
 
     /**

@@ -22,6 +22,7 @@ class TechnicalPlanFactory extends Factory
     {
         return [
             'status' => TechnicalPlanStatus::Draft,
+            'revision' => 1,
             'user_id' => User::factory(),
             'performance_id' => Performance::factory(),
             'sound' => [

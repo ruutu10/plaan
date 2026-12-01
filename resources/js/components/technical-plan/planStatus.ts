@@ -11,6 +11,19 @@ export function isDelivered(status: string): boolean {
 }
 
 /**
+ * What the review page's main button says. Until the technical team has the
+ * plan it is handed in; once they do, pressing it saves the changes onto the
+ * plan they are already holding, and the crew is not told all over again.
+ */
+export function primaryActionLabel(status: string, busy: boolean): string {
+    if (isDelivered(status)) {
+        return busy ? 'Salvestan…' : 'Salvesta muudatused';
+    }
+
+    return busy ? 'Esitan…' : 'Esita plaan';
+}
+
+/**
  * Whether a plan is still its author's own work in progress. Mirrors
  * `TechnicalPlanStatus::Draft`: nobody has been told about it, and it is theirs
  * to keep saving until they hand it in.

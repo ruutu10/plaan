@@ -187,6 +187,7 @@ export function blankPlan(): Plan {
     return {
         token: null,
         status: 'draft',
+        revision: null,
         submittedAt: null,
         authorEmail: null,
         meta: {
@@ -254,6 +255,7 @@ export function hydratePlan(payload: Partial<Plan> | null | undefined): Plan {
         // A saved plan keeps the status it was loaded with; only a plan that
         // has never reached the server is a draft.
         status: payload.status ?? base.status,
+        revision: payload.revision ?? null,
         submittedAt: payload.submittedAt ?? null,
         authorEmail: payload.authorEmail ?? null,
         meta: mergeDefined(base.meta, payload.meta),

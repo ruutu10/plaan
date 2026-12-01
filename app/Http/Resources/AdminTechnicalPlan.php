@@ -55,6 +55,7 @@ class AdminTechnicalPlan extends JsonResource
      *     submittedByEmail: string|null,
      *     status: string,
      *     statusLabel: string,
+     *     revision: int,
      *     submittedAt: string|null,
      *     approvedAt: string|null,
      *     url: string,
@@ -90,6 +91,7 @@ class AdminTechnicalPlan extends JsonResource
             'submittedByEmail' => $plan->user?->email,
             'status' => $plan->status->value,
             'statusLabel' => $plan->status->label(),
+            'revision' => $plan->revision,
             'submittedAt' => $plan->submitted_at?->toIso8601String(),
             // Stays set once the plan is archived, so a screen can still say
             // whether a technician ever approved it.

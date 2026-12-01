@@ -68,6 +68,11 @@ const columns: ListingColumn<AdminPlanRow>[] = [
         sortBy: (plan) => plan.statusLabel,
         filterBy: (plan) => plan.statusLabel,
     },
+    {
+        id: 'revision',
+        label: 'Versioon',
+        sortBy: (plan) => plan.revision,
+    },
     { label: 'Tegevused', align: 'right', srOnly: true },
 ];
 </script>
@@ -138,6 +143,12 @@ const columns: ListingColumn<AdminPlanRow>[] = [
                             : 'Pole veel kinnitatud'
                     }}
                 </span>
+            </td>
+            <td
+                class="px-5 py-4 align-top text-r10-grey-500"
+                data-test="technical-plan-revision"
+            >
+                {{ plan.revision }}
             </td>
             <td class="px-5 py-4 text-right align-top">
                 <div class="flex justify-end gap-2">

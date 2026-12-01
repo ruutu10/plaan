@@ -216,6 +216,20 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
+                    Versioon
+                </dt>
+                <dd
+                    class="mt-1 text-r10-ink"
+                    data-test="technical-plan-revision"
+                >
+                    {{ plan.revision }}
+                </dd>
+            </div>
+
+            <div>
+                <dt
+                    class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
+                >
                     Tehniku kinnitus
                 </dt>
                 <dd
