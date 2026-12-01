@@ -304,7 +304,7 @@ järel saadetud kirjas. Siit saad:
   keegi teine salvestanud, sinu salvestust vastu ei võeta. Ekraanile tuleb
   teade, kus saad valida: **„Lae uuesti“** toob ette uusima versiooni (sinu
   salvestamata muudatused lähevad kaotsi) või **„Kirjuta üle“** salvestab sinu
-  versiooni teise inimese muudatuste peale.
+  versiooni teise inimese muudatuste üle (tema muudatused lähevad kaotsi).
 - Jagamislingiga avatud plaani ei hoita sinu brauseri kohaliku
   mustandina.
 - Kui meeldetuletuse link nimetab etenduse ja sinu kohalik mustand on *mõne

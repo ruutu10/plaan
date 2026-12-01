@@ -388,7 +388,8 @@ async function confirmPlan(): Promise<void> {
                 Keegi teine salvestas plaani pärast seda, kui sa selle avasid.
                 „Lae uuesti“ toob ette uusima versiooni — sinu salvestamata
                 muudatused lähevad kaotsi. „Kirjuta üle“ salvestab sinu
-                versiooni teise inimese muudatuste peale.
+                versiooni teise inimese muudatuste üle - tema muudatused lähevad
+                kaotsi.
             </div>
             <div class="mt-3 flex flex-wrap gap-2.5">
                 <R10Button
