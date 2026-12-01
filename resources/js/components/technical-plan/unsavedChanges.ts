@@ -47,3 +47,19 @@ export function hasUnsavedChanges(state: {
         state.uploading || state.currentFingerprint !== state.savedFingerprint
     );
 }
+
+/** What the editor is asked before a visit takes them off the plan. */
+export const LEAVE_PROMPT =
+    'Plaanis on salvestamata muudatusi. Kui lahkud, lähevad need kaotsi. Kas lahkuda?';
+
+/**
+ * Whether an in-app visit takes the editor off the plan they are on. A
+ * prefetch only warms a link up on hover, and a visit to the same address
+ * reloads the plan in place, which the wizard only does on purpose.
+ */
+export function leavesPage(
+    visit: { url: URL; prefetch: boolean },
+    currentPathname: string,
+): boolean {
+    return !visit.prefetch && visit.url.pathname !== currentPathname;
+}

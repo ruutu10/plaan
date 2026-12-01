@@ -41,6 +41,8 @@ import StandardInfoStep from '@/components/technical-plan/steps/StandardInfoStep
 import {
     hasUnsavedChanges,
     hasUploadsInFlight,
+    LEAVE_PROMPT,
+    leavesPage,
 } from '@/components/technical-plan/unsavedChanges';
 import UnsavedChangesNotice from '@/components/technical-plan/UnsavedChangesNotice.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
@@ -184,20 +186,62 @@ function markSaved(): void {
 }
 
 /**
- * Ask before the browser leaves a saved plan with changes on it. A plan never
- * saved is not asked about: this browser keeps it as its local draft, so
- * nothing is lost by leaving. A saved one has no such copy.
+ * Whether leaving now would lose work. Only a saved plan is asked about: a
+ * plan never saved is kept in this browser as its local draft, so nothing is
+ * lost by leaving it. A saved one has no such copy.
  */
-function warnBeforeLeaving(event: BeforeUnloadEvent): void {
-    if (unsavedChanges.value && plan.token !== null) {
+const leavingLosesChanges = computed(
+    () => unsavedChanges.value && plan.token !== null,
+);
+
+/**
+ * Off while the wizard moves its own address — adopting a saved plan's URL,
+ * starting over — which keeps the plan on screen and loses nothing.
+ */
+let askBeforeLeaving = true;
+
+/** Visit an address of the wizard's own without the leave prompt. */
+function visitWithoutAsking(
+    url: string,
+    options: Parameters<typeof router.visit>[1],
+): void {
+    askBeforeLeaving = false;
+
+    try {
+        router.visit(url, options);
+    } finally {
+        askBeforeLeaving = true;
+    }
+}
+
+/** Ask before the browser itself leaves: a reload, a closed tab, a typed address. */
+function warnBeforeUnload(event: BeforeUnloadEvent): void {
+    if (leavingLosesChanges.value) {
         event.preventDefault();
     }
 }
 
-onMounted(() => window.addEventListener('beforeunload', warnBeforeLeaving));
-onBeforeUnmount(() =>
-    window.removeEventListener('beforeunload', warnBeforeLeaving),
-);
+let removeLeaveGuard: (() => void) | null = null;
+
+onMounted(() => {
+    window.addEventListener('beforeunload', warnBeforeUnload);
+
+    // Links inside the app never unload the page, so they are asked here.
+    removeLeaveGuard = router.on('before', (event) => {
+        if (
+            askBeforeLeaving &&
+            leavingLosesChanges.value &&
+            leavesPage(event.detail.visit, window.location.pathname)
+        ) {
+            return window.confirm(LEAVE_PROMPT);
+        }
+    });
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('beforeunload', warnBeforeUnload);
+    removeLeaveGuard?.();
+});
 
 // AI state
 const aiLoading = ref(false);
@@ -287,7 +331,7 @@ function reset(): void {
     const wizardUrl = technicalPlan.index.url();
 
     if (window.location.pathname !== wizardUrl) {
-        router.visit(wizardUrl, {
+        visitWithoutAsking(wizardUrl, {
             replace: true,
             preserveState: true,
             preserveScroll: true,
@@ -472,7 +516,7 @@ function adoptPlanUrl(url: string): void {
         return;
     }
 
-    router.visit(pathname, {
+    visitWithoutAsking(pathname, {
         replace: true,
         preserveState: true,
         preserveScroll: true,
@@ -685,8 +729,8 @@ function overwrite(): void {
 /**
  * Throw away this screen's changes and load the plan as the server now holds
  * it. The page's own state goes with them, so the wizard starts again from the
- * stored plan; an Inertia visit, so the browser's leave prompt does not ask
- * again about what the notice has already warned of.
+ * stored plan. It stays on the plan's own address, so the leave prompt does
+ * not ask again about what the notice has already warned of.
  */
 function reloadLatest(): void {
     router.visit(window.location.pathname, {

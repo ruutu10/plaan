@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { blankPlan } from './plan';
-import { hasUnsavedChanges, hasUploadsInFlight } from './unsavedChanges';
+import {
+    hasUnsavedChanges,
+    hasUploadsInFlight,
+    leavesPage,
+} from './unsavedChanges';
 
 describe('hasUnsavedChanges', () => {
     const saved = { editable: true, uploading: false };
@@ -95,5 +99,25 @@ describe('hasUploadsInFlight', () => {
         ];
 
         expect(hasUploadsInFlight(plan)).toBe(false);
+    });
+});
+
+describe('leavesPage', () => {
+    const here = '/tehnikaplaan/p/R10-2026-ABC';
+    const to = (path: string, prefetch = false) => ({
+        url: new URL(path, 'https://plaan.test'),
+        prefetch,
+    });
+
+    it('counts a visit to another address as leaving', () => {
+        expect(leavesPage(to('/tehnikaplaanid'), here)).toBe(true);
+    });
+
+    it('does not count a prefetch on hover', () => {
+        expect(leavesPage(to('/tehnikaplaanid', true), here)).toBe(false);
+    });
+
+    it('does not count reloading the plan in place', () => {
+        expect(leavesPage(to(`${here}?tab=1`), here)).toBe(false);
     });
 });
