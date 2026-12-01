@@ -629,6 +629,63 @@ class TechnicalPlanTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('canEdit', true));
     }
 
+    public function test_the_public_link_opens_an_archived_plan_read_only_for_its_author(): void
+    {
+        // The plan's night has been played: even its own author reads it as
+        // a record rather than reopening it in the wizard.
+        $plan = TechnicalPlan::factory()->for($this->user)->archived()->create();
+
+        $this->get(route('technical-plan.public', $plan))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('initialPlan.status', TechnicalPlanStatus::Archived->value)
+                ->where('canEdit', false));
+    }
+
+    public function test_the_public_link_opens_an_archived_plan_read_only_for_the_crew(): void
+    {
+        $this->user->givePermissionTo(TechnicalPlan::EDIT_ALL_PERMISSION);
+        $plan = TechnicalPlan::factory()->archived()->create();
+
+        $this->get(route('technical-plan.public', $plan))
+            ->assertInertia(fn (Assert $page) => $page->where('canEdit', false));
+    }
+
+    public function test_saving_over_an_archived_plan_is_refused(): void
+    {
+        // A wizard loaded before the plan was archived still holds its key;
+        // the save it sends must not rewrite the record of a night played.
+        $token = $this->savePlan()->json('token');
+        $plan = TechnicalPlan::firstWhere('token', $token);
+        $plan->update(['status' => TechnicalPlanStatus::Archived]);
+
+        $this->savePlan([
+            'token' => $token,
+            'extra' => ['notes' => 'Hiline muudatus.'],
+        ])
+            ->assertStatus(409)
+            ->assertJson(['archived' => true]);
+
+        $plan->refresh();
+        $this->assertSame(TechnicalPlanStatus::Archived, $plan->status);
+        $this->assertNotSame('Hiline muudatus.', $plan->extra['notes'] ?? null);
+        $this->assertSame(1, $plan->revision);
+    }
+
+    public function test_submitting_an_archived_plan_is_refused_and_tells_nobody(): void
+    {
+        $token = $this->savePlan()->json('token');
+        $plan = TechnicalPlan::firstWhere('token', $token);
+        $plan->update(['status' => TechnicalPlanStatus::Archived]);
+
+        Notification::fake();
+
+        $this->savePlan(['token' => $token, 'submit' => true])->assertStatus(409);
+
+        $this->assertSame(TechnicalPlanStatus::Archived, $plan->refresh()->status);
+        Notification::assertNothingSent();
+    }
+
     public function test_the_public_link_sends_a_login_back_to_the_plan(): void
     {
         $plan = TechnicalPlan::factory()->submitted()->create();

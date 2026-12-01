@@ -256,8 +256,12 @@ class TechnicalPlanController extends Controller
             'config' => $this->wizardConfig(),
             'initialPlan' => TechnicalPlanResource::make($plan)->resolve(),
             // The visitor is standing on the plan's own URL, so they hold its
-            // key — what is left to settle is whether they are signed in.
-            'canEdit' => $user !== null && $plan->isEditableBy($user, $plan->token),
+            // key — what is left to settle is whether they are signed in, and
+            // whether the plan's night is still to be played: an archived plan
+            // is a record of one that has been, and is read, not rewritten.
+            'canEdit' => $user !== null
+                && $plan->status !== TechnicalPlanStatus::Archived
+                && $plan->isEditableBy($user, $plan->token),
             // A shared plan carries its own night and opens at the beginning.
             'initialPerformance' => null,
             // The plan is already filled in, so the link opens on the review
@@ -393,7 +397,7 @@ class TechnicalPlanController extends Controller
     public function store(
         StoreTechnicalPlanRequest $request,
         SaveTechnicalPlan $save,
-    ): SavedTechnicalPlanResource {
+    ): SavedTechnicalPlanResource|JsonResponse {
         $data = $request->validated();
         $submitting = (bool) ($data['submit'] ?? false);
         $user = $request->user();
@@ -416,6 +420,22 @@ class TechnicalPlanController extends Controller
             ]);
 
             abort(403);
+        }
+
+        // An archived plan's night has been played; the wizard opens it read
+        // only, and a save from a screen loaded before it was archived is
+        // refused here rather than rewriting the record of that night. The
+        // crew can still move it out of the archive from its details page.
+        if ($plan->exists && $plan->status === TechnicalPlanStatus::Archived) {
+            Log::info('Refused a write to an archived plan', [
+                'plan_id' => $plan->id,
+                'user_id' => $user->id,
+            ]);
+
+            return response()->json([
+                'message' => 'See plaan on arhiveeritud ja seda ei saa enam muuta.',
+                'archived' => true,
+            ], HttpResponse::HTTP_CONFLICT);
         }
 
         // Someone other than the author working on a plan is the share link

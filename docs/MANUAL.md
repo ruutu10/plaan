@@ -119,7 +119,7 @@ püsiv jagamistunnus kujul `R10-2026-XXXXXXXXXXXX`.
 | **Mustand** | Salvestatud, aga üle andmata. Ikka veel esineja enda oma. |
 | **Esitatud** | Antud tehnikatiimile üle. |
 | **Tehniku kinnitatud** | Tehnik on plaani näinud ja kinnitanud, suuri küsimusi ega täpsustusi ei olnud. |
-| **Arhiveeritud** | Etendus on ära mängitud. |
+| **Arhiveeritud** | Etendus on ära mängitud. Plaani saab ainult lugeda - seda ei saa enam keegi muuta. |
 
 Esitatud ja kinnitatud plaanid on need, mille järgi tehnikatiim töötab - neid
 loeb töölaud kokku ja need peatavad meeldetuletuskirjad. Arhiveeritud plaane ei

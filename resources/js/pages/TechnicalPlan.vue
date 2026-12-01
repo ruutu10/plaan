@@ -27,7 +27,10 @@ import {
     planKey,
     showValidationKey,
 } from '@/components/technical-plan/planKey';
-import { isDelivered } from '@/components/technical-plan/planStatus';
+import {
+    isArchived,
+    isDelivered,
+} from '@/components/technical-plan/planStatus';
 import R10Button from '@/components/technical-plan/R10Button.vue';
 import { soundHasSource } from '@/components/technical-plan/sceneSounds';
 import Stepper from '@/components/technical-plan/Stepper.vue';
@@ -130,6 +133,13 @@ const step = ref(props.initialStep);
 const viewingOnly = computed(
     () => !props.canEdit && props.initialPlan !== null,
 );
+
+/**
+ * An archived plan: its night has been played, so nobody may change it — the
+ * server answers `canEdit` false for it whoever is asking, and logging in would
+ * not unlock it. The review page is all there is, and no step leads to login.
+ */
+const archived = computed(() => isArchived(props.initialPlan?.status ?? null));
 
 /** Whether the login step (0) is what the main panel is showing. */
 const showLogin = ref(!props.canEdit && props.initialPlan === null);
@@ -343,7 +353,10 @@ function goTo(index: number): void {
     // Every step of a plan somebody is only reading is behind the login: the
     // stepper stays there to say so, and asking for one takes them to it.
     if (viewingOnly.value) {
-        openLogin();
+        // Logging in would not open an archived plan, so it is not offered.
+        if (!archived.value) {
+            openLogin();
+        }
 
         return;
     }
@@ -856,8 +869,8 @@ watch(
                 :step="step"
                 :optional-steps="[2, 5, 6]"
                 :login-active="showLogin"
-                :wizard-clickable="canEdit || viewingOnly"
-                :login-clickable="!canEdit"
+                :wizard-clickable="canEdit || (viewingOnly && !archived)"
+                :login-clickable="!canEdit && !archived"
                 :show-reset="canEdit"
                 :unsaved-changes="unsavedChanges"
                 @go="goTo"
@@ -888,6 +901,7 @@ watch(
                     <ReviewStep
                         v-else
                         :read-only="!canEdit"
+                        :archived="archived"
                         :submitting="submitting"
                         :saving-draft="savingDraft"
                         :just-submitted="justSubmitted"

@@ -57,6 +57,11 @@ const props = withDefaults(
          */
         readOnly?: boolean;
         /**
+         * Whether the plan has been archived — its night played — which is why
+         * it is read only for everybody, signed in or not.
+         */
+        archived?: boolean;
+        /**
          * Whether the plan on screen has changes the server does not hold. The
          * PDF and the share link wait for them to be saved, so no copy of the
          * plan leaves this browser that nobody else can see.
@@ -68,7 +73,12 @@ const props = withDefaults(
          */
         staleRevision?: number | null;
     }>(),
-    { readOnly: false, unsavedChanges: false, staleRevision: null },
+    {
+        readOnly: false,
+        archived: false,
+        unsavedChanges: false,
+        staleRevision: null,
+    },
 );
 
 defineEmits<{
@@ -198,7 +208,11 @@ async function confirmPlan(): Promise<void> {
                 v-if="readOnly"
                 eyebrow="Ülevaade"
                 title="Etenduse tehnikaplaan"
-                lead="See tehnikaplaan on jagatud avaliku lingi kaudu."
+                :lead="
+                    archived
+                        ? 'See tehnikaplaan on arhiveeritud.'
+                        : 'See tehnikaplaan on jagatud avaliku lingi kaudu.'
+                "
             />
 
             <StepHeader
@@ -208,7 +222,12 @@ async function confirmPlan(): Promise<void> {
                 lead="Kontrolli plaan üle. Salvesta see mustandina, et hiljem edasi teha, või esita tehnikatiimile. Salvestatud plaani saab ka PDF-ina alla laadida või jagatava lingina välja saata."
             />
 
-            <R10Notice v-if="readOnly" class="mb-6">
+            <R10Notice v-if="archived" class="mb-6" data-test="archived-notice">
+                Selle tehnikaplaani etendus on toimunud ja plaan on
+                arhiveeritud, seega saad seda ainult lugeda.
+            </R10Notice>
+
+            <R10Notice v-else-if="readOnly" class="mb-6">
                 Avaliku lingiga jagatud tehnikaplaane saad ainult lugeda. Plaani
                 sisu muutmiseks palun logi sisse.
             </R10Notice>
