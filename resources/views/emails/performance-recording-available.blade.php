@@ -1,7 +1,7 @@
 {{--
     The word to a plan's author that the video of their night is up: that there
-    is one, where to watch it, and — once read off its subtitles — what the
-    night was about.
+    is one, where to watch it, and — once read off its subtitles — the topics
+    the night touched on.
 --}}
 @php
     $link = 'color:#e85f30; text-decoration:underline;';
@@ -59,24 +59,20 @@
         </table>
     @endif
 
-    @if ($plotSummary)
-        <h2 style="margin:28px 0 8px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:16px; line-height:1.3; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#0c0f16;">
-            Sisukokkuvõte
+    @if ($plotTags !== [])
+        <h2 style="margin:32px 0 14px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:18px; line-height:1.3; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#0c0f16;">
+            Etenduses käsitletavad teemad
         </h2>
 
-        <p style="margin:0 0 12px 0; font-size:16px; line-height:1.6; white-space:pre-line;">{{ $plotSummary }}</p>
+        <p style="margin:0 0 12px 0; font-size:16px; line-height:1.4;">
+            @foreach ($plotTags as $tag)
+                <span style="display:inline-block; margin:0 6px 8px 0; padding:8px 16px; border-radius:999px; background-color:#e85f30; font-weight:700; color:#ffffff; white-space:nowrap;">{{ $tag }}</span>
+            @endforeach
+        </p>
 
-        @if ($plotTags !== [])
-            <p style="margin:0 0 12px 0; font-size:13px; line-height:2;">
-                @foreach ($plotTags as $tag)
-                    <span style="display:inline-block; margin:0 4px 0 0; padding:0 10px; border-radius:999px; background-color:#f2f4f7; color:#0c0f16; white-space:nowrap;">{{ $tag }}</span>
-                @endforeach
-            </p>
-        @endif
-
-        @if ($plotSummaryIsGenerated)
+        @if ($plotTagsAreGenerated)
             <p style="margin:0 0 4px 0; font-size:13px; line-height:1.5; color:#6b7386;">
-                Kokkuvõte ja sildid on koostatud tehisaru abil salvestuse automaatsetest subtiitritest ning võib sisaldada vigu.
+                Teemad on tuvastatud tehisaru abil salvestuse automaatsetest subtiitritest ning võivad sisaldada vigu.
             </p>
         @endif
     @endif

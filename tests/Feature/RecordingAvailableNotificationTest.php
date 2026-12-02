@@ -679,7 +679,7 @@ class RecordingAvailableNotificationTest extends TestCase
         Notification::assertNothingSent();
     }
 
-    public function test_the_letter_carries_the_generated_summary_tags_and_disclaimer(): void
+    public function test_the_letter_carries_the_generated_topics_and_disclaimer_but_not_the_summary(): void
     {
         $performance = Performance::factory()->create();
         $author = User::factory()->ofTheHouse()->create();
@@ -692,17 +692,18 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $html = (string) (new PerformanceRecordingAvailable($recording))->toMail($author)->render();
 
-        $this->assertStringContainsString('Sisukokkuvõte', $html);
-        $this->assertStringContainsString('Trupp lendas kosmoselaevaga Saaremaale.', $html);
+        $this->assertStringContainsString('Etenduses käsitletavad teemad', $html);
         $this->assertStringContainsString('kosmos', $html);
         $this->assertStringContainsString('reis', $html);
-        $this->assertStringContainsString('koostatud tehisaru abil', $html);
+        $this->assertStringContainsString('tuvastatud tehisaru abil', $html);
+        $this->assertStringNotContainsString('Sisukokkuvõte', $html);
+        $this->assertStringNotContainsString('Trupp lendas kosmoselaevaga Saaremaale.', $html);
     }
 
     /**
      * The crew's own words are not put down to the model.
      */
-    public function test_a_hand_written_summary_is_shown_without_the_disclaimer(): void
+    public function test_hand_written_topics_are_shown_without_the_disclaimer(): void
     {
         $performance = Performance::factory()->create();
         $author = User::factory()->ofTheHouse()->create();
@@ -710,24 +711,30 @@ class RecordingAvailableNotificationTest extends TestCase
         $recording = PerformanceRecording::factory()
             ->for($performance)
             ->forItem(self::ITEM_ID)
-            ->create(['plot_summary' => 'Tehniku kirjutatud.']);
+            ->create(['plot_summary' => 'Tehniku kirjutatud.', 'plot_tags' => ['improteater']]);
 
         $html = (string) (new PerformanceRecordingAvailable($recording))->toMail($author)->render();
 
-        $this->assertStringContainsString('Tehniku kirjutatud.', $html);
+        $this->assertStringContainsString('Etenduses käsitletavad teemad', $html);
+        $this->assertStringContainsString('improteater', $html);
+        $this->assertStringNotContainsString('Tehniku kirjutatud.', $html);
         $this->assertStringNotContainsString('tehisaru', $html);
     }
 
-    public function test_a_letter_without_a_summary_leaves_the_section_out(): void
+    public function test_a_letter_without_topics_leaves_the_section_out(): void
     {
         $performance = Performance::factory()->create();
         $author = User::factory()->ofTheHouse()->create();
 
-        $html = (string) (new PerformanceRecordingAvailable($this->recordingFor($performance)))
-            ->toMail($author)
-            ->render();
+        $recording = PerformanceRecording::factory()
+            ->for($performance)
+            ->forItem(self::ITEM_ID)
+            ->withPlotSummary('Trupp lendas kosmoselaevaga Saaremaale.', [])
+            ->create();
 
-        $this->assertStringNotContainsString('Sisukokkuvõte', $html);
+        $html = (string) (new PerformanceRecordingAvailable($recording))->toMail($author)->render();
+
+        $this->assertStringNotContainsString('Etenduses käsitletavad teemad', $html);
         $this->assertStringNotContainsString('tehisaru', $html);
     }
 
