@@ -209,7 +209,7 @@ const linkClass =
                                 :colspan="5"
                                 :class="[
                                     cellClass,
-                                    'bg-r10-grey-100 text-center font-r10-display text-xs font-semibold tracking-[0.16em] text-r10-navy uppercase',
+                                    'border-y-2 border-y-r10-navy bg-r10-grey-100 text-center font-r10-display text-sm font-bold tracking-[0.16em] text-r10-navy uppercase',
                                 ]"
                             >
                                 {{ scene.name }}
@@ -268,7 +268,7 @@ const linkClass =
                 </div>
                 <div
                     v-else-if="block.kind === 'intermission'"
-                    class="mt-4 break-inside-avoid border border-r10-grey-200 bg-r10-grey-100 px-2.5 py-1.5 text-center font-r10-display text-xs font-semibold tracking-[0.16em] text-r10-navy uppercase first:mt-0"
+                    class="mt-4 break-inside-avoid border-y-2 border-r10-navy bg-r10-grey-100 px-2.5 py-2 text-center font-r10-display text-sm font-bold tracking-[0.16em] text-r10-navy uppercase first:mt-0"
                 >
                     {{ block.label }}
                 </div>

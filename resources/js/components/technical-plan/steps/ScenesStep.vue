@@ -169,7 +169,7 @@ const partsOverrun = computed(() => {
                         @dragover="onDragOver(block.index, $event)"
                     >
                         <span
-                            class="h-0.5 flex-1 rounded-full bg-r10-orange/35"
+                            class="h-1 flex-1 rounded-full bg-r10-orange"
                             aria-hidden="true"
                         ></span>
                         <DragHandle
@@ -180,10 +180,10 @@ const partsOverrun = computed(() => {
                         <button
                             type="button"
                             title="Muuda vaheaja pikkust"
-                            class="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-r10-orange bg-white px-4 py-1.5 font-r10-body text-[11px] font-bold tracking-[0.06em] text-r10-navy uppercase transition hover:border-r10-orange-700 hover:text-r10-orange"
+                            class="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-r10-orange bg-white px-5 py-2 font-r10-body text-sm font-bold tracking-[0.06em] text-r10-navy uppercase transition hover:border-r10-orange-700 hover:text-r10-orange"
                             @click="editing = block.scene"
                         >
-                            <Diamond :size="8" />
+                            <Diamond :size="10" />
                             Vaheaeg · {{ block.minutes }} min
                         </button>
                         <button
@@ -196,7 +196,7 @@ const partsOverrun = computed(() => {
                             <Trash2 class="h-4 w-4" />
                         </button>
                         <span
-                            class="h-0.5 flex-1 rounded-full bg-r10-orange/35"
+                            class="h-1 flex-1 rounded-full bg-r10-orange"
                             aria-hidden="true"
                         ></span>
                     </div>
