@@ -66,9 +66,9 @@ describe('printBlocks', () => {
             kind: 'scene',
             title: `1. ${scene.name}`,
             details: [
+                { label: 'Kirjeldus', sounds: [], text: scene.notes },
                 { label: 'Valgus', sounds: [], text: scene.light },
                 { label: 'Heli', sounds: scene.sounds, text: scene.soundText },
-                { label: 'Märkmed', sounds: [], text: scene.notes },
             ],
         });
     });
