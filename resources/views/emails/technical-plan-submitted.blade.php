@@ -82,9 +82,9 @@
         <tr>
             <th style="{{ $headCell }} text-align:center;">Nr</th>
             <th style="{{ $headCell }}">Nimi</th>
+            <th style="{{ $headCell }}">Kirjeldus</th>
             <th style="{{ $headCell }}">Valgus</th>
             <th style="{{ $headCell }}">Heli</th>
-            <th style="{{ $headCell }}">Märkmed</th>
         </tr>
         @foreach ($doc['scenes'] as $scene)
             @if ($scene['actLabel'])
@@ -111,6 +111,7 @@
             <tr>
                 <td style="{{ $cell }} text-align:center; font-weight:700; color:#11234f;">{{ $scene['num'] }}</td>
                 <td style="{{ $cell }} font-weight:700; word-break:break-word;">{{ $scene['name'] }}</td>
+                <td style="{{ $cell }} word-break:break-word; white-space:pre-line;">{{ $scene['notes'] }}</td>
                 <td style="{{ $cell }} word-break:break-word; white-space:pre-line;">{{ $scene['light'] }}</td>
                 <td style="{{ $cell }} word-break:break-word;">
                     {{-- Each cue gets its own line, in the order it is played,
@@ -125,7 +126,6 @@
                     @endforeach
                     <span style="white-space:pre-line;">{{ $scene['soundText'] }}</span>
                 </td>
-                <td style="{{ $cell }} word-break:break-word; white-space:pre-line;">{{ $scene['notes'] }}</td>
             </tr>
         @endforeach
     </table>

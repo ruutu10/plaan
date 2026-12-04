@@ -2250,6 +2250,40 @@ class TechnicalPlanTest extends TestCase
         $this->assertStringContainsString('2. vaatus — 35 min', $html);
     }
 
+    /**
+     * A scene's description is read with its name, before the light and sound
+     * it asks for.
+     */
+    public function test_the_submission_mail_shows_the_scene_description_after_its_name(): void
+    {
+        $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'submit' => true,
+            'scenes' => [
+                ['id' => 'stseen-1', 'name' => 'Lavale tulek', 'light' => 'Soe üldvalgus', 'sounds' => [], 'sound' => 'Fade sisse', 'notes' => 'Kõik laval'],
+            ],
+        ]))->assertOk();
+
+        $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
+
+        $this->assertStringNotContainsString('Märkmed', $html);
+        $this->assertSeeInOrderInHtml(['Nimi', 'Kirjeldus', 'Valgus', 'Heli'], $html);
+        $this->assertSeeInOrderInHtml(['Lavale tulek', 'Kõik laval', 'Soe üldvalgus', 'Fade sisse'], $html);
+    }
+
+    /**
+     * @param  list<string>  $needles
+     */
+    private function assertSeeInOrderInHtml(array $needles, string $html): void
+    {
+        $offset = 0;
+
+        foreach ($needles as $needle) {
+            $position = strpos($html, $needle, $offset);
+            $this->assertNotFalse($position, "'{$needle}' is missing or out of order.");
+            $offset = $position + strlen($needle);
+        }
+    }
+
     public function test_a_part_of_the_show_is_held_to_a_length_the_house_could_play(): void
     {
         foreach ([0, -5, StoreTechnicalPlanRequest::MAX_ACT_MINUTES + 1, 'pikk'] as $minutes) {

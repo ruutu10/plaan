@@ -406,6 +406,18 @@ const cueLinkClass =
                         <section
                             class="rounded-[14px] border border-white/15 bg-r10-navy px-4 py-4 sm:px-5"
                         >
+                            <div :class="cueLabelClass">Kirjeldus</div>
+                            <div :class="cueBodyClass">
+                                <template v-if="activeScene.notes">{{
+                                    activeScene.notes
+                                }}</template>
+                                <span v-else class="text-r10-navy-300">—</span>
+                            </div>
+                        </section>
+
+                        <section
+                            class="rounded-[14px] border border-white/15 bg-r10-navy px-4 py-4 sm:px-5"
+                        >
                             <div :class="cueLabelClass">Valgus</div>
                             <div :class="cueBodyClass">
                                 <template v-if="activeScene.light">{{
@@ -474,18 +486,6 @@ const cueLinkClass =
                                     class="text-r10-navy-300"
                                     >—</span
                                 >
-                            </div>
-                        </section>
-
-                        <section
-                            class="rounded-[14px] border border-white/15 bg-r10-navy px-4 py-4 sm:px-5"
-                        >
-                            <div :class="cueLabelClass">Märkmed</div>
-                            <div :class="cueBodyClass">
-                                <template v-if="activeScene.notes">{{
-                                    activeScene.notes
-                                }}</template>
-                                <span v-else class="text-r10-navy-300">—</span>
                             </div>
                         </section>
                     </div>

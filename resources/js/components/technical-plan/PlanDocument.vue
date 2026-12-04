@@ -176,9 +176,9 @@ const linkClass =
                     <tr>
                         <th :class="[headCellClass, 'text-center']">Nr</th>
                         <th :class="headCellClass">Nimi</th>
+                        <th :class="headCellClass">Kirjeldus</th>
                         <th :class="headCellClass">Valgus</th>
                         <th :class="headCellClass">Heli</th>
-                        <th :class="headCellClass">Märkmed</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -233,13 +233,7 @@ const linkClass =
                                     'break-words whitespace-pre-line',
                                 ]"
                             >
-                                {{ scene.light }}
-                            </td>
-                            <td :class="[cellClass, 'break-words']">
-                                <PlanCues
-                                    :sounds="scene.sounds"
-                                    :text="scene.soundText"
-                                />
+                                {{ scene.notes }}
                             </td>
                             <td
                                 :class="[
@@ -247,7 +241,13 @@ const linkClass =
                                     'break-words whitespace-pre-line',
                                 ]"
                             >
-                                {{ scene.notes }}
+                                {{ scene.light }}
+                            </td>
+                            <td :class="[cellClass, 'break-words']">
+                                <PlanCues
+                                    :sounds="scene.sounds"
+                                    :text="scene.soundText"
+                                />
                             </td>
                         </tr>
                     </template>

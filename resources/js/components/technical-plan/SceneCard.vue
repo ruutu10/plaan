@@ -14,9 +14,9 @@ import SceneCues from './SceneCues.vue';
 import { soundFileStillUsed } from './sceneSounds';
 
 /**
- * One scene of the running order: a heading that opens and closes it, and
- * the light, sound and notes the technician is asked for. Dragged by its grip,
- * which the running order around it listens to.
+ * One scene of the running order: a heading that opens and closes it, its
+ * name and description, and the light and sound the technician is asked for.
+ * Dragged by its grip, which the running order around it listens to.
  *
  * The scene is looked up on the injected plan by its id rather than handed in,
  * the way `SceneSoundDialog` does it: the card writes to the scene, and the
@@ -194,11 +194,23 @@ async function remove(): Promise<void> {
         </div>
 
         <div v-if="!scene.collapsed" class="flex flex-col gap-4 bg-white p-4">
-            <R10Input
-                v-model="scene.name"
-                label="Nimi"
-                placeholder="Nt 'lavale tulek' või 'järgmise mängu tutvustus'"
-            />
+            <div class="flex flex-col gap-2">
+                <R10Input
+                    v-model="scene.name"
+                    label="Nimi"
+                    placeholder="Nt 'lavale tulek' või 'järgmise mängu tutvustus'"
+                />
+                <R10Textarea
+                    v-model="scene.notes"
+                    label="Kirjeldus"
+                    placeholder=""
+                />
+                <p class="text-xs text-r10-grey-500">
+                    Logistika kirjeldus, mis siin stseenis/üleminekus toimub.
+                    Täpsusta kõike, mis heli-valguse alla ei kuulu, nt mis seda
+                    stseeni alustab või lõpetab.
+                </p>
+            </div>
             <div class="grid grid-cols-1 gap-4">
                 <div class="flex flex-col gap-2">
                     <R10Textarea
@@ -219,15 +231,6 @@ async function remove(): Promise<void> {
                     </div>
                 </div>
                 <SceneCues :scene-id="scene.id" />
-                <R10Textarea
-                    v-model="scene.notes"
-                    label="Märkmed"
-                    placeholder="Muu oluline…"
-                />
-                <p class="gap-1 text-xs text-r10-grey-500">
-                    Kas on selge, mis lõpetab selle stseeni ja alustab järgmist?
-                    Kui ei, siis täpsusta märkmete väljas.
-                </p>
             </div>
         </div>
     </div>
