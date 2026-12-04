@@ -55,9 +55,9 @@ export function printBlocks(scenes: PlanDocumentScene[]): PlanPrintBlock[] {
             kind: 'scene',
             title: `${scene.num}. ${scene.name}`,
             details: [
+                { label: 'Kirjeldus', sounds: [], text: scene.notes },
                 { label: 'Valgus', sounds: [], text: scene.light },
                 { label: 'Heli', sounds: scene.sounds, text: scene.soundText },
-                { label: 'Märkmed', sounds: [], text: scene.notes },
             ],
         });
     }
