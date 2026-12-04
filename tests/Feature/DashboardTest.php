@@ -399,6 +399,50 @@ class DashboardTest extends TestCase
                 ->has('today.0.plans', 0));
     }
 
+    public function test_todays_bill_offers_the_wizard_with_the_night_already_chosen(): void
+    {
+        Carbon::setTestNow($this->tonight()->subHours(3));
+
+        $performance = Performance::factory()->create(['date' => $this->tonight()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('today.0.newPlanUrl', route('technical-plan.index', [
+                    'performance' => $performance->id,
+                    'step' => 1,
+                ])));
+    }
+
+    public function test_todays_bill_offers_no_wizard_once_the_curtain_is_up(): void
+    {
+        Carbon::setTestNow($this->tonight()->addMinutes(5));
+
+        Performance::factory()->create(['date' => $this->tonight()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('today', 1)
+                ->where('today.0.newPlanUrl', null));
+    }
+
+    public function test_todays_bill_offers_no_wizard_for_a_draft_night(): void
+    {
+        Carbon::setTestNow($this->tonight()->subHours(3));
+
+        Performance::factory()->draft()->create(['date' => $this->tonight()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('today', 1)
+                ->where('today.0.newPlanUrl', null));
+    }
+
     public function test_todays_bill_links_to_the_plans_the_reader_may_open(): void
     {
         $author = User::factory()->create(['name' => 'Mart Naide']);

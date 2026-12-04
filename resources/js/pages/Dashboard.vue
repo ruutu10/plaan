@@ -7,6 +7,7 @@ import {
     ExternalLink,
     FileWarning,
     MapPin,
+    Plus,
     UserRound,
 } from '@lucide/vue';
 import { computed } from 'vue';
@@ -302,13 +303,31 @@ defineOptions({
                             </li>
                         </ul>
 
-                        <p
+                        <div
                             v-else
-                            data-test="todays-plan-missing"
-                            class="mt-3 text-sm font-bold text-r10-error"
+                            class="mt-3 flex flex-wrap items-center justify-between gap-2"
                         >
-                            Tehnikaplaan puudub
-                        </p>
+                            <p
+                                data-test="todays-plan-missing"
+                                class="text-sm font-bold text-r10-error"
+                            >
+                                Tehnikaplaan puudub
+                            </p>
+                            <!-- Opens the wizard with this night already
+                            chosen; left out once the wizard would no longer
+                            take it, so it never lands on a blank wizard. -->
+                            <R10Button
+                                v-if="performance.newPlanUrl"
+                                variant="primary"
+                                size="sm"
+                                :href="performance.newPlanUrl"
+                                data-test="todays-plan-new"
+                                class="px-4 py-2"
+                            >
+                                <Plus class="h-3.5 w-3.5" />
+                                Esita plaan
+                            </R10Button>
+                        </div>
                     </li>
                 </ul>
 

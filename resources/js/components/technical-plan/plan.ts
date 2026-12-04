@@ -1,6 +1,7 @@
 import type {
     Plan,
     PlanFile,
+    PlanMeta,
     PlanSound,
     Scene,
     SceneSound,
@@ -18,6 +19,28 @@ export const STEP_LABELS = [
     'Lisainfo',
     'Ülevaade',
 ];
+
+/**
+ * The line above a wizard step's title: where the writer is in the wizard,
+ * which night the plan is for, and what this step is about — so a performer
+ * several steps in still sees which evening they are writing for. The night
+ * reads as the format's name, with the act's own title after it on a shared
+ * evening; it is left out while no night has been picked.
+ */
+export function stepEyebrow(
+    step: number,
+    section: string,
+    meta: Pick<PlanMeta, 'formatName' | 'title'>,
+): string {
+    const night = [meta.formatName, meta.title]
+        .map((part) => part?.trim())
+        .filter(Boolean)
+        .join(' — ');
+
+    return [`Samm ${step} / ${STEP_LABELS.length}`, night, section]
+        .filter(Boolean)
+        .join(' · ');
+}
 
 export function uid(): string {
     return 's' + Math.random().toString(36).slice(2, 9);
@@ -195,6 +218,7 @@ export function blankPlan(): Plan {
             performanceUrl: null,
             performer: '',
             formatName: '',
+            title: '',
             performanceDate: '',
             startTime: '',
             location: '',

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { soundErrors } from '../plan';
+import { soundErrors, stepEyebrow } from '../plan';
 import { usePlan, useShowValidation } from '../planKey';
 import R10Textarea from '../R10Textarea.vue';
 import RadioPills from '../RadioPills.vue';
@@ -20,7 +20,7 @@ const yesNo = [
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            eyebrow="Samm 3 / 7 · Heliplaan"
+            :eyebrow="stepEyebrow(3, 'Heliplaan', plan.meta)"
             title="Heliplaan"
             lead="Mikrofonid ja instrumenti mängiv muusik."
         />

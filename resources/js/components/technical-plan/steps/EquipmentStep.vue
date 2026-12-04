@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { isSmokeAllowedAt, uid } from '../plan';
+import { isSmokeAllowedAt, stepEyebrow, uid } from '../plan';
 import { usePlan, useWizardConfig } from '../planKey';
 import R10Textarea from '../R10Textarea.vue';
 import RadioPills from '../RadioPills.vue';
@@ -40,7 +40,7 @@ const suggestOptions = [
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            eyebrow="Samm 5 / 7 · Tehnilised erivahendid"
+            :eyebrow="stepEyebrow(5, 'Tehnilised erivahendid', plan.meta)"
             title="Erivahendid"
             lead="Valikuline — kui etendus vajab erivahendeid nagu arvuti, tahvel, suitsumasin, projektor või video."
         />

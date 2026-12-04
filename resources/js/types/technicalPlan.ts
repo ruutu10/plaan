@@ -94,6 +94,11 @@ export interface PlanMeta {
     performanceUrl: string | null;
     performer: string;
     formatName: string;
+    /**
+     * The act's own name on an evening several groups share; empty when the
+     * night goes by the format's name alone.
+     */
+    title: string;
     performanceDate: string;
     /** Curtain-up as "19:00", on the venue's clock. */
     startTime: string;

@@ -1195,6 +1195,17 @@ class TechnicalPlanTest extends TestCase
         $this->assertArrayHasKey('files', $data['extra']);
     }
 
+    public function test_a_plan_names_the_act_on_a_shared_evening(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create();
+
+        $this->assertSame('', (new TechnicalPlanResource($plan))->toArray(request())['meta']['title']);
+
+        $plan->performance->update(['title' => 'Märold']);
+
+        $this->assertSame('Märold', (new TechnicalPlanResource($plan->fresh()))->toArray(request())['meta']['title']);
+    }
+
     /**
      * A performer writing a plan is writing it to somebody, so the night's
      * technicians travel with it — read off the performance rather than stored,

@@ -45,6 +45,7 @@ async function loadPerformances(): Promise<void> {
             (data.results as UpcomingPerformance[] | undefined) ?? [];
         placeholder.value =
             (data.placeholder as UpcomingPerformance | undefined) ?? null;
+        refreshChosenPerformance();
     } else {
         loadError.value = 'Etenduste laadimine ebaõnnestus.';
         performances.value = [];
@@ -75,6 +76,22 @@ function freshStart(): void {
     resetPlanContent(plan);
 }
 
+/**
+ * Copy what the plan shows about its night off a row of the list. The night's
+ * id and link are the caller's to set: refreshing the chosen night keeps both.
+ */
+function copyPerformanceDetails(performance: UpcomingPerformance): void {
+    plan.meta.performer = performance.performer;
+    plan.meta.formatName = performance.formatName;
+    plan.meta.title = performance.title ?? '';
+    plan.meta.performanceDate = performance.performanceDate;
+    plan.meta.startTime = performance.startTime;
+    plan.meta.location = performance.location ?? '';
+    plan.meta.duration = performance.duration;
+    plan.meta.description = performance.description;
+    plan.meta.technicians = performance.technicians;
+}
+
 function selectPerformance(performance: UpcomingPerformance): void {
     if (isSelected(performance)) {
         return;
@@ -84,15 +101,25 @@ function selectPerformance(performance: UpcomingPerformance): void {
     // The link pointed at the night being left; the new one gets its own when
     // the plan is next loaded.
     plan.meta.performanceUrl = null;
-    plan.meta.performer = performance.performer;
-    plan.meta.formatName = performance.formatName;
-    plan.meta.performanceDate = performance.performanceDate;
-    plan.meta.startTime = performance.startTime;
-    plan.meta.location = performance.location ?? '';
-    plan.meta.duration = performance.duration;
-    plan.meta.description = performance.description;
-    plan.meta.technicians = performance.technicians;
+    copyPerformanceDetails(performance);
     freshStart();
+}
+
+/**
+ * Bring the chosen night's details up to date from the list just loaded. A
+ * draft kept in this browser carries the details as they were when it was
+ * written — before the act was renamed, or before the wizard kept the act's
+ * name at all — and picking the same night again is deliberately a no-op, so
+ * without this the stale details would stay for good.
+ */
+function refreshChosenPerformance(): void {
+    const chosen = [...performances.value, placeholder.value].find(
+        (performance) => performance !== null && isSelected(performance),
+    );
+
+    if (chosen) {
+        copyPerformanceDetails(chosen);
+    }
 }
 
 /**

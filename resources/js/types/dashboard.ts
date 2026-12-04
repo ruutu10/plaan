@@ -94,6 +94,11 @@ export type TodaysPerformance = {
     teamName: string | null;
     /** ISO 8601 UTC instant the performance starts at. */
     startsAt: string;
+    /**
+     * The plan wizard with this night already chosen, or null once the wizard
+     * would no longer take it (a draft, or a curtain already up).
+     */
+    newPlanUrl: string | null;
     /** Empty when nobody has handed a plan in for this performance. */
     plans: TodaysPlan[];
 };

@@ -14,6 +14,7 @@ import { failureMessage, requestJson } from '@/lib/http';
 import technicalPlan from '@/routes/technical-plan';
 import type { AuthAbilities, User } from '@/types';
 import Diamond from '../Diamond.vue';
+import { stepEyebrow } from '../plan';
 import PlanComments from '../PlanComments.vue';
 import PlanDocument from '../PlanDocument.vue';
 import { usePlan } from '../planKey';
@@ -217,7 +218,7 @@ async function confirmPlan(): Promise<void> {
 
             <StepHeader
                 v-else
-                eyebrow="Samm 7 / 7 · Ülevaade"
+                :eyebrow="stepEyebrow(7, 'Ülevaade', plan.meta)"
                 title="Vaata üle & saada"
                 lead="Kontrolli plaan üle. Salvesta see mustandina, et hiljem edasi teha, või esita tehnikatiimile. Salvestatud plaani saab ka PDF-ina alla laadida või jagatava lingina välja saata."
             />

@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { stepEyebrow } from '../plan';
+import { usePlan } from '../planKey';
 import StepHeader from '../StepHeader.vue';
+
+const plan = usePlan();
 
 const points = [
     'Esita tehnikaplaan hiljemalt 24 h enne etenduse algust. Hilisemaid detailsemaid soove ei pruugi arvestada - tehnik vajab varuaega ettevalmistusteks.',
@@ -22,7 +26,7 @@ const points = [
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            eyebrow="Samm 2 / 7 · Tehniku standardinfo"
+            :eyebrow="stepEyebrow(2, 'Tehniku standardinfo', plan.meta)"
             title="Standardinfo"
             lead="Järgnev kehtib tüüpilise improetenduse kohta, ning ka siis, kui sa ei esita tehnikaplaani. Kirjelda erisoovid tehnikaplaanis!"
         />

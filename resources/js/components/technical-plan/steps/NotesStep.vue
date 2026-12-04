@@ -8,7 +8,7 @@ import {
     uploadAttachment,
     validationError,
 } from '../attachments';
-import { uid } from '../plan';
+import { stepEyebrow, uid } from '../plan';
 import { usePlan, useWizardConfig } from '../planKey';
 import R10Dropzone from '../R10Dropzone.vue';
 import R10FileChip from '../R10FileChip.vue';
@@ -63,7 +63,7 @@ async function removeFile(index: number): Promise<void> {
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            eyebrow="Samm 6 / 7 · Lisainfo"
+            :eyebrow="stepEyebrow(6, 'Lisainfo', plan.meta)"
             title="Lisainfo & failid"
             lead="Vabas vormis, pole kohustuslik. Kõik muu vajaminev info ning failid."
         />

@@ -686,6 +686,7 @@ class TechnicalPlanController extends Controller
             'performanceUrl' => RecordLinks::for($request->user(), [$performance])->performanceUrl($performance),
             'performer' => $performance->performerName() ?? '',
             'formatName' => $performance->format->name,
+            'title' => $performance->title ?? '',
             'performanceDate' => $performance->startDate(),
             'startTime' => $performance->startTime(),
             'duration' => $performance->duration,

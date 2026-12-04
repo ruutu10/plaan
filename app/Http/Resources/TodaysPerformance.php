@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Data\RecordLinks;
+use App\Enums\PerformanceStatus;
 use App\Models\Performance;
 use App\Models\TechnicalPlan as TechnicalPlanModel;
 use Illuminate\Http\Request;
@@ -55,6 +56,7 @@ class TodaysPerformance extends JsonResource
      *     location: string|null,
      *     teamName: string|null,
      *     startsAt: string,
+     *     newPlanUrl: string|null,
      *     plans: array<int, array{visible: bool, token: string|null, url: string|null, status: string|null, statusLabel: string, submittedBy: string|null}>,
      * }
      */
@@ -75,11 +77,28 @@ class TodaysPerformance extends JsonResource
             'location' => $performance->location,
             'teamName' => $performance->performerName(),
             'startsAt' => $performance->date->toIso8601String(),
+            'newPlanUrl' => $this->newPlanUrl($performance),
             'plans' => $performance->technicalPlans
                 ->map(fn (TechnicalPlanModel $plan): array => $this->planEntry($plan))
                 ->values()
                 ->all(),
         ];
+    }
+
+    /**
+     * The wizard with this night already chosen — the same link a reminder
+     * carries — or null once the wizard would no longer take the night: a draft
+     * nobody has vouched for, or a curtain that has already gone up. Mirrors
+     * the check in `TechnicalPlanController::linkedPerformance()`, which would
+     * otherwise quietly drop the night and open a blank wizard.
+     */
+    private function newPlanUrl(Performance $performance): ?string
+    {
+        if (! in_array($performance->status, PerformanceStatus::vouchedFor(), true) || ! $performance->date->isFuture()) {
+            return null;
+        }
+
+        return route('technical-plan.index', ['performance' => $performance->id, 'step' => 1]);
     }
 
     /**

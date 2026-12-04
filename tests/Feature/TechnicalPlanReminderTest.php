@@ -181,7 +181,8 @@ class TechnicalPlanReminderTest extends TestCase
                 ->component('TechnicalPlan')
                 ->where('initialStep', 1)
                 ->where('initialPerformance.performanceId', $performance->id)
-                ->where('initialPerformance.formatName', 'Öine impro'));
+                ->where('initialPerformance.formatName', 'Öine impro')
+                ->where('initialPerformance.title', ''));
     }
 
     public function test_the_reminder_names_the_venue_only_when_the_night_is_played_away(): void
