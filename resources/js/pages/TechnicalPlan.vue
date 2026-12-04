@@ -827,6 +827,10 @@ onMounted(() => {
             props.initialPerformance.performanceId
         ) {
             Object.assign(plan, hydratePlan(saved.plan));
+            // The work is the draft's, but the night's details are the
+            // server's: the draft's copy may predate a rename, or a field the
+            // wizard has since started keeping.
+            Object.assign(plan.meta, props.initialPerformance);
         }
 
         return;

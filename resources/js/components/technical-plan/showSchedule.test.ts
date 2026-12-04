@@ -8,6 +8,7 @@ function meta(overrides: Partial<PlanMeta> = {}): PlanMeta {
         performanceUrl: null,
         performer: 'Improgrupp',
         formatName: 'Lühivormid',
+        title: '',
         performanceDate: '2026-07-15',
         startTime: '19:00',
         location: '',

@@ -10,7 +10,40 @@ import {
     isSmokeAllowedAt,
     nextSequentialId,
     soundErrors,
+    stepEyebrow,
 } from './plan';
+
+describe('stepEyebrow', () => {
+    it('names the chosen night between the step and the section', () => {
+        expect(
+            stepEyebrow(3, 'Heliplaan', {
+                formatName: 'Festival 2026',
+                title: 'Märold',
+            }),
+        ).toBe('Samm 3 / 7 · Festival 2026 — Märold · Heliplaan');
+    });
+
+    it('goes by the format alone when the night has no title of its own', () => {
+        expect(
+            stepEyebrow(2, 'Lisainfo', { formatName: 'Impro', title: '' }),
+        ).toBe('Samm 2 / 7 · Impro · Lisainfo');
+    });
+
+    it('leaves the night out until one has been picked', () => {
+        expect(stepEyebrow(7, 'Ülevaade', { formatName: '', title: '' })).toBe(
+            'Samm 7 / 7 · Ülevaade',
+        );
+    });
+
+    it('copes with a draft saved before the title was kept', () => {
+        expect(
+            stepEyebrow(4, 'Stseenid', {
+                formatName: 'Impro',
+                title: undefined as unknown as string,
+            }),
+        ).toBe('Samm 4 / 7 · Impro · Stseenid');
+    });
+});
 
 /** The server's own limits, as the wizard is handed them. */
 const config = {

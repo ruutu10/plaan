@@ -67,6 +67,9 @@ class TechnicalPlan extends JsonResource
                     ->performanceUrl($plan->performance),
                 'performer' => $plan->performance?->performerName() ?? '',
                 'formatName' => $plan->performance?->format->name ?? '',
+                // The act's own name on a shared evening, so the wizard can
+                // say which of the night's acts the plan is for.
+                'title' => $plan->performance->title ?? '',
                 'performanceDate' => $plan->performance?->startDate() ?? '',
                 'startTime' => $plan->performance?->startTime() ?? '',
                 // No nullsafe, unlike its neighbours: this one reads a nullable

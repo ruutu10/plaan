@@ -13,7 +13,7 @@ import {
     buildBlocks,
     isIntermission,
 } from '../intermissions';
-import { blankScene, collapseScenes, nextSceneId } from '../plan';
+import { blankScene, collapseScenes, nextSceneId, stepEyebrow } from '../plan';
 import { usePlan } from '../planKey';
 import R10Notice from '../R10Notice.vue';
 import SceneCard from '../SceneCard.vue';
@@ -87,7 +87,7 @@ const partsOverrun = computed(() => {
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            eyebrow="Samm 4 / 7 · Stseenid"
+            :eyebrow="stepEyebrow(4, 'Stseenid', plan.meta)"
             title="Stseenid"
             lead="Stseen on etenduse loogiline või tehniline osa, kus kasutatud heli- või valguslahendus muutub. Kirjelda siin kõik erinevad valgus- ja helilahendused, mida sinu etendus vajab."
         />
