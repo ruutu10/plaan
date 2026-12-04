@@ -160,14 +160,9 @@ async function remove(): Promise<void> {
                 </svg>
                 <Diamond :size="9" />
                 <span
-                    class="shrink-0 font-r10-display text-sm font-semibold tracking-[0.03em] uppercase"
+                    class="min-w-0 overflow-hidden font-r10-display text-sm font-semibold tracking-[0.03em] text-ellipsis whitespace-nowrap uppercase"
                 >
-                    Stseen {{ num }}
-                </span>
-                <span
-                    v-if="scene.collapsed"
-                    class="min-w-0 overflow-hidden text-[13px] text-ellipsis whitespace-nowrap text-r10-navy-200"
-                >
+                    {{ num }}:
                     {{ scene.name?.trim() ? scene.name : 'Nimeta stseen' }}
                 </span>
             </button>
