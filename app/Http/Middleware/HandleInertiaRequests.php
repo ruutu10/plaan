@@ -47,6 +47,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'appVersion' => config('app.version'),
+            'appEnvironment' => app()->environment(),
             'contactEmail' => Str::reverse(config('technical_plan.tech_email')), // UTF RTL protection for email scraping
             'auth' => [
                 'user' => $user,

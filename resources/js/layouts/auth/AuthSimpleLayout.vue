@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import AppFooter from '@/components/AppFooter.vue';
+import EnvironmentNotice from '@/components/EnvironmentNotice.vue';
 import { home } from '@/routes';
 
 defineProps<{
@@ -23,6 +24,7 @@ defineProps<{
                         RUUTU<span class="text-r10-orange">10</span>
                         <span class="sr-only">{{ title }}</span>
                     </Link>
+                    <EnvironmentNotice />
                 </div>
 
                 <div

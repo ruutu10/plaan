@@ -51,6 +51,25 @@ class DashboardTest extends TestCase
         $response->assertOk();
     }
 
+    public function test_the_application_environment_is_shared_with_the_frontend()
+    {
+        $user = User::factory()->create();
+
+        $this->app['env'] = 'staging';
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page->where('appEnvironment', 'staging'));
+    }
+
+    public function test_the_application_environment_is_shared_with_guests_on_public_pages()
+    {
+        $this->app['env'] = 'staging';
+
+        $this->get(route('home'))
+            ->assertInertia(fn (Assert $page) => $page->where('appEnvironment', 'staging'));
+    }
+
     public function test_dashboard_includes_pending_invitations_for_the_authenticated_user()
     {
         $owner = User::factory()->create(['name' => 'Taylor Otwell']);

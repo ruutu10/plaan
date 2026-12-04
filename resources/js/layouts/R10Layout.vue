@@ -3,6 +3,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { CircleQuestionMark } from '@lucide/vue';
 import { computed } from 'vue';
 import AppFooter from '@/components/AppFooter.vue';
+import EnvironmentNotice from '@/components/EnvironmentNotice.vue';
 import { dashboard, login, logout, manual } from '@/routes';
 
 withDefaults(
@@ -51,6 +52,10 @@ const dashboardUrl = computed(() => dashboard().url);
                         </span>
                     </div>
                 </template>
+
+                <div class="flex flex-1 justify-center">
+                    <EnvironmentNotice />
+                </div>
 
                 <div class="ml-auto flex items-center gap-3 sm:gap-4">
                     <slot name="actions" />
