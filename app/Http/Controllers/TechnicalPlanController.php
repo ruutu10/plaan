@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\BuildRecordingDownloadLink;
 use App\Actions\SaveTechnicalPlan;
 use App\Actions\Sso\AttemptSilentAuthentikLogin;
 use App\Actions\StagePlanCopy;
@@ -143,7 +144,7 @@ class TechnicalPlanController extends Controller
             abort(403);
         }
 
-        $plan->load(['user', 'performance.team', 'performance.format.team', 'performance.technicians']);
+        $plan->load(['user', 'performance.team', 'performance.format.team', 'performance.technicians', 'performance.recording']);
 
         // Only the crew may move a plan to another night, so only they are
         // handed the nights to move it to — for everybody else the listing
@@ -152,11 +153,35 @@ class TechnicalPlanController extends Controller
 
         return Inertia::render('technical-plans/Show', [
             'plan' => AdminTechnicalPlanResource::make($plan)->resolve($request),
+            'recordingDownload' => $this->recordingDownload($request->user(), $plan),
             'statuses' => TechnicalPlanStatus::options(),
             'performances' => $mayMoveIt
                 ? SelectablePerformanceResource::collection($this->reassignablePerformances($plan))->resolve($request)
                 : [],
         ]);
+    }
+
+    /**
+     * What the details page needs to offer a recording download link: only for
+     * a plan a technician has approved, since anybody with a login can file
+     * one against any night, and only once the night has a video to fetch.
+     *
+     * @return array{performanceId: int, lifetimeDays: int}|null
+     */
+    private function recordingDownload(User $user, TechnicalPlan $plan): ?array
+    {
+        $performance = $plan->performance;
+
+        if ($plan->approved_at === null
+            || $performance?->recording?->item_id === null
+            || $user->cannot('createRecordingDownloadLink', $performance)) {
+            return null;
+        }
+
+        return [
+            'performanceId' => $performance->id,
+            'lifetimeDays' => BuildRecordingDownloadLink::lifetimeDays(),
+        ];
     }
 
     /**

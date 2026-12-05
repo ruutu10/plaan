@@ -2,6 +2,8 @@
 
 namespace App\Notifications;
 
+use App\Actions\BuildRecordingDownloadLink;
+use App\Enums\RecordingDownloadLinkSource;
 use App\Http\Resources\PerformanceDetails;
 use App\Listeners\NotifyRecordingAvailable;
 use App\Models\PerformanceRecording;
@@ -13,12 +15,18 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use MagicLink\MagicLink;
 
 /**
- * The word to whoever wrote a night's technical plan that the video of it is
- * up, with the topics the night touched on: its plot tags, when it has them.
- * The summary text itself stays out of the letter. Who gets it, when, and that they only get it once, is
+ * The word to whoever wrote a night's technical plan, or was on stage that
+ * night, that the video of it is up, with the topics the night touched on: its
+ * plot tags, when it has them. The summary text itself stays out of the
+ * letter. Who gets it, when, and that they only get it once, is
  * {@see NotifyRecordingAvailable}'s to settle.
+ *
+ * Every letter carries a download link of its own, made for its recipient: the
+ * link needs no login, so whoever it is forwarded to may use it, and each
+ * download through it is put down to the person it was sent to.
  */
 class PerformanceRecordingAvailable extends Notification implements AboutRecord, ShouldQueue
 {
@@ -26,19 +34,9 @@ class PerformanceRecordingAvailable extends Notification implements AboutRecord,
 
     /**
      * Create a new notification instance.
-     *
-     * @param  array<int, string>  $blindCopies  The people who were on stage that
-     *                                           night, who are told a video of
-     *                                           them exists without being shown
-     *                                           each other's addresses. Empty
-     *                                           unless this is the one letter
-     *                                           carrying them — see
-     *                                           {@see NotifyRecordingAvailable}.
      */
-    public function __construct(
-        public PerformanceRecording $recording,
-        public array $blindCopies = [],
-    ) {
+    public function __construct(public PerformanceRecording $recording)
+    {
         //
     }
 
@@ -66,9 +64,9 @@ class PerformanceRecordingAvailable extends Notification implements AboutRecord,
     public function toMail(object $notifiable): MailMessage
     {
         $performance = $this->recording->performance;
-        $downloadUrl = $this->downloadUrl();
+        $downloadLink = $this->downloadLink($notifiable);
 
-        $mail = (new MailMessage)
+        return (new MailMessage)
             ->subject('Etenduse salvestus · '.$this->label())
             ->view('emails.performance-recording-available', [
                 'formatName' => $performance?->displayName(),
@@ -80,39 +78,38 @@ class PerformanceRecordingAvailable extends Notification implements AboutRecord,
                 'recordingUrl' => $notifiable instanceof User && $notifiable->isHouseStaff()
                     ? JellyfinClient::itemUrl($this->recording->item_id) ?? $this->recording->url
                     : null,
-                'downloadUrl' => $downloadUrl,
+                'downloadUrl' => $downloadLink?->url,
+                'downloadLinkExpiresOn' => $downloadLink === null
+                    ? null
+                    : BuildRecordingDownloadLink::expiresAt($downloadLink)?->format('d.m.Y'),
                 // Read when the letter is sent rather than when it was queued;
                 // a library that does not answer leaves it out.
-                'recordingFile' => $downloadUrl === null ? null : app(RecordingFileDetails::class)->for($this->recording),
+                'recordingFile' => $downloadLink === null ? null : app(RecordingFileDetails::class)->for($this->recording),
                 'plotTags' => $this->recording->plot_tags ?? [],
                 // A summary typed in by the crew before the model got to it was
                 // never the model's, and is not put down to it.
                 'plotTagsAreGenerated' => $this->recording->plot_summary_generated_at !== null,
                 'techEmail' => (string) config('technical_plan.tech_email'),
             ]);
-
-        // Blind rather than copied openly: the people on stage are told a video
-        // of them exists without the letter handing every one of their
-        // addresses to everybody else on it.
-        if ($this->blindCopies !== []) {
-            $mail->bcc($this->blindCopies);
-        }
-
-        return $mail;
     }
 
     /**
-     * Where the video can be downloaded with a login here, when it can be.
+     * A download link made for this letter's recipient, when there is a video
+     * to fetch and a library to fetch it from. Made when the letter is written
+     * rather than when it was queued, so its days run from the day it arrives.
      */
-    private function downloadUrl(): ?string
+    private function downloadLink(object $notifiable): ?MagicLink
     {
         $performance = $this->recording->performance;
 
-        if ($performance === null || $this->recording->item_id === null || ! JellyfinClient::isConfigured()) {
+        if (! $notifiable instanceof User
+            || $performance === null
+            || $this->recording->item_id === null
+            || ! JellyfinClient::isConfigured()) {
             return null;
         }
 
-        return route('performances.recording.download', $performance);
+        return app(BuildRecordingDownloadLink::class)->handle($performance, $notifiable, RecordingDownloadLinkSource::Email);
     }
 
     /**

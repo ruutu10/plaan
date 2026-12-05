@@ -97,6 +97,9 @@ return [
         // Each download holds a PHP worker for as long as it runs, so this has
         // to stay well under the number of workers.
         'max_concurrent_downloads' => (int) env('JELLYFIN_MAX_CONCURRENT_DOWNLOADS', 5),
+        // How long a download link stays good for. The link is the only key —
+        // anybody holding it may download — so it should not live forever.
+        'download_link_lifetime_days' => (int) env('JELLYFIN_DOWNLOAD_LINK_DAYS', 30),
     ],
 
     /*

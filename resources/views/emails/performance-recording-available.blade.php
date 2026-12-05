@@ -51,7 +51,7 @@
                             </p>
                         @endif
                         <p style="margin:12px 0 0 0; font-size:13px; line-height:1.5; color:#6b7386;">
-                            Allalaadimiseks logi Plaani sisse.@unless ($recordingFile) Fail võib olla mitu gigabaiti suur.@endunless
+                            Selle lingiga saab videot alla laadida Plaani sisse logimata - jaga linki ainult esinejatega.@if ($downloadLinkExpiresOn) Kehtib kuni {{ $downloadLinkExpiresOn }}.@endif @unless ($recordingFile) Fail võib olla mitu gigabaiti suur.@endunless
                         </p>
                     @endif
                 </td>

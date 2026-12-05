@@ -160,11 +160,12 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
         ->scopeBindings();
 });
 
-// A night's video, streamed out of the media library for somebody with no
-// account on it. Outside the admin shell: this is where the letter's link lands.
-Route::get('performances/{performance}/recording/download', [PerformanceRecordingController::class, 'download'])
-    ->middleware(['auth', 'verified', 'throttle:60,1,recording-download'])
-    ->name('performances.recording.download');
+// A fresh link that downloads a night's video with no login, for the copy
+// button. The video itself is served by the magic link route — see
+// App\Actions\MagicLink\DownloadPerformanceRecording.
+Route::post('performances/{performance}/recording/download-links', [PerformanceRecordingController::class, 'store'])
+    ->middleware(['auth', 'verified', 'throttle:30,1,recording-download-link'])
+    ->name('performances.recording.download-links.store');
 
 // JSON API for format management. A user reaches the formats of the groups they
 // belong to and no others; holders of App\Models\Format::EDIT_ALL_PERMISSION

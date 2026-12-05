@@ -17,6 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
+use MagicLink\MagicLink;
 use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
 
@@ -83,7 +84,12 @@ class RecordingAvailableNotificationTest extends TestCase
         $this->assertNotNull($recording->fresh()->announced_at);
     }
 
-    public function test_the_people_on_stage_are_blind_copied(): void
+    /**
+     * Each letter carries a download link made for its recipient, so nobody
+     * rides on somebody else's: a blind copy would share the author's link and
+     * put every download down to them.
+     */
+    public function test_the_people_on_stage_get_letters_of_their_own(): void
     {
         Notification::fake();
 
@@ -96,24 +102,17 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->announce($this->recordingFor($performance));
 
-        Notification::assertSentTo(
-            $author,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [
-                $host->email,
-                $player->email,
-            ] || $notification->blindCopies === [
-                $player->email,
-                $host->email,
-            ],
-        );
+        Notification::assertSentToTimes($author, PerformanceRecordingAvailable::class, 1);
+        Notification::assertSentToTimes($player, PerformanceRecordingAvailable::class, 1);
+        Notification::assertSentToTimes($host, PerformanceRecordingAvailable::class, 1);
+        Notification::assertCount(3);
     }
 
     /**
      * The desk, the camera, the door and the bar kept the night running from
      * the side of it. The recording is not of them.
      */
-    public function test_the_crew_behind_the_night_are_not_copied(): void
+    public function test_the_crew_behind_the_night_are_not_written_to(): void
     {
         Notification::fake();
 
@@ -129,18 +128,16 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->announce($this->recordingFor($performance));
 
-        Notification::assertSentTo(
-            $author,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [$player->email],
-        );
+        Notification::assertSentTo($author, PerformanceRecordingAvailable::class);
+        Notification::assertSentTo($player, PerformanceRecordingAvailable::class);
+        Notification::assertCount(2);
     }
 
     /**
      * Somebody who wrote the plan and then played in the show is written to
-     * once, addressed to them, rather than openly and blindly at the same time.
+     * once, not once as the author and again as a performer.
      */
-    public function test_an_author_who_was_also_on_stage_is_not_copied_as_well(): void
+    public function test_an_author_who_was_also_on_stage_gets_one_letter(): void
     {
         Notification::fake();
 
@@ -152,18 +149,15 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->announce($this->recordingFor($performance));
 
-        Notification::assertSentTo(
-            $author,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [],
-        );
+        Notification::assertSentToTimes($author, PerformanceRecordingAvailable::class, 1);
+        Notification::assertCount(1);
     }
 
     /**
      * A shared evening has a plan per act, and the people on stage should not
      * be sent the same news once per plan somebody else wrote.
      */
-    public function test_the_blind_copy_rides_on_one_letter_only(): void
+    public function test_the_people_on_stage_are_written_to_once_however_many_plans(): void
     {
         Notification::fake();
 
@@ -177,39 +171,20 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->announce($this->recordingFor($performance));
 
-        $carrying = 0;
-
-        foreach ([$first, $second] as $author) {
-            Notification::assertSentTo(
-                $author,
-                PerformanceRecordingAvailable::class,
-                function (PerformanceRecordingAvailable $notification) use (&$carrying, $player): bool {
-                    if ($notification->blindCopies === [$player->email]) {
-                        $carrying++;
-                    }
-
-                    return true;
-                },
-            );
-        }
-
-        $this->assertSame(1, $carrying, 'The people on stage should be blind-copied exactly once.');
+        Notification::assertSentToTimes($player, PerformanceRecordingAvailable::class, 1);
+        Notification::assertCount(3);
     }
 
-    public function test_the_letter_carries_the_blind_copies_as_bcc(): void
+    public function test_the_letter_carries_no_blind_copies(): void
     {
         $performance = Performance::factory()->create();
         $author = User::factory()->ofTheHouse()->create();
         TechnicalPlan::factory()->approved()->for($performance)->for($author, 'user')->create();
+        $this->staff($performance, PerformanceStaffRole::Performer);
 
-        $player = $this->staff($performance, PerformanceStaffRole::Performer);
+        $mail = (new PerformanceRecordingAvailable($this->recordingFor($performance)))->toMail($author);
 
-        $mail = (new PerformanceRecordingAvailable(
-            $this->recordingFor($performance),
-            [$player->email],
-        ))->toMail($author);
-
-        $this->assertSame([[$player->email, null]], $mail->bcc);
+        $this->assertSame([], $mail->bcc);
     }
 
     public function test_a_night_with_nobody_on_stage_writes_to_its_author_alone(): void
@@ -222,16 +197,13 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->announce($this->recordingFor($performance));
 
-        Notification::assertSentTo(
-            $author,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [],
-        );
+        Notification::assertSentTo($author, PerformanceRecordingAvailable::class);
+        Notification::assertCount(1);
     }
 
     /**
-     * A visiting author can download the video with a login here, so they are
-     * written to, without the link into a library they cannot open.
+     * A visiting author may have no way into the library, so their letter
+     * carries only the download link, which needs no login.
      */
     public function test_an_author_on_an_outside_address_gets_a_download_only_letter(): void
     {
@@ -248,11 +220,64 @@ class RecordingAvailableNotificationTest extends TestCase
         $mail = (new PerformanceRecordingAvailable($recording))->toMail($guest);
 
         $this->assertNull($mail->viewData['recordingUrl']);
-        $this->assertSame(route('performances.recording.download', $performance), $mail->viewData['downloadUrl']);
+        $this->assertStringContainsString('/magiclink/', $mail->viewData['downloadUrl']);
 
         $html = (string) $mail->render();
         $this->assertStringNotContainsString('Vaata Jellyfinis', $html);
         $this->assertStringContainsString('Laadi alla', $html);
+    }
+
+    /**
+     * Every download through a letter's link is put down to whom it was sent,
+     * so no two letters share one.
+     */
+    public function test_each_letter_carries_a_link_made_for_its_recipient(): void
+    {
+        $performance = Performance::factory()->create();
+        $recording = $this->recordingFor($performance);
+        $author = User::factory()->ofTheHouse()->create();
+        $player = User::factory()->create(['email' => 'guest@gmail.com']);
+
+        $forAuthor = (new PerformanceRecordingAvailable($recording))->toMail($author)->viewData['downloadUrl'];
+        $forPlayer = (new PerformanceRecordingAvailable($recording))->toMail($player)->viewData['downloadUrl'];
+
+        $this->assertNotSame($forAuthor, $forPlayer);
+
+        $links = MagicLink::query()->get();
+        $this->assertCount(2, $links);
+        $this->assertEqualsCanonicalizing(
+            [$author->id, $player->id],
+            $links->map(fn (MagicLink $link): ?int => $link->action->userId)->all(),
+        );
+
+        $created = Activity::query()->forSubject($recording)->forEvent('recording_download_link_created')->get();
+        $this->assertCount(2, $created);
+        $this->assertSame(['email', 'email'], $created->map(fn (Activity $entry) => $entry->getProperty('source'))->all());
+        $this->assertTrue($created->contains(fn (Activity $entry): bool => $player->is($entry->causer)));
+    }
+
+    public function test_the_letter_warns_that_the_link_needs_no_login_and_says_until_when(): void
+    {
+        config()->set('services.jellyfin.download_link_lifetime_days', 30);
+
+        $html = (string) (new PerformanceRecordingAvailable($this->recordingFor(Performance::factory()->create())))
+            ->toMail(User::factory()->create())
+            ->render();
+
+        $this->assertStringContainsString('Plaani sisse logimata - jaga linki ainult esinejatega', $html);
+        $this->assertStringContainsString('Kehtib kuni '.now()->addDays(30)->format('d.m.Y'), $html);
+        $this->assertStringNotContainsString('logi Plaani sisse', $html);
+    }
+
+    public function test_with_no_library_configured_the_letter_carries_no_link(): void
+    {
+        config()->set('services.jellyfin.url', '');
+
+        $mail = (new PerformanceRecordingAvailable($this->recordingFor(Performance::factory()->create())))
+            ->toMail(User::factory()->create());
+
+        $this->assertNull($mail->viewData['downloadUrl']);
+        $this->assertSame(0, MagicLink::query()->count());
     }
 
     public function test_the_letter_names_the_file_with_its_size_and_date(): void
@@ -302,10 +327,6 @@ class RecordingAvailableNotificationTest extends TestCase
         $this->assertStringContainsString('Laadi alla', $html);
     }
 
-    /**
-     * Sharing a blind copy would hand a visitor the house's letter, library
-     * link and all.
-     */
     public function test_somebody_on_stage_on_an_outside_address_gets_a_letter_of_their_own(): void
     {
         Notification::fake();
@@ -320,20 +341,13 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->announce($this->recordingFor($performance));
 
-        Notification::assertSentTo(
-            $author,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [$ours->email],
-        );
-        Notification::assertSentTo(
-            $guest,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [],
-        );
-        Notification::assertCount(2);
+        Notification::assertSentTo($author, PerformanceRecordingAvailable::class);
+        Notification::assertSentTo($ours, PerformanceRecordingAvailable::class);
+        Notification::assertSentTo($guest, PerformanceRecordingAvailable::class);
+        Notification::assertCount(3);
     }
 
-    public function test_with_only_outside_authors_the_house_on_stage_are_written_to_separately(): void
+    public function test_with_only_outside_authors_the_house_on_stage_are_still_written_to(): void
     {
         Notification::fake();
 
@@ -346,48 +360,14 @@ class RecordingAvailableNotificationTest extends TestCase
         $this->announce($this->recordingFor($performance));
 
         Notification::assertCount(2);
-        Notification::assertSentTo(
-            $player,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [],
-        );
-    }
-
-    /**
-     * Listed first or not, a visitor's letter cannot carry the house's copies.
-     */
-    public function test_an_outside_author_does_not_take_the_blind_copy_with_them(): void
-    {
-        Notification::fake();
-
-        $performance = Performance::factory()->create();
-        $guest = User::factory()->create(['email' => 'guest@gmail.com']);
-        $ours = User::factory()->ofTheHouse()->create();
-        TechnicalPlan::factory()->approved()->for($performance)->for($guest, 'user')->create();
-        TechnicalPlan::factory()->approved()->for($performance)->for($ours, 'user')->create();
-
-        $player = $this->staff($performance, PerformanceStaffRole::Performer);
-
-        $this->announce($this->recordingFor($performance));
-
-        Notification::assertCount(2);
-        Notification::assertSentTo(
-            $guest,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [],
-        );
-        Notification::assertSentTo(
-            $ours,
-            PerformanceRecordingAvailable::class,
-            fn (PerformanceRecordingAvailable $notification): bool => $notification->blindCopies === [$player->email],
-        );
+        Notification::assertSentTo($player, PerformanceRecordingAvailable::class);
     }
 
     /**
      * The letter is a plan author's; a night nobody filed a plan for has nobody
      * to address it to, and the people on stage are not written to on their own.
      */
-    public function test_nobody_is_copied_when_there_is_no_plan_author(): void
+    public function test_nobody_is_written_to_when_there_is_no_plan_author(): void
     {
         Notification::fake();
 

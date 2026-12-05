@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Actions\BuildRecordingDownloadLink;
 use App\Models\Performance as PerformanceModel;
 use App\Models\PerformanceRecording as PerformanceRecordingModel;
 use App\Services\JellyfinClient;
@@ -23,7 +24,8 @@ class PerformanceRecording extends JsonResource
      * @return array{
      *     url: string,
      *     itemUrl: string|null,
-     *     canDownload: bool,
+     *     canCreateDownloadLink: bool,
+     *     downloadLinkLifetimeDays: int,
      *     file: array{name: string, sizeLabel: string, addedOn: string|null}|null,
      *     syncedAt: string|null,
      *     syncError: string|null,
@@ -43,11 +45,11 @@ class PerformanceRecording extends JsonResource
         $isCrew = $recording->performance instanceof PerformanceModel
             && Gate::allows('linkRecording', $recording->performance);
 
-        $canDownload = $recording->item_id !== null
+        $canCreateDownloadLink = $recording->item_id !== null
             && $recording->performance instanceof PerformanceModel
-            && Gate::allows('downloadRecording', $recording->performance);
+            && Gate::allows('createRecordingDownloadLink', $recording->performance);
 
-        $file = $canDownload ? app(RecordingFileDetails::class)->for($recording) : null;
+        $file = $canCreateDownloadLink ? app(RecordingFileDetails::class)->for($recording) : null;
 
         return [
             // What was pasted, which is what the field holds when it is opened
@@ -58,10 +60,12 @@ class PerformanceRecording extends JsonResource
             // but readable shape still opens the right video. Empty when no
             // library is configured to open it on.
             'itemUrl' => JellyfinClient::itemUrl($recording->item_id),
-            // Whether this reader gets the download button: that needs an item
-            // to fetch as well as the right to fetch it.
-            'canDownload' => $canDownload,
-            // What the button fetches, shown only to whoever may fetch it.
+            // Whether this reader gets the button that copies a download link:
+            // that needs an item to fetch as well as the right to hand it out.
+            'canCreateDownloadLink' => $canCreateDownloadLink,
+            // How long a link made now stays good for, for the note beside it.
+            'downloadLinkLifetimeDays' => BuildRecordingDownloadLink::lifetimeDays(),
+            // What the link fetches, shown only to whoever may hand it out.
             'file' => $file === null ? null : [
                 'name' => $file->name,
                 'sizeLabel' => $file->sizeLabel(),

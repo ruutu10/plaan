@@ -171,11 +171,17 @@ export interface PerformanceRecording {
      * opens the right video. Null when no library is configured.
      */
     itemUrl: string | null;
-    /** Whether this reader may download the video through this app. */
-    canDownload: boolean;
+    /**
+     * Whether this reader may make a link that downloads the video with no
+     * login, for themselves or to pass on.
+     */
+    canCreateDownloadLink: boolean;
+    /** How many days a download link made now stays good for. */
+    downloadLinkLifetimeDays: number;
     /**
      * The file the download fetches, as Jellyfin describes it. Null for a
-     * reader who may not download it, or when the library did not answer.
+     * reader who may not make a download link, or when the library did not
+     * answer.
      */
     file: {
         name: string;
