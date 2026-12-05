@@ -339,6 +339,21 @@ export interface RecordingDownloadOffer {
     lifetimeDays: number;
 }
 
+/**
+ * The night a download page offers the video of. Public to whoever holds the
+ * link, so it carries no more than the letter announcing the video does.
+ */
+export interface RecordingDownloadPerformance {
+    formatName: string;
+    performer: string;
+    date: string;
+    startTime: string;
+    location: string | null;
+}
+
+/** How a download link came to be: mailed to its holder, or copied by them. */
+export type RecordingDownloadLinkSource = 'email' | 'copied';
+
 /** One status a plan may be moved to, offered to a picker. */
 export interface StatusOption {
     value: string;

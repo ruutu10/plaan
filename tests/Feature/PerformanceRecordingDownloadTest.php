@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Inertia\Testing\AssertableInertia as Assert;
 use MagicLink\MagicLink;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\Activitylog\Models\Activity;
@@ -51,7 +52,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->fakeLibrary();
         [$performance] = $this->recorded();
 
-        $response = $this->get($this->link($performance));
+        $response = $this->get($this->download($performance));
 
         $response->assertOk()->assertStreamed();
         $this->assertSame('video-bytes', $response->streamedContent());
@@ -81,7 +82,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->fakeLibrary();
         [$performance, $recording] = $this->recorded();
         $owner = $this->technician();
-        $url = $this->link($performance, $owner);
+        $url = $this->start($this->link($performance, $owner));
         $magicLinkId = MagicLink::query()->sole()->getKey();
 
         $this->withHeaders(['User-Agent' => 'TestBrowser/1.0'])
@@ -103,7 +104,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->fakeLibrary();
         [$performance, $recording] = $this->recorded();
         $owner = $this->technician();
-        $url = $this->link($performance, $owner);
+        $url = $this->start($this->link($performance, $owner));
         $forwardedTo = User::factory()->create();
 
         $this->actingAs($forwardedTo)->get($url)->streamedContent();
@@ -117,7 +118,7 @@ class PerformanceRecordingDownloadTest extends TestCase
     {
         $this->fakeLibrary(status: 206);
         [$performance, $recording] = $this->recorded();
-        $url = $this->link($performance);
+        $url = $this->download($performance);
 
         $this->get($url)->streamedContent();
         $this->withHeaders(['Range' => 'bytes=4096-'])->get($url)->streamedContent();
@@ -132,7 +133,8 @@ class PerformanceRecordingDownloadTest extends TestCase
         $url = $this->link($performance);
 
         foreach (range(1, 5) as $ignored) {
-            $this->get($url)->assertOk()->streamedContent();
+            $this->get($url)->assertOk();
+            $this->get($this->start($url))->assertOk()->streamedContent();
         }
     }
 
@@ -145,6 +147,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->travel(31)->days();
 
         $this->get($url)->assertStatus(410)->assertSee('Link on aegunud');
+        $this->postJson($url.'/download')->assertStatus(410)->assertJsonPath('message', fn (string $message): bool => str_contains($message, 'ei kehti enam'));
 
         Http::assertNothingSent();
     }
@@ -157,7 +160,8 @@ class PerformanceRecordingDownloadTest extends TestCase
         $url = $this->link($performance);
 
         $this->travel(1)->days();
-        $this->get($url)->assertOk()->streamedContent();
+        $this->get($url)->assertOk();
+        $this->get($this->start($url))->assertOk()->streamedContent();
 
         $this->travel(2)->days();
         $this->get($url)->assertStatus(410);
@@ -190,7 +194,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         // the library sync and the announcement, which are not under test here.
         DB::table('performance_recordings')->where('id', $recording->id)->update(['item_id' => $newItem]);
 
-        $this->get($url)->assertOk()->streamedContent();
+        $this->get($this->start($url))->assertOk()->streamedContent();
 
         Http::assertSent(fn (Request $request): bool => str_ends_with($request->url(), '/Items/'.$newItem.'/Download'));
     }
@@ -202,7 +206,159 @@ class PerformanceRecordingDownloadTest extends TestCase
 
         $recording->delete();
 
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('recordings/Download')
+            ->where('available', false)
+            ->where('file', null));
+        $this->postJson($url.'/download')->assertNotFound()->assertJsonPath('message', 'Selle etenduse salvestust pole enam saadaval.');
+    }
+
+    public function test_a_recording_gone_after_the_button_was_pressed_says_so(): void
+    {
+        [$performance, $recording] = $this->recorded();
+        $url = $this->download($performance);
+
+        $recording->delete();
+
         $this->get($url)->assertNotFound()->assertSee('pole enam saadaval');
+    }
+
+    // --- The download page ---------------------------------------------------
+
+    public function test_following_the_link_opens_the_page_and_downloads_nothing(): void
+    {
+        $this->fakeFileDetails();
+        [$performance, $recording] = $this->recorded();
+        $holder = User::factory()->create(['name' => 'Mari Maasikas', 'email' => 'mari@naide.ee']);
+        $url = $this->link($performance, $holder);
+
+        $response = $this->get($url);
+
+        $response->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertHeader('Referrer-Policy', 'no-referrer')
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('recordings/Download')
+                ->where('performance.formatName', $performance->displayName())
+                ->where('performance.date', $performance->startsAt()->format('d.m.Y'))
+                ->where('file.name', 'Tšikid Reas S01E04.mp4')
+                ->where('file.sizeLabel', '9.0 GB')
+                ->where('available', true)
+                ->where('linkHolder', 'Mari Maasikas')
+                ->where('source', 'copied')
+                ->where('expiresAt', fn (string $expiresAt): bool => str_starts_with($expiresAt, now()->addDays(30)->toDateString()))
+                ->etc());
+
+        $this->assertStringNotContainsString('mari@naide.ee', $response->getContent());
+        $this->assertSame(0, Activity::query()->forSubject($recording)->forEvent('recording_downloaded')->count());
+        Http::assertNotSent(fn (Request $request): bool => str_ends_with($request->url(), '/Download'));
+        $this->assertSlotIsFree();
+    }
+
+    public function test_a_mailed_link_names_its_recipient(): void
+    {
+        $this->fakeFileDetails();
+        [$performance] = $this->recorded();
+        $recipient = User::factory()->create(['name' => 'Jüri']);
+        $url = app(BuildRecordingDownloadLink::class)
+            ->handle($performance, $recipient, RecordingDownloadLinkSource::Email)
+            ->url;
+
+        $this->get($url)->assertInertia(fn (Assert $page) => $page
+            ->where('linkHolder', 'Jüri')
+            ->where('source', 'email')
+            ->etc());
+    }
+
+    public function test_a_library_that_is_down_leaves_the_file_out_but_keeps_the_button(): void
+    {
+        Http::fake(fn () => throw new ConnectionException('refused'));
+        [$performance] = $this->recorded();
+
+        $this->get($this->link($performance))->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('file', null)
+            ->where('available', true)
+            ->etc());
+    }
+
+    public function test_no_library_configured_shows_the_page_without_the_button(): void
+    {
+        [$performance] = $this->recorded();
+        $url = $this->link($performance);
+        config()->set('services.jellyfin.api_key', null);
+
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->where('available', false)->etc());
+        $this->postJson($url.'/download')->assertNotFound();
+    }
+
+    public function test_the_button_hands_out_a_signed_address_good_for_a_day(): void
+    {
+        $this->fakeLibrary();
+        [$performance] = $this->recorded();
+        $download = $this->download($performance);
+
+        $this->assertStringContainsString('/recording-downloads/', $download);
+        $this->assertStringContainsString('signature=', $download);
+
+        $this->travel(23)->hours();
+        $this->get($download)->assertOk()->streamedContent();
+
+        $this->travel(2)->hours();
+        $this->get($download)->assertStatus(410)->assertSee('alusta allalaadimist sealt');
+    }
+
+    public function test_the_signed_address_ends_with_the_link(): void
+    {
+        $this->fakeLibrary();
+        config()->set('services.jellyfin.download_link_lifetime_days', 1);
+        [$performance] = $this->recorded();
+        $url = $this->link($performance);
+
+        $this->travel(20)->hours();
+        $download = $this->start($url);
+
+        $this->travel(5)->hours();
+        $this->get($download)->assertStatus(410);
+    }
+
+    public function test_a_tampered_signed_address_is_refused(): void
+    {
+        $this->fakeLibrary();
+        [$performance] = $this->recorded();
+        $download = $this->download($performance);
+
+        $this->get(str_replace('signature=', 'signature=0', $download))->assertStatus(410);
+
+        Http::assertNotSent(fn (Request $request): bool => str_ends_with($request->url(), '/Download'));
+    }
+
+    public function test_a_link_taken_back_stops_its_signed_addresses(): void
+    {
+        $this->fakeLibrary();
+        [$performance] = $this->recorded();
+        $download = $this->download($performance);
+
+        MagicLink::query()->delete();
+
+        $this->get($download)->assertNotFound()->assertSee('Linki ei leitud');
+    }
+
+    public function test_the_button_needs_a_whole_link(): void
+    {
+        $this->postJson('/magiclink/'.Str::uuid().'%3A'.Str::random(64).'/download')
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Seda linki pole olemas.');
+    }
+
+    public function test_resuming_a_download_does_not_count_against_the_link_limit(): void
+    {
+        $this->fakeLibrary(status: 206);
+        [$performance] = $this->recorded();
+        $download = $this->download($performance);
+
+        foreach (range(1, 35) as $ignored) {
+            $this->withHeaders(['Range' => 'bytes=4096-'])->get($download)->assertStatus(206)->streamedContent();
+        }
     }
 
     public function test_the_old_login_only_route_is_gone(): void
@@ -221,7 +377,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         [$performance] = $this->recorded();
 
         $response = $this->withHeaders(['Range' => 'bytes=5-15', 'If-Range' => 'Fri, 03 Apr 2026 23:36:24 GMT'])
-            ->get($this->link($performance));
+            ->get($this->download($performance));
 
         $response->assertStatus(206)->assertHeader('Content-Range', 'bytes 5-15/100');
         $response->streamedContent();
@@ -238,7 +394,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         [$performance] = $this->recorded();
 
         $this->withHeaders(['Range' => 'bytes=0-1,5-9'])
-            ->get($this->link($performance))
+            ->get($this->download($performance))
             ->streamedContent();
 
         Http::assertNotSent(fn (Request $request): bool => str_ends_with($request->url(), '/Download')
@@ -251,7 +407,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         [$performance] = $this->recorded();
 
         $this->withHeaders(['Range' => 'bytes=500-'])
-            ->get($this->link($performance))
+            ->get($this->download($performance))
             ->assertStatus(416)
             ->assertHeader('Content-Range', 'bytes */100');
 
@@ -263,7 +419,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->fakeLibrary();
         [$performance] = $this->recorded();
 
-        $this->get($this->link($performance))->streamedContent();
+        $this->get($this->download($performance))->streamedContent();
 
         $this->assertSlotIsFree();
     }
@@ -272,7 +428,7 @@ class PerformanceRecordingDownloadTest extends TestCase
     {
         $this->fakeLibrary();
         [$performance] = $this->recorded();
-        $url = $this->link($performance);
+        $url = $this->download($performance);
         $held = Cache::lock('recording-download-slot-0', 60);
         $held->get();
 
@@ -290,7 +446,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         Http::fake(fn () => throw new ConnectionException('refused'));
         [$performance] = $this->recorded();
 
-        $this->get($this->link($performance))
+        $this->get($this->download($performance))
             ->assertStatus(502)
             ->assertSee('Proovi hiljem uuesti');
 
@@ -302,7 +458,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->fakeLibrary(status: 500);
         [$performance] = $this->recorded();
 
-        $this->get($this->link($performance))->assertStatus(502);
+        $this->get($this->download($performance))->assertStatus(502);
 
         $this->assertSlotIsFree();
     }
@@ -312,7 +468,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         $this->fakeLibrary(type: 'Series');
         [$performance] = $this->recorded();
 
-        $this->get($this->link($performance))->assertStatus(502);
+        $this->get($this->download($performance))->assertStatus(502);
 
         Http::assertNotSent(fn (Request $request): bool => str_ends_with($request->url(), '/Download'));
     }
@@ -334,7 +490,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         ]);
         [$performance] = $this->recorded();
 
-        $response = $this->get($this->link($performance));
+        $response = $this->get($this->download($performance));
         $response->streamedContent();
 
         $this->assertStringContainsString(
@@ -364,7 +520,7 @@ class PerformanceRecordingDownloadTest extends TestCase
         ]);
         [$performance, $recording] = $this->recorded();
 
-        $response = $this->get($this->link($performance));
+        $response = $this->get($this->download($performance));
         $response->assertOk();
         $this->assertSame('video-bytes', $response->streamedContent());
 
@@ -417,7 +573,7 @@ class PerformanceRecordingDownloadTest extends TestCase
 
         // And the link it handed over works for anybody.
         auth()->logout();
-        $this->get($response->json('url'))->assertOk()->streamedContent();
+        $this->get($this->start($response->json('url')))->assertOk()->streamedContent();
     }
 
     public function test_every_press_makes_a_new_link(): void
@@ -783,6 +939,24 @@ class PerformanceRecordingDownloadTest extends TestCase
         return app(BuildRecordingDownloadLink::class)
             ->handle($performance, $owner ?? $this->technician(), RecordingDownloadLinkSource::Copied)
             ->url;
+    }
+
+    /**
+     * Press the download page's button for a link: the signed address the
+     * browser is then sent to.
+     */
+    private function start(string $linkUrl): string
+    {
+        return $this->postJson($linkUrl.'/download')->assertOk()->json('url');
+    }
+
+    /**
+     * A signed address that streams the night's video, as a fresh link's
+     * download page would hand it out.
+     */
+    private function download(Performance $performance): string
+    {
+        return $this->start($this->link($performance));
     }
 
     private function storeUrl(Performance $performance): string

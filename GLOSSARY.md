@@ -15,3 +15,17 @@ _Avoid_: Dirty state, local changes, draft (a draft is a saved plan the crew has
 **Delivered**:
 A plan the technical team is holding: submitted, or confirmed by a technician since. Saving a delivered plan saves changes onto it; it is not handed in again.
 _Avoid_: Sent, received (that is only the confirmed half)
+
+## Recordings
+
+**Download link** (_Allalaadimislink_):
+A secret link that lets whoever holds it download a performance's video without logging in, until it expires. It names the performance, not one file.
+_Avoid_: Magic link (that is also the login link), share link (that is a plan's), download URL
+
+**Download page** (_Allalaadimise leht_):
+What a download link opens: the performance, the file and who the link belongs to, with a button that starts the download. Opening it downloads nothing.
+_Avoid_: Landing page, preview page
+
+**Link holder** (_Lingi omanik_):
+The user a download link was issued to (a letter's recipient) or by (whoever copied it). Downloads are put down to them, though a forwarded link may be used by someone else.
+_Avoid_: Downloader, link creator
