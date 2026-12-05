@@ -3,6 +3,7 @@ import { Head, router, usePage } from '@inertiajs/vue3';
 import { ExternalLink } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import ChangePlanPerformanceModal from '@/components/ChangePlanPerformanceModal.vue';
+import RecordingDownloadLinkButton from '@/components/RecordingDownloadLinkButton.vue';
 import {
     statusTone,
     techniciansLine,
@@ -18,6 +19,7 @@ import { index, show, updateStatus } from '@/routes/technical-plans';
 import type {
     AdminPlanRow,
     PerformanceOption,
+    RecordingDownloadOffer,
     StatusOption,
 } from '@/types/technicalPlan';
 
@@ -26,6 +28,11 @@ const props = defineProps<{
     statuses: StatusOption[];
     /** The nights the plan may be moved to; empty for a reader who may not. */
     performances: PerformanceOption[];
+    /**
+     * The night's video, for a reader who may hand out a link to it. Only an
+     * approved plan offers one; null otherwise.
+     */
+    recordingDownload: RecordingDownloadOffer | null;
 }>();
 
 defineOptions({
@@ -241,6 +248,20 @@ function confirmStatus(): void {
                             ? formatLocalDate(plan.approvedAt)
                             : 'Pole veel kinnitatud'
                     }}
+                </dd>
+            </div>
+
+            <div v-if="recordingDownload">
+                <dt
+                    class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
+                >
+                    Salvestus
+                </dt>
+                <dd class="mt-1 text-r10-ink">
+                    <RecordingDownloadLinkButton
+                        :performance-id="recordingDownload.performanceId"
+                        :lifetime-days="recordingDownload.lifetimeDays"
+                    />
                 </dd>
             </div>
 

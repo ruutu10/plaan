@@ -112,6 +112,36 @@ class MagicLoginTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_an_expired_login_link_says_so_in_words(): void
+    {
+        $user = User::factory()->create();
+
+        $url = MagicLink::create(
+            new LogInAndVerifyEmail($user, redirect()->route('technical-plan.index')),
+            lifetime: 30,
+        )->url;
+
+        $this->travel(31)->minutes();
+
+        $this->get($url)->assertStatus(410)->assertSee('Link on aegunud');
+        $this->assertGuest();
+    }
+
+    public function test_a_used_up_login_link_reads_as_expired(): void
+    {
+        $user = User::factory()->create();
+
+        $url = MagicLink::create(
+            new LogInAndVerifyEmail($user, redirect()->route('technical-plan.index')),
+            numMaxVisits: 1,
+        )->url;
+
+        $this->get($url);
+        auth()->logout();
+
+        $this->get($url)->assertStatus(410)->assertSee('Link on aegunud');
+    }
+
     public function test_a_link_asked_for_from_a_shared_plan_returns_to_that_plan(): void
     {
         Notification::fake();

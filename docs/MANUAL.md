@@ -638,27 +638,34 @@ täispikk aadress (`.../web/#/details?id=...`) kui ka paljas video ID kõlbavad.
   siltidega. Seega võib see jõuda alles mitu päeva pärast lingi lisamist. Kui
   kokkuvõte jääb kirjutamata, tuleb kiri ilma selleta. Hilisem lingi
   parandamine või uus kokkuvõte teist kirja ei saada.
-- Sedasama kirja saavad **pimekoopiana** ka kõik, kes sel õhtul laval olid -
-  esinejad ja õhtujuht, nii nagu Planka kaart nad nimetas. 
+- Sedasama kirja saavad ka kõik, kes sel õhtul laval olid - esinejad ja
+  õhtujuht, nii nagu Planka kaart nad nimetas. Igaüks saab **eraldi kirja**
+  oma allalaadimislingiga; kes on nii plaani kirjutaja kui ka laval, saab ühe
+  kirja.
 - Kui tehniku kinnitatud plaani kirjutajat pole (nt formaadil, mille
   tehnikaplaan ei ole kohustuslik, või kui plaan jäi kinnitamata), ei saada
   kirja kellelegi - ka lavalolijatele mitte.
-- Kirjas on nupud **Vaata Jellyfinis** ja **Laadi alla**. Allalaadimiseks
-  piisab Plaani sisselogimisest, Jellyfini kontot pole vaja. Sama nupp on ka
-  etenduse lehel. Neile, kes faili alla laadida saavad, näidatakse kirjas ja
-  etenduse lehel ka faili nime, suurust ja Jellyfini lisamise kuupäeva. Kui
-  Jellyfin ei vasta, jäävad need andmed lihtsalt näitamata.
-- Teatri enda e-posti domeenidest (vt §2.4) väljaspool olevad kirjutajad ja
-  esinejad saavad kirja eraldi ja ainult allalaadimise nupuga, sest Jellyfini
-  nad sisse ei pääse.
-- Alla laadida saavad need, kes etenduse lehe avada saavad, sel õhtul laval
-  olnud ja **tehniku kinnitatud** plaani kirjutajad. Ainult esitatud plaan
+- Kirjas on nupud **Vaata Jellyfinis** ja **Laadi alla**.
+
+**Allalaadimislink.** Video laaditakse alla **salajase lingiga**, mis ei
+nõua sisselogimist ega Jellyfini kontot: link ise on võti. Nii saavad videot
+kätte ka esinejad, kellel Plaani kontot pole, ja grupikaaslased saavad linki
+omavahel jagada.
+
+- Link kehtib **30 päeva** (seadistatav) ja seda võib kasutada mitu korda -
+  ka katkenud allalaadimist saab jätkata. Lõppenud lingi avamisel näidatakse
+  lehte **„Link on aegunud“**.
+- Kirjas on igal saajal oma link. Lisaks saab etenduse lehel ja **tehniku
+  kinnitatud** tehnikaplaani detailvaates nupuga **„Kopeeri
+  allalaadimislink“** luua uue lingi, mis kopeeritakse lõikelauale. Iga
+  vajutus loob uue lingi.
+- Linki saavad luua kõik, kes etenduse lehe avada saavad (sh etenduse
+  meeskond ja lavalolijad), ning need, kes näevad sama etenduse **tehniku
+  kinnitatud** plaani (plaani kirjutaja ja tema tiim). Ainult esitatud plaan
   ligipääsu ei anna; kinnitus jääb kehtima ka pärast plaani arhiveerimist, aga
   kaob, kui plaan uuesti esitatakse või kui keegi tõstab plaani vormil teise
   etenduse alla - siis läheb plaan tagasi olekusse **Esitatud** ja tehnik peab
-  selle uue etenduse jaoks uuesti kinnitama. Korraga saab alla laadida piiratud arv
-  inimesi; kui kohad on täis, tuleb mõne minuti pärast uuesti proovida. Iga
-  allalaadimine jääb auditilogisse.
+  selle uue etenduse jaoks uuesti kinnitama.
 
 **Sisukokkuvõte.** Jellyfin teeb uuele videole ise eestikeelsed
 kõnetuvastusega subtiitrid, mis võtab aega. Süsteem vaatab kord päevas, kas
@@ -925,10 +932,12 @@ Veel kolm märkust piiride kohta:
   lugeda, aga mitte kinnitada ega teise etenduse alla tõsta (§5.2, §5.3).
 - Sama kehtib etenduste kohta: majarahvas näeb kogu maja kava (§7.4), kuid muuta
   saab ainult oma tiimi etendusi, formaadi enda alt.
-- Jellyfini salvestuse **vaatamine ja allalaadimine** on kõigil, kes etenduse
-  lehe avavad - etenduse meeskond kaasa arvatud (§11.4) -, allalaadimine ka
-  tehniku kinnitatud plaani kirjutajatel;
-  **lingi lisamine** on ainult tehnikutel (§7.2).
+- Jellyfini salvestuse **vaatamine ja allalaadimislingi loomine** on kõigil,
+  kes etenduse lehe avavad - etenduse meeskond kaasa arvatud (§11.4) -,
+  allalaadimislingi loomine ka neil, kes näevad sama etenduse tehniku
+  kinnitatud plaani. Allalaadimislink ise ei nõua sisselogimist - igaüks,
+  kellel see on, saab video alla laadida (§7.2);
+  **salvestuse lingi lisamine** on ainult tehnikutel (§7.2).
 - Kolleegi *lõpetamata mustandit* saab tema tiim muuta (selleks mustand ongi),
   kuid seda ei pakuta kunagi uue plaani lähtekohaks - selleks pakutakse ainult
   esitatud, kinnitatud ja arhiveeritud plaane.

@@ -22,11 +22,11 @@ use Illuminate\Support\Facades\Log;
  * this is queued, and a job that crashed between sending the letters and
  * recording that it had would otherwise send them all again on the retry.
  *
- * A visiting performer's private address is written to as well, since the video
- * can be downloaded with nothing more than a login here. Their letter leaves out
- * the link into the library only the house can open (see
- * {@see User::isHouseStaff()}), so it cannot share a blind copy with the house's
- * and goes to each of them separately.
+ * Whoever was on stage is written to as well, each in a letter of their own:
+ * every letter carries a download link made for its recipient, so that each
+ * download is put down to the person it was sent to. A letter to somebody
+ * outside the house also leaves out the link into the library only the house
+ * can open (see {@see User::isHouseStaff()}).
  *
  * The letter carries the night's plot summary and tags, so it waits for them
  * rather than going out the moment the link is pasted: it is sent when the
@@ -101,33 +101,17 @@ class NotifyRecordingAvailable implements ShouldQueue
             return;
         }
 
-        // The blind copies ride on one letter and one only: a shared evening
-        // has a plan per act, and the people on stage should not be sent the
-        // same news once per plan somebody else wrote. It has to be a house
-        // author's letter, or the copies would lose the link into the library.
-        $carrier = $authors->first(fn (User $author): bool => $author->isHouseStaff());
+        $onStage = $this->onStage($performance, $authors);
 
-        [$blindlyCopied, $writtenToAlone] = $this->partitionOnStage($performance, $authors, $carrier);
-
-        $blindCopies = $blindlyCopied->pluck('email')->all();
-
-        foreach ($authors as $author) {
-            $author->notify(new PerformanceRecordingAvailable(
-                $recording,
-                $author->is($carrier) ? $blindCopies : [],
-            ));
-        }
-
-        foreach ($writtenToAlone as $member) {
-            $member->notify(new PerformanceRecordingAvailable($recording));
+        foreach ($authors->concat($onStage) as $recipient) {
+            $recipient->notify(new PerformanceRecordingAvailable($recording));
         }
 
         Log::info('Mailed out a linked recording', [
             'recording_id' => $recording->id,
             'performance_id' => $performance->getKey(),
             'recipients' => $authors->count(),
-            'blind_copies' => count($blindCopies),
-            'separate_letters' => $writtenToAlone->count(),
+            'on_stage' => $onStage->count(),
         ]);
 
         activity()
@@ -136,14 +120,13 @@ class NotifyRecordingAvailable implements ShouldQueue
             ->event('recording_announced')
             ->withProperties([
                 'recipients' => $authors->count(),
-                'blind_copies' => count($blindCopies),
-                'separate_letters' => $writtenToAlone->count(),
+                'on_stage' => $onStage->count(),
             ])
             ->log(sprintf(
                 'Performance recording announced to %d plan %s and %d on stage',
                 $authors->count(),
                 $authors->count() === 1 ? 'author' : 'authors',
-                count($blindCopies) + $writtenToAlone->count(),
+                $onStage->count(),
             ));
     }
 
@@ -183,37 +166,25 @@ class NotifyRecordingAvailable implements ShouldQueue
     }
 
     /**
-     * Whoever was on stage that night, split into those blind-copied on the
-     * carrying letter and those written to on their own.
+     * Whoever was on stage that night, each of them once.
      *
-     * Anybody already being written to openly is left out: an author who also
-     * played should get the letter once, addressed to them, rather than twice.
-     * With no house author there is no letter to ride on, so everybody is
-     * written to separately.
+     * Anybody already being written to as an author is left out: an author
+     * who also played should get the letter once rather than twice.
      *
      * @param  Collection<int, User>  $authors
-     * @return array{0: Collection<int, User>, 1: Collection<int, User>}
+     * @return Collection<int, User>
      */
-    private function partitionOnStage(Performance $performance, Collection $authors, ?User $carrier): array
+    private function onStage(Performance $performance, Collection $authors): Collection
     {
         $addressed = $authors->pluck('email')->all();
 
-        $onStage = $performance->onStage()
+        return $performance->onStage()
             ->get()
             ->filter(fn (User $member): bool => filled($member->email))
             ->unique('email')
             ->reject(fn (User $member): bool => in_array($member->email, $addressed, true))
             ->values()
             ->toBase();
-
-        if ($carrier === null) {
-            return [new Collection, $onStage];
-        }
-
-        return [
-            $onStage->filter(fn (User $member): bool => $member->isHouseStaff())->values(),
-            $onStage->reject(fn (User $member): bool => $member->isHouseStaff())->values(),
-        ];
     }
 
     /**

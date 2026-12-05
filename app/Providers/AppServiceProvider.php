@@ -6,9 +6,12 @@ use App\Actions\GrantStaffAccess;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Verified;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -34,6 +37,19 @@ class AppServiceProvider extends ServiceProvider
         $this->configureSocialite();
         $this->configureStaffAccess();
         $this->configureSecureUrls();
+        $this->configureMagicLinkRateLimit();
+    }
+
+    /**
+     * Limit how often one address may follow magic links: recording downloads
+     * open to anybody holding the link, and login links to anybody holding
+     * theirs. The package defines this limiter without keying it, which would
+     * put every visitor in one shared bucket; app providers boot after the
+     * package's, so this definition replaces it.
+     */
+    private function configureMagicLinkRateLimit(): void
+    {
+        RateLimiter::for('magiclink', fn (Request $request): Limit => Limit::perMinutes(10, 30)->by((string) $request->ip()));
     }
 
     protected function configureSecureUrls(): void

@@ -8,6 +8,7 @@ use App\Events\TechnicalPlanPerformanceChanged;
 use App\Events\TechnicalPlanStatusChanged;
 use App\Models\Format;
 use App\Models\Performance;
+use App\Models\PerformanceRecording;
 use App\Models\Team;
 use App\Models\TechnicalPlan;
 use App\Models\User;
@@ -348,6 +349,45 @@ class TechnicalPlanAdminTest extends TestCase
                 ->where('plan.approvedAt', null)
                 ->where('plan.url', route('technical-plan.public', $plan))
                 ->has('statuses', count(TechnicalPlanStatus::cases())));
+    }
+
+    public function test_an_approved_plans_details_offer_a_recording_download_link(): void
+    {
+        $this->configureLibrary();
+        $author = User::factory()->create();
+        $plan = TechnicalPlan::factory()->approved()->for($author, 'user')->create();
+        PerformanceRecording::factory()->for($plan->performance)->forItem('a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6')->create();
+
+        $this->actingAs($author)
+            ->get(route('technical-plans.show', $plan))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('recordingDownload.performanceId', $plan->performance_id)
+                ->where('recordingDownload.lifetimeDays', 30));
+    }
+
+    public function test_an_unapproved_plans_details_offer_no_download_link(): void
+    {
+        $this->configureLibrary();
+        $author = User::factory()->create();
+        $plan = TechnicalPlan::factory()->submitted()->for($author, 'user')->create();
+        PerformanceRecording::factory()->for($plan->performance)->forItem('a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6')->create();
+
+        $this->actingAs($author)
+            ->get(route('technical-plans.show', $plan))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('recordingDownload', null));
+    }
+
+    public function test_a_plan_for_a_night_without_a_recording_offers_no_download_link(): void
+    {
+        $this->configureLibrary();
+        $plan = TechnicalPlan::factory()->approved()->create();
+
+        $this->actingAs($this->technician())
+            ->get(route('technical-plans.show', $plan))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('recordingDownload', null));
     }
 
     public function test_a_plans_details_give_the_date_it_was_approved_even_once_archived(): void
@@ -904,6 +944,16 @@ class TechnicalPlanAdminTest extends TestCase
         }
 
         Event::assertNotDispatched(TechnicalPlanStatusChanged::class);
+    }
+
+    /**
+     * A media library to fetch recordings from, as far as the screens care.
+     */
+    private function configureLibrary(): void
+    {
+        config()->set('services.jellyfin.url', 'https://jellyfin.test');
+        config()->set('services.jellyfin.api_key', 'test-key');
+        config()->set('services.jellyfin.download_link_lifetime_days', 30);
     }
 
     /**

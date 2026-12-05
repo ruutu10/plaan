@@ -299,7 +299,7 @@ class PerformanceStaffManagementTest extends TestCase
         );
     }
 
-    public function test_a_manually_added_performer_may_download_the_recording(): void
+    public function test_a_manually_added_performer_may_hand_out_a_download_link(): void
     {
         config()->set('services.jellyfin.url', 'https://jellyfin.test');
         config()->set('services.jellyfin.api_key', 'test-key');
@@ -307,11 +307,11 @@ class PerformanceStaffManagementTest extends TestCase
         $performance = Performance::factory()->create();
         $performer = User::factory()->create();
 
-        $this->assertFalse(Gate::forUser($performer)->allows('downloadRecording', $performance));
+        $this->assertFalse(Gate::forUser($performer)->allows('createRecordingDownloadLink', $performance));
 
         $this->manuallyStaff($performance, $performer, PerformanceStaffRole::Performer);
 
-        $this->assertTrue(Gate::forUser($performer)->allows('downloadRecording', $performance));
+        $this->assertTrue(Gate::forUser($performer)->allows('createRecordingDownloadLink', $performance));
     }
 
     /**

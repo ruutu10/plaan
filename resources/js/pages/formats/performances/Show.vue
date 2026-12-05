@@ -2,7 +2,6 @@
 import type { UrlMethodPair } from '@inertiajs/core';
 import { Head, router, setLayoutProps, useHttp } from '@inertiajs/vue3';
 import {
-    Download,
     ExternalLink,
     FileClock,
     Mail,
@@ -14,11 +13,11 @@ import {
 } from '@lucide/vue';
 import { ref } from 'vue';
 import { toast } from 'vue-sonner';
-import { download as downloadRecording } from '@/actions/App/Http/Controllers/PerformanceRecordingController';
 import ClaudeReasoningLogModal from '@/components/ClaudeReasoningLogModal.vue';
 import DeletePerformanceModal from '@/components/DeletePerformanceModal.vue';
 import PerformanceModal from '@/components/PerformanceModal.vue';
 import PerformanceStaffList from '@/components/PerformanceStaffList.vue';
+import RecordingDownloadLinkButton from '@/components/RecordingDownloadLinkButton.vue';
 import RecordOriginFields from '@/components/RecordOriginFields.vue';
 import SendPlanReminderModal from '@/components/SendPlanReminderModal.vue';
 import R10BackLink from '@/components/technical-plan/R10BackLink.vue';
@@ -340,20 +339,16 @@ async function regeneratePlotSummary(): Promise<void> {
                             <ExternalLink class="h-3.5 w-3.5" />
                             Vaata Jellyfinis
                         </a>
-                        <!-- A plain link, not an Inertia visit: the browser has
-                             to take this as a file download. -->
-                        <a
-                            v-if="performance.recording?.canDownload"
-                            :href="downloadRecording.url(props.performanceId)"
-                            data-test="performance-recording-download"
-                            class="inline-flex w-fit items-center gap-1.5 font-medium text-r10-navy underline underline-offset-2 hover:text-r10-orange-700"
-                        >
-                            <Download class="h-3.5 w-3.5" />
-                            Laadi alla
-                        </a>
+                        <RecordingDownloadLinkButton
+                            v-if="performance.recording?.canCreateDownloadLink"
+                            :performance-id="props.performanceId"
+                            :lifetime-days="
+                                performance.recording.downloadLinkLifetimeDays
+                            "
+                        />
                         <span
                             v-if="
-                                performance.recording?.canDownload &&
+                                performance.recording?.canCreateDownloadLink &&
                                 performance.recording.file
                             "
                             class="text-[13px] break-all text-r10-grey-500"
@@ -369,7 +364,7 @@ async function regeneratePlotSummary(): Promise<void> {
                         <span
                             v-if="
                                 !performance.recording?.itemUrl &&
-                                !performance.recording?.canDownload
+                                !performance.recording?.canCreateDownloadLink
                             "
                             >—</span
                         >

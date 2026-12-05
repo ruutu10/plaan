@@ -114,21 +114,22 @@ class PerformancePolicy
     }
 
     /**
-     * Determine whether the user can download this performance's recording.
+     * Determine whether the user can make a link that downloads this
+     * performance's recording with no login.
      *
-     * Wider than opening the night's page — which already lets in its whole
-     * staff, the people on stage among them: the authors of its plans are
-     * written to about the video too, and may be on no staff and in no team
-     * of the night. Only an approved plan counts, since anybody with a login
-     * can file one against any night.
+     * Whoever can open the night's page — its whole staff, the people on
+     * stage among them — and whoever can open an approved plan for it, which
+     * reaches the plan's authors and their team even when they are on no
+     * staff of the night. Only an approved plan counts, since anybody with a
+     * login can file one against any night.
      */
-    public function downloadRecording(User $user, Performance $performance): bool
+    public function createRecordingDownloadLink(User $user, Performance $performance): bool
     {
         if (! JellyfinClient::isConfigured()) {
             return false;
         }
 
         return $this->view($user, $performance)
-            || $performance->technicalPlans()->approved()->whereBelongsTo($user)->exists();
+            || $performance->technicalPlans()->approved()->listableBy($user)->exists();
     }
 }

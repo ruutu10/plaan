@@ -329,6 +329,16 @@ export interface AdminPlanRow {
     url: string;
 }
 
+/**
+ * What a plan's details page needs to offer a link that downloads its night's
+ * video with no login.
+ */
+export interface RecordingDownloadOffer {
+    performanceId: number;
+    /** How many days a link made now stays good for. */
+    lifetimeDays: number;
+}
+
 /** One status a plan may be moved to, offered to a picker. */
 export interface StatusOption {
     value: string;
