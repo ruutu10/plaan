@@ -124,7 +124,7 @@ class TechnicalPlan extends JsonResource
      * the entry is an ordinary scene. The one place the stored value is judged,
      * so the wizard's document and the mail draw the line in the same place;
      * `intermissionMinutes()` in
-     * `resources/js/components/technical-plan/intermissions.ts` mirrors it
+     * `resources/js/lib/technical-plan/intermissions.ts` mirrors it
      * client-side.
      */
     public static function intermission(mixed $value): int

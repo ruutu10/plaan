@@ -7,13 +7,13 @@
  * `rows` is null until the first response lands — see {@link R10Table}.
  */
 import { ExternalLink } from '@lucide/vue';
-import { statusTone } from '@/components/technical-plan/presentPlan';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Pill from '@/components/technical-plan/R10Pill.vue';
-import R10Table from '@/components/technical-plan/R10Table.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Pill from '@/components/r10/R10Pill.vue';
+import R10Table from '@/components/r10/R10Table.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { statusTone } from '@/lib/technical-plan/presentPlan';
 import { show } from '@/routes/technical-plans';
 import type { AdminPlanRow } from '@/types/technicalPlan';
 

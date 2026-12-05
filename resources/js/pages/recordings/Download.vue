@@ -3,7 +3,7 @@ import { Head, useHttp } from '@inertiajs/vue3';
 import { Download } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { store as startDownload } from '@/actions/App/Http/Controllers/RecordingDownloadController';
-import R10Button from '@/components/technical-plan/R10Button.vue';
+import R10Button from '@/components/r10/R10Button.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { formatLocalDate } from '@/lib/date';
 import type {

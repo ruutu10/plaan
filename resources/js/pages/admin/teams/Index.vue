@@ -2,12 +2,12 @@
 import { Head, useHttp } from '@inertiajs/vue3';
 import { Plus, Trash2 } from '@lucide/vue';
 import { ref } from 'vue';
-import AdminCreateTeamModal from '@/components/AdminCreateTeamModal.vue';
-import AdminDeleteTeamModal from '@/components/AdminDeleteTeamModal.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10Table from '@/components/technical-plan/R10Table.vue';
-import StepHeader from '@/components/technical-plan/StepHeader.vue';
+import AdminCreateTeamModal from '@/components/admin/AdminCreateTeamModal.vue';
+import AdminDeleteTeamModal from '@/components/admin/AdminDeleteTeamModal.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10Table from '@/components/r10/R10Table.vue';
+import StepHeader from '@/components/r10/StepHeader.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { useResource } from '@/composables/useResource';
 import { edit, index } from '@/routes/admin/teams';

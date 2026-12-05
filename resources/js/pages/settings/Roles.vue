@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import Heading from '@/components/Heading.vue';
+import Heading from '@/components/common/Heading.vue';
 import { Badge } from '@/components/ui/badge';
 import { show } from '@/routes/roles';
 import type { Team } from '@/types';

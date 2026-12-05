@@ -2,19 +2,16 @@
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { ExternalLink } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
-import ChangePlanPerformanceModal from '@/components/ChangePlanPerformanceModal.vue';
-import RecordingDownloadLinkButton from '@/components/RecordingDownloadLinkButton.vue';
-import {
-    statusTone,
-    techniciansLine,
-} from '@/components/technical-plan/presentPlan';
-import R10BackLink from '@/components/technical-plan/R10BackLink.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10Pill from '@/components/technical-plan/R10Pill.vue';
-import R10Select from '@/components/technical-plan/R10Select.vue';
-import StepHeader from '@/components/technical-plan/StepHeader.vue';
+import RecordingDownloadLinkButton from '@/components/performances/RecordingDownloadLinkButton.vue';
+import R10BackLink from '@/components/r10/R10BackLink.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10Pill from '@/components/r10/R10Pill.vue';
+import R10Select from '@/components/r10/R10Select.vue';
+import StepHeader from '@/components/r10/StepHeader.vue';
+import ChangePlanPerformanceModal from '@/components/technical-plan/ChangePlanPerformanceModal.vue';
 import { formatLocalDate } from '@/lib/date';
+import { statusTone, techniciansLine } from '@/lib/technical-plan/presentPlan';
 import { index, show, updateStatus } from '@/routes/technical-plans';
 import type {
     AdminPlanRow,

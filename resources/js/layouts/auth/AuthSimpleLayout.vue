@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import AppFooter from '@/components/AppFooter.vue';
-import EnvironmentNotice from '@/components/EnvironmentNotice.vue';
+import AppFooter from '@/components/app-shell/AppFooter.vue';
+import EnvironmentNotice from '@/components/app-shell/EnvironmentNotice.vue';
 import { home } from '@/routes';
 
 defineProps<{

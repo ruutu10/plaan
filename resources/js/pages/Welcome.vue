@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import Diamond from '@/components/technical-plan/Diamond.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
+import Diamond from '@/components/r10/Diamond.vue';
+import R10Button from '@/components/r10/R10Button.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { login } from '@/routes';
 import { index as technicalPlan } from '@/routes/technical-plan';

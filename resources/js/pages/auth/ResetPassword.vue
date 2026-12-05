@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import PasswordInput from '@/components/PasswordInput.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Input from '@/components/technical-plan/R10Input.vue';
+import PasswordInput from '@/components/common/PasswordInput.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Input from '@/components/r10/R10Input.vue';
 import { Spinner } from '@/components/ui/spinner';
 import { update } from '@/routes/password';
 

@@ -583,7 +583,7 @@ class Performance extends Model
      * A night with no location named is allowed it. An absent venue is an
      * unknown one, not the house's own room.
      *
-     * `isSmokeAllowedAt()` in `resources/js/components/technical-plan/plan.ts`
+     * `isSmokeAllowedAt()` in `resources/js/lib/technical-plan/plan.ts`
      * mirrors this for the wizard, which works on a plan not yet saved.
      */
     public static function locationAllowsSmoke(?string $location): bool

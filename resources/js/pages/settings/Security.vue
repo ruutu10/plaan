@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
-import Heading from '@/components/Heading.vue';
-import type { Props as ManagePasskeysProps } from '@/components/ManagePasskeys.vue';
-import ManagePasskeys from '@/components/ManagePasskeys.vue';
-import type { Props as ManageTwoFactorProps } from '@/components/ManageTwoFactor.vue';
-import ManageTwoFactor from '@/components/ManageTwoFactor.vue';
-import PasswordInput from '@/components/PasswordInput.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
+import type { Props as ManagePasskeysProps } from '@/components/account/passkeys/ManagePasskeys.vue';
+import ManagePasskeys from '@/components/account/passkeys/ManagePasskeys.vue';
+import type { Props as ManageTwoFactorProps } from '@/components/account/two-factor/ManageTwoFactor.vue';
+import ManageTwoFactor from '@/components/account/two-factor/ManageTwoFactor.vue';
+import Heading from '@/components/common/Heading.vue';
+import PasswordInput from '@/components/common/PasswordInput.vue';
+import R10Button from '@/components/r10/R10Button.vue';
 import { edit } from '@/routes/security';
 
 type Props = {

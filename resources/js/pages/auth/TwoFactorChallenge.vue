@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Form, Head, setLayoutProps } from '@inertiajs/vue3';
 import { computed, ref, watchEffect } from 'vue';
-import InputError from '@/components/InputError.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Input from '@/components/technical-plan/R10Input.vue';
+import InputError from '@/components/common/InputError.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Input from '@/components/r10/R10Input.vue';
 import {
     InputOTP,
     InputOTPGroup,

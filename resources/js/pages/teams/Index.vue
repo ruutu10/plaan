@@ -2,12 +2,12 @@
 import { Head } from '@inertiajs/vue3';
 import { Eye, LogOut, Pencil, Plus } from '@lucide/vue';
 import { ref } from 'vue';
-import CreateTeamModal from '@/components/CreateTeamModal.vue';
-import LeaveTeamModal from '@/components/LeaveTeamModal.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10Table from '@/components/technical-plan/R10Table.vue';
-import StepHeader from '@/components/technical-plan/StepHeader.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10Table from '@/components/r10/R10Table.vue';
+import StepHeader from '@/components/r10/StepHeader.vue';
+import CreateTeamModal from '@/components/teams/CreateTeamModal.vue';
+import LeaveTeamModal from '@/components/teams/LeaveTeamModal.vue';
 import { edit, index } from '@/routes/teams';
 import type { Team } from '@/types';
 

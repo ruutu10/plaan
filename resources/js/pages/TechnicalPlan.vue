@@ -9,47 +9,44 @@ import {
     ref,
     watch,
 } from 'vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import LoginScreen from '@/components/technical-plan/wizard/LoginScreen.vue';
+import Stepper from '@/components/technical-plan/wizard/Stepper.vue';
+import EquipmentStep from '@/components/technical-plan/wizard/steps/EquipmentStep.vue';
+import NotesStep from '@/components/technical-plan/wizard/steps/NotesStep.vue';
+import ReviewStep from '@/components/technical-plan/wizard/steps/ReviewStep.vue';
+import ScenesStep from '@/components/technical-plan/wizard/steps/ScenesStep.vue';
+import ShowStep from '@/components/technical-plan/wizard/steps/ShowStep.vue';
+import SoundStep from '@/components/technical-plan/wizard/steps/SoundStep.vue';
+import StandardInfoStep from '@/components/technical-plan/wizard/steps/StandardInfoStep.vue';
+import UnsavedChangesNotice from '@/components/technical-plan/wizard/UnsavedChangesNotice.vue';
+import R10Layout from '@/layouts/R10Layout.vue';
+import { failureMessage, requestJson } from '@/lib/http';
 import {
     clearDraft,
     outgrowsLocalDraft,
     readDraft,
     writeDraft,
-} from '@/components/technical-plan/draftStorage';
-import { isReady } from '@/components/technical-plan/files';
-import LoginScreen from '@/components/technical-plan/LoginScreen.vue';
+} from '@/lib/technical-plan/draftStorage';
+import { isReady } from '@/lib/technical-plan/files';
 import {
     hasSoundErrors,
     hydratePlan,
     isSmokeAllowedAt,
-} from '@/components/technical-plan/plan';
+} from '@/lib/technical-plan/plan';
 import {
     configKey,
     planKey,
     showValidationKey,
-} from '@/components/technical-plan/planKey';
-import {
-    isArchived,
-    isDelivered,
-} from '@/components/technical-plan/planStatus';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import { soundHasSource } from '@/components/technical-plan/sceneSounds';
-import Stepper from '@/components/technical-plan/Stepper.vue';
-import EquipmentStep from '@/components/technical-plan/steps/EquipmentStep.vue';
-import NotesStep from '@/components/technical-plan/steps/NotesStep.vue';
-import ReviewStep from '@/components/technical-plan/steps/ReviewStep.vue';
-import ScenesStep from '@/components/technical-plan/steps/ScenesStep.vue';
-import ShowStep from '@/components/technical-plan/steps/ShowStep.vue';
-import SoundStep from '@/components/technical-plan/steps/SoundStep.vue';
-import StandardInfoStep from '@/components/technical-plan/steps/StandardInfoStep.vue';
+} from '@/lib/technical-plan/planKey';
+import { isArchived, isDelivered } from '@/lib/technical-plan/planStatus';
+import { soundHasSource } from '@/lib/technical-plan/sceneSounds';
 import {
     hasUnsavedChanges,
     hasUploadsInFlight,
     LEAVE_PROMPT,
     leavesPage,
-} from '@/components/technical-plan/unsavedChanges';
-import UnsavedChangesNotice from '@/components/technical-plan/UnsavedChangesNotice.vue';
-import R10Layout from '@/layouts/R10Layout.vue';
-import { failureMessage, requestJson } from '@/lib/http';
+} from '@/lib/technical-plan/unsavedChanges';
 import technicalPlan from '@/routes/technical-plan';
 import type {
     Plan,
