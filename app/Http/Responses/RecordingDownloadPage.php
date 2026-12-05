@@ -39,7 +39,7 @@ class RecordingDownloadPage implements Responsable
             'performance' => $performance === null ? null : $this->performance($request, $performance),
             'file' => $this->file($performance),
             'available' => $this->available($performance),
-            'plotTags' => $performance?->recording->plot_tags ?? [],
+            'plotTags' => $performance?->recording?->plot_tags ?? [],
             // Typed in by the crew before the model got to them, they are not put
             // down to it.
             'plotTagsAreGenerated' => $performance?->recording?->plot_summary_generated_at !== null,
