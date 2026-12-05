@@ -10,7 +10,7 @@
     @if ($expired)
         <h1 style="margin:0 0 12px 0; font-size:22px;">Link on aegunud</h1>
         <p style="margin:0; font-size:16px; line-height:1.6;">
-            See link ei kehti enam. Küsi uus link inimeselt, kes selle sulle saatis, või logi Plaani sisse ja loo endale uus.
+            {{ $message ?? 'See link ei kehti enam. Küsi uus link inimeselt, kes selle sulle saatis, või logi Plaani sisse ja loo endale uus.' }}
         </p>
     @else
         <h1 style="margin:0 0 12px 0; font-size:22px;">Linki ei leitud</h1>

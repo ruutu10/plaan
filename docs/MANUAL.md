@@ -652,9 +652,14 @@ nõua sisselogimist ega Jellyfini kontot: link ise on võti. Nii saavad videot
 kätte ka esinejad, kellel Plaani kontot pole, ja grupikaaslased saavad linki
 omavahel jagada.
 
-- Link kehtib **30 päeva** (seadistatav) ja seda võib kasutada mitu korda -
-  ka katkenud allalaadimist saab jätkata. Lõppenud lingi avamisel näidatakse
-  lehte **„Link on aegunud“**.
+- Link avab **allalaadimise lehe**, kus on etenduse andmed, faili nimi ja
+  suurus, kelle nimel link on ja kui kaua see kehtib. Allalaadimine algab
+  alles nupust **„Alusta allalaadimist“** - nii ei käivita seda e-posti ja
+  vestlusrakenduste linkide kontrollijad, mis iga lingi ise avavad.
+- Link kehtib **30 päeva** (seadistatav) ja seda võib kasutada mitu korda.
+  Pooleli jäänud allalaadimist saab brauseris jätkata ööpäeva jooksul; hiljem
+  tuleb link uuesti avada ja nuppu vajutada. Lõppenud lingi avamisel
+  näidatakse lehte **„Link on aegunud“**.
 - Kirjas on igal saajal oma link. Lisaks saab etenduse lehel ja **tehniku
   kinnitatud** tehnikaplaani detailvaates nupuga **„Kopeeri
   allalaadimislink“** luua uue lingi, mis kopeeritakse lõikelauale. Iga

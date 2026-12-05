@@ -13,6 +13,7 @@ In practice the people who want the video most often can't log in. Performers ar
 
 The video is downloaded through a **bearer magic link**, built on the `cesargb/laravel-magiclink` package that login links already use. Anyone holding the link can download until it expires. The old login-only endpoint (`GET /performances/{id}/recording/download`) is removed.
 
+- **Following a link opens a download page; it does not download.** Mail and chat services (Gmail, Messenger) open every link they carry to check or preview it, and must not start a 10 GB download or a `recording_downloaded` entry. The page shows the performance, the file name and size, the link holder's name ("Lingi jagas" or "Link saadeti", never their email address) and the expiry. Its "Alusta allalaadimist" button POSTs to `/magiclink/{token}/download`, which answers with a signed GET address good for 24 hours (never past the link's own expiry); the browser fetches the video there. Scanners don't submit forms, and the GET keeps resuming a dropped download working. The signed address has no rate limit of its own — the signature and the download slots guard it. Viewing the page writes nothing to the activity log. The page is `noindex`, sends no referrer and carries no Open Graph tags, so a chat preview doesn't name the performance.
 - **A link is the credential.** It has a 64-character random secret, its action is HMAC-signed by the package, and it is valid for 30 days by default (`JELLYFIN_DOWNLOAD_LINK_DAYS`). It has no visit limit, because a resumed 10 GB download and a forwarded email both mean many visits.
 - **A link names the performance, not a file.** If the crew re-links a corrected video, links already sent serve the new one.
 - **A link records whom it was made for or by.** For an email that's the recipient; for the copy button it's the person who pressed it. Creating a link (`recording_download_link_created`) and every download (`recording_downloaded`, first byte only, not resumes) are written to the activity log under that user. The download entry also records the IP, user agent, magic link id, the source (`email` or `copied`), and the account that was logged in, if any.
@@ -30,6 +31,10 @@ The video is downloaded through a **bearer magic link**, built on the `cesargb/l
 - Expired links stay in `magic_links` (nothing prunes them), which is what lets the invalid-link page tell expired from unknown.
 
 ## Considered options
+
+- **The link starts the download directly.** Simplest, and how this shipped at first, but link scanners in mail and chat opened it, starting downloads and filling the activity log with downloads nobody made.
+- **A plain `?download=1` link on the download page.** Scanners that crawl the page they opened would follow it too.
+- **The button's POST streams the video itself.** One request fewer, but a download started by a POST can't be resumed by the browser.
 
 - **Keep the login gate and invite performers to register.** This keeps downloads tied to accounts, but needs every performer to sign up before they can see a video of themselves, and peers still can't share it.
 - **Laravel signed URLs.** These are stateless, but there's no record of whom a URL was issued to, and they can't be told apart from a tampered URL to show an "expired" page. The magic link table already does both.

@@ -15,6 +15,7 @@ use App\Http\Controllers\PerformancePlotSummaryController;
 use App\Http\Controllers\PerformanceRecordingController;
 use App\Http\Controllers\PerformanceReminderController;
 use App\Http\Controllers\PerformanceStaffController;
+use App\Http\Controllers\RecordingDownloadController;
 use App\Http\Controllers\Teams\TeamAdminController;
 use App\Http\Controllers\Teams\TeamAdminMemberController;
 use App\Http\Controllers\Teams\TeamAdminPageController;
@@ -161,11 +162,21 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
 });
 
 // A fresh link that downloads a night's video with no login, for the copy
-// button. The video itself is served by the magic link route — see
-// App\Actions\MagicLink\DownloadPerformanceRecording.
+// button. Following it opens the download page through the magic link route —
+// see App\Actions\MagicLink\DownloadPerformanceRecording.
 Route::post('performances/{performance}/recording/download-links', [PerformanceRecordingController::class, 'store'])
     ->middleware(['auth', 'verified', 'throttle:30,1,recording-download-link'])
     ->name('performances.recording.download-links.store');
+
+// The download page's button: no login, the link's token is the key. It answers
+// with a short-lived signed address the browser then fetches the video from,
+// resuming a dropped download there without counting against the link's rate
+// limit; the signature and the download slots are its guard.
+Route::post('magiclink/{token}/download', [RecordingDownloadController::class, 'store'])
+    ->middleware('throttle:magiclink')
+    ->name('recording-downloads.store');
+Route::get('recording-downloads/{magicLink}', [RecordingDownloadController::class, 'show'])
+    ->name('recording-downloads.show');
 
 // JSON API for format management. A user reaches the formats of the groups they
 // belong to and no others; holders of App\Models\Format::EDIT_ALL_PERMISSION
