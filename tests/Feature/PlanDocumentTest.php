@@ -15,7 +15,7 @@ use Tests\TestCase;
  * shipping a mail that disagrees with the printout.
  *
  * The matching TypeScript suite is
- * `resources/js/components/technical-plan/presentPlan.test.ts`.
+ * `resources/js/lib/technical-plan/presentPlan.test.ts`.
  */
 class PlanDocumentTest extends TestCase
 {

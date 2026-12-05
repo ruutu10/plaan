@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10Pill from '@/components/technical-plan/R10Pill.vue';
-import R10Table from '@/components/technical-plan/R10Table.vue';
-import StepHeader from '@/components/technical-plan/StepHeader.vue';
-import TextLink from '@/components/TextLink.vue';
+import TextLink from '@/components/common/TextLink.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10Pill from '@/components/r10/R10Pill.vue';
+import R10Table from '@/components/r10/R10Table.vue';
+import StepHeader from '@/components/r10/StepHeader.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { formatLocalTimestamp } from '@/lib/date';

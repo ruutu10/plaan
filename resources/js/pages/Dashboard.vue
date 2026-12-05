@@ -11,13 +11,13 @@ import {
     UserRound,
 } from '@lucide/vue';
 import { computed } from 'vue';
-import PendingInvitationsModal from '@/components/PendingInvitationsModal.vue';
-import { statusTone } from '@/components/technical-plan/presentPlan';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10Pill from '@/components/technical-plan/R10Pill.vue';
-import R10RecordLink from '@/components/technical-plan/R10RecordLink.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10Pill from '@/components/r10/R10Pill.vue';
+import R10RecordLink from '@/components/r10/R10RecordLink.vue';
+import PendingInvitationsModal from '@/components/teams/PendingInvitationsModal.vue';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { statusTone } from '@/lib/technical-plan/presentPlan';
 import { dashboard } from '@/routes';
 import type { DashboardInvitation } from '@/types';
 import type {

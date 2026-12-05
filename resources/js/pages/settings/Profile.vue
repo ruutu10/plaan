@@ -3,11 +3,11 @@ import { Form, Head, usePage } from '@inertiajs/vue3';
 import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
-import DeleteUser from '@/components/DeleteUser.vue';
-import Heading from '@/components/Heading.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Input from '@/components/technical-plan/R10Input.vue';
-import R10Notice from '@/components/technical-plan/R10Notice.vue';
+import DeleteUser from '@/components/account/DeleteUser.vue';
+import Heading from '@/components/common/Heading.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Input from '@/components/r10/R10Input.vue';
+import R10Notice from '@/components/r10/R10Notice.vue';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
 

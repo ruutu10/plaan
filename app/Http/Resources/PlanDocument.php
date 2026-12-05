@@ -15,7 +15,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  *
  * The wizard cannot use this directly: its review step renders a plan that has
  * not been saved yet, so the same rules are mirrored in
- * `resources/js/components/technical-plan/presentPlan.ts`. The two are held
+ * `resources/js/lib/technical-plan/presentPlan.ts`. The two are held
  * together by `tests/fixtures/plan-document.json`, which both are asserted
  * against — a rule changed on one side alone fails a test.
  *

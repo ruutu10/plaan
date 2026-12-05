@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Head, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { isArchived, isDraft } from '@/components/technical-plan/planStatus';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10RevealToggle from '@/components/technical-plan/R10RevealToggle.vue';
-import StepHeader from '@/components/technical-plan/StepHeader.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10RevealToggle from '@/components/r10/R10RevealToggle.vue';
+import StepHeader from '@/components/r10/StepHeader.vue';
 import TechnicalPlanTable from '@/components/technical-plan/TechnicalPlanTable.vue';
+import { isArchived, isDraft } from '@/lib/technical-plan/planStatus';
 import { index } from '@/routes/technical-plans';
 import type { AdminPlanRow } from '@/types/technicalPlan';
 

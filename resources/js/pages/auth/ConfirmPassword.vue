@@ -4,9 +4,9 @@ import {
     index as confirmOptions,
     store as confirmStore,
 } from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyConfirmationController';
-import PasskeyVerify from '@/components/PasskeyVerify.vue';
-import PasswordInput from '@/components/PasswordInput.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
+import PasskeyVerify from '@/components/account/passkeys/PasskeyVerify.vue';
+import PasswordInput from '@/components/common/PasswordInput.vue';
+import R10Button from '@/components/r10/R10Button.vue';
 import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/password/confirm';
 

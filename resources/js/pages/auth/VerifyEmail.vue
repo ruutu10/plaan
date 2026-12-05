@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Notice from '@/components/technical-plan/R10Notice.vue';
-import TextLink from '@/components/TextLink.vue';
+import TextLink from '@/components/common/TextLink.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Notice from '@/components/r10/R10Notice.vue';
 import { Spinner } from '@/components/ui/spinner';
 import { logout } from '@/routes';
 import { send } from '@/routes/verification';

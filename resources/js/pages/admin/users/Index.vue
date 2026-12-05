@@ -2,12 +2,12 @@
 import { Head, useHttp } from '@inertiajs/vue3';
 import { Plus } from '@lucide/vue';
 import { ref } from 'vue';
-import AdminCreateUserModal from '@/components/AdminCreateUserModal.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Page from '@/components/technical-plan/R10Page.vue';
-import R10Pill from '@/components/technical-plan/R10Pill.vue';
-import R10Table from '@/components/technical-plan/R10Table.vue';
-import StepHeader from '@/components/technical-plan/StepHeader.vue';
+import AdminCreateUserModal from '@/components/admin/AdminCreateUserModal.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Page from '@/components/r10/R10Page.vue';
+import R10Pill from '@/components/r10/R10Pill.vue';
+import R10Table from '@/components/r10/R10Table.vue';
+import StepHeader from '@/components/r10/StepHeader.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { useResource } from '@/composables/useResource';

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
-import PasswordInput from '@/components/PasswordInput.vue';
-import TeamInvitationAlert from '@/components/TeamInvitationAlert.vue';
-import R10Button from '@/components/technical-plan/R10Button.vue';
-import R10Input from '@/components/technical-plan/R10Input.vue';
-import TextLink from '@/components/TextLink.vue';
+import PasswordInput from '@/components/common/PasswordInput.vue';
+import TextLink from '@/components/common/TextLink.vue';
+import R10Button from '@/components/r10/R10Button.vue';
+import R10Input from '@/components/r10/R10Input.vue';
+import TeamInvitationAlert from '@/components/teams/TeamInvitationAlert.vue';
 import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
 import { store } from '@/routes/register';

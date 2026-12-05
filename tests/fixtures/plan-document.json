@@ -1,5 +1,5 @@
 {
-    "_comment": "The contract between App\\Http\\Resources\\PlanDocument (the mail) and resources/js/components/technical-plan/presentPlan.ts (the wizard's review page, the printout and the technician's playback view). Both are asserted against this file, so a display rule changed on one side alone fails a test. See tests/Feature/PlanDocumentTest.php and resources/js/components/technical-plan/presentPlan.test.ts.",
+    "_comment": "The contract between App\\Http\\Resources\\PlanDocument (the mail) and resources/js/lib/technical-plan/presentPlan.ts (the wizard's review page, the printout and the technician's playback view). Both are asserted against this file, so a display rule changed on one side alone fails a test. See tests/Feature/PlanDocumentTest.php and resources/js/lib/technical-plan/presentPlan.test.ts.",
     "fileSizes": {
         "0": "0 B",
         "512": "512 B",
