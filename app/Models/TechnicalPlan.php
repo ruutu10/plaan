@@ -30,6 +30,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property int $revision Which save of its content the plan is at, counted from 1. See App\Actions\SaveTechnicalPlan.
  * @property int|null $user_id
  * @property int $performance_id
+ * @property int|null $copied_from_plan_id The plan this one was started as a copy of, if any. Set on the first save only; see App\Actions\SaveTechnicalPlan.
  * @property array<string, mixed> $sound
  * @property array<int, array<string, mixed>> $scenes
  * @property array<string, mixed> $equipment
@@ -40,6 +41,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property Carbon|null $updated_at
  * @property-read User|null $user
  * @property-read Performance|null $performance
+ * @property-read TechnicalPlan|null $copiedFrom
  * @property-read \Illuminate\Database\Eloquent\Collection<int, TechnicalPlanComment> $comments
  */
 #[Fillable([
@@ -446,6 +448,18 @@ class TechnicalPlan extends Model implements HasMedia
     public function performance(): BelongsTo
     {
         return $this->belongsTo(Performance::class);
+    }
+
+    /**
+     * The plan this one was started as a copy of — from the wizard's "Millest
+     * alustada?" choice or from "Kasuta põhjana uues plaanis" on another plan.
+     * Null for a plan started blank, and once the plan copied from is deleted.
+     *
+     * @return BelongsTo<TechnicalPlan, $this>
+     */
+    public function copiedFrom(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'copied_from_plan_id');
     }
 
     /**

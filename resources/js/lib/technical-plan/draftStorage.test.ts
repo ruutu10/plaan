@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     clearDraft,
+    draftHoldsWork,
     keepsLocalDraft,
     outgrowsLocalDraft,
     readDraft,
     writeDraft,
 } from './draftStorage';
-import { blankPlan } from './plan';
+import { blankPlan, planFromBasis } from './plan';
 
 /** A stand-in for the browser's store — the unit tests run without a DOM. */
 function fakeStorage(): Storage {
@@ -205,5 +206,28 @@ describe('keepsLocalDraft', () => {
 
     it('keeps no draft of a plan the wizard was opened on', () => {
         expect(keepsLocalDraft(blankPlan())).toBe(false);
+    });
+});
+
+describe('draftHoldsWork', () => {
+    it('has nothing to lose without a draft', () => {
+        expect(draftHoldsWork(null)).toBe(false);
+    });
+
+    it('has nothing to lose in a blank plan with no night picked', () => {
+        expect(draftHoldsWork({ step: 0, plan: blankPlan() })).toBe(false);
+    });
+
+    it('holds work once a night has been picked', () => {
+        const plan = blankPlan();
+        plan.meta.performanceId = 7;
+
+        expect(draftHoldsWork({ step: 2, plan })).toBe(true);
+    });
+
+    it('holds work while waiting to be started from another plan', () => {
+        const plan = planFromBasis('R10-2026-ABC', 'Improgolf');
+
+        expect(draftHoldsWork({ step: 0, plan })).toBe(true);
     });
 });

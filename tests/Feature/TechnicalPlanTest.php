@@ -1698,11 +1698,22 @@ class TechnicalPlanTest extends TestCase
         $this->assertSame(0, PendingUpload::count());
     }
 
-    public function test_copying_another_users_plan_is_forbidden(): void
+    public function test_copying_another_users_plan_by_its_key_is_allowed(): void
     {
+        // The key is what the share link hands out, and the link opens the
+        // whole plan without an account: copying it shows nothing more.
         $other = TechnicalPlan::factory()->submitted()->create();
 
-        $this->postJson(route('technical-plan.copy', $other))->assertForbidden();
+        $this->postJson(route('technical-plan.copy', $other))->assertOk();
+    }
+
+    public function test_copying_a_plan_requires_a_login(): void
+    {
+        $plan = TechnicalPlan::factory()->submitted()->create();
+
+        auth()->logout();
+
+        $this->postJson(route('technical-plan.copy', $plan))->assertUnauthorized();
     }
 
     public function test_copying_a_handed_in_plan_of_the_users_team_is_allowed(): void
@@ -1726,10 +1737,10 @@ class TechnicalPlanTest extends TestCase
 
         $this->postJson(route('technical-plan.copy', $plan))->assertOk();
 
-        // Archived is not public: a stranger's is still none of their business.
+        // A stranger's archived plan opens by its key like any other.
         $strangersPlan = TechnicalPlan::factory()->archived()->create();
 
-        $this->postJson(route('technical-plan.copy', $strangersPlan))->assertForbidden();
+        $this->postJson(route('technical-plan.copy', $strangersPlan))->assertOk();
     }
 
     public function test_copying_a_handed_in_plan_of_a_slot_the_users_team_plays_is_allowed(): void
@@ -1743,14 +1754,14 @@ class TechnicalPlanTest extends TestCase
 
         $this->postJson(route('technical-plan.copy', $plan))->assertOk();
 
-        // The rest of that evening is still none of their business.
+        // So is the plan of another act that evening, held by its key.
         $othersSlot = Performance::factory()->for($slot->format)->create();
         $othersPlan = TechnicalPlan::factory()->for($othersSlot)->submitted()->create();
 
-        $this->postJson(route('technical-plan.copy', $othersPlan))->assertForbidden();
+        $this->postJson(route('technical-plan.copy', $othersPlan))->assertOk();
     }
 
-    public function test_copying_a_team_mates_draft_is_forbidden(): void
+    public function test_copying_a_draft_is_allowed(): void
     {
         $team = Team::factory()->create();
         $team->members()->attach($this->user, ['role' => TeamRole::Member->value]);
@@ -1758,7 +1769,79 @@ class TechnicalPlanTest extends TestCase
         $performance = Performance::factory()->for(Format::factory()->state(['team_id' => $team->id]))->create();
         $draft = TechnicalPlan::factory()->for($performance)->create();
 
-        $this->postJson(route('technical-plan.copy', $draft))->assertForbidden();
+        $this->postJson(route('technical-plan.copy', $draft))->assertOk();
+    }
+
+    public function test_a_new_plan_records_the_plan_it_was_copied_from(): void
+    {
+        $source = TechnicalPlan::factory()->submitted()->create();
+
+        $token = $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'copiedFrom' => $source->token,
+        ]))->assertOk()->json('token');
+
+        $copy = TechnicalPlan::where('token', $token)->first();
+        $this->assertTrue($copy->copiedFrom->is($source));
+        // The plan copied from is left as it was.
+        $this->assertNull($source->refresh()->copied_from_plan_id);
+    }
+
+    public function test_a_plan_started_blank_records_no_source(): void
+    {
+        $token = $this->postJson(route('technical-plan.store'), $this->validPayload())
+            ->assertOk()
+            ->json('token');
+
+        $this->assertNull(TechnicalPlan::where('token', $token)->value('copied_from_plan_id'));
+    }
+
+    public function test_the_source_of_a_copy_is_never_rewritten_by_later_saves(): void
+    {
+        $source = TechnicalPlan::factory()->submitted()->create();
+        $other = TechnicalPlan::factory()->submitted()->create();
+
+        $token = $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'copiedFrom' => $source->token,
+        ]))->json('token');
+
+        // A later save naming another source, onto another night.
+        $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'token' => $token,
+            'copiedFrom' => $other->token,
+            'meta' => ['performanceId' => Performance::factory()->create()->id],
+        ]))->assertOk();
+
+        // And one naming none at all.
+        $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'token' => $token,
+            'copiedFrom' => null,
+        ]))->assertOk();
+
+        $this->assertSame($source->id, TechnicalPlan::where('token', $token)->value('copied_from_plan_id'));
+    }
+
+    public function test_a_copy_whose_source_is_gone_still_saves(): void
+    {
+        $token = $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'copiedFrom' => 'R10-2026-NOSUCHPLAN00',
+        ]))->assertOk()->json('token');
+
+        $this->assertNull(TechnicalPlan::where('token', $token)->value('copied_from_plan_id'));
+    }
+
+    public function test_deleting_the_source_keeps_the_copy(): void
+    {
+        $source = TechnicalPlan::factory()->submitted()->create();
+
+        $token = $this->postJson(route('technical-plan.store'), $this->validPayload([
+            'copiedFrom' => $source->token,
+        ]))->json('token');
+
+        $source->delete();
+
+        $copy = TechnicalPlan::where('token', $token)->first();
+        $this->assertNotNull($copy);
+        $this->assertNull($copy->copied_from_plan_id);
     }
 
     public function test_a_scene_sound_file_can_be_uploaded_and_moves_onto_the_plan(): void

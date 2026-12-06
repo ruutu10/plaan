@@ -123,6 +123,19 @@ export function outgrowsLocalDraft(plan: Pick<Plan, 'token'>): boolean {
     return Boolean(plan.token);
 }
 
+/**
+ * Whether a stored draft holds anything worth asking about before it is
+ * replaced. Nothing past the first step opens before a night is picked, so a
+ * draft without one is a blank plan — unless it is waiting to be started from
+ * another plan, which is a choice somebody made.
+ */
+export function draftHoldsWork(draft: StoredDraft | null): boolean {
+    return (
+        draft?.plan?.meta?.performanceId != null ||
+        Boolean(draft?.plan?.basis?.token)
+    );
+}
+
 /** Forget this browser's draft, as starting over does. */
 export function clearDraft(): void {
     try {

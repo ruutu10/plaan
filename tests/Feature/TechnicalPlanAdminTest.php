@@ -366,6 +366,54 @@ class TechnicalPlanAdminTest extends TestCase
                 ->where('recordingDownload.lifetimeDays', 30));
     }
 
+    public function test_a_plans_details_link_the_plan_it_was_copied_from_for_a_reader_who_may_open_it(): void
+    {
+        $user = User::factory()->create();
+        $performance = Performance::factory()
+            ->for(Format::factory()->state(['name' => 'Improgolf']))
+            ->create(['date' => Carbon::parse('2026-09-12 19:00', 'Europe/Tallinn'), 'title' => null]);
+        $source = TechnicalPlan::factory()->for($performance)->submitted()->create(['user_id' => $user->id]);
+        $copy = TechnicalPlan::factory()->submitted()->create([
+            'user_id' => $user->id,
+            'copied_from_plan_id' => $source->id,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('technical-plans.show', $copy))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('copiedFrom.label', 'Improgolf · 12.09.2026')
+                ->where('copiedFrom.url', route('technical-plans.show', $source)));
+    }
+
+    public function test_a_plans_details_name_without_linking_a_source_the_reader_may_not_open(): void
+    {
+        $user = User::factory()->create();
+        $source = TechnicalPlan::factory()->submitted()->create();
+        $copy = TechnicalPlan::factory()->submitted()->create([
+            'user_id' => $user->id,
+            'copied_from_plan_id' => $source->id,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('technical-plans.show', $copy))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('copiedFrom.label', fn (string $label) => $label !== '')
+                ->where('copiedFrom.url', null));
+    }
+
+    public function test_a_plan_started_blank_names_no_source_in_its_details(): void
+    {
+        $user = User::factory()->create();
+        $plan = TechnicalPlan::factory()->submitted()->create(['user_id' => $user->id]);
+
+        $this->actingAs($user)
+            ->get(route('technical-plans.show', $plan))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->where('copiedFrom', null));
+    }
+
     public function test_an_unapproved_plans_details_offer_no_download_link(): void
     {
         $this->configureLibrary();

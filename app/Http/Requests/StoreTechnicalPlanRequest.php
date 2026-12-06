@@ -79,6 +79,11 @@ class StoreTechnicalPlanRequest extends FormRequest
             'baseRevision' => ['nullable', 'integer', 'min:1'],
             'force' => ['boolean'],
 
+            // The key of the plan the wizard copied this one from, if any. Not
+            // held to an existing plan: the source may have been deleted since
+            // it was copied, which must not stop the copy from being saved.
+            'copiedFrom' => ['nullable', 'string', 'max:40'],
+
             // The night is the only thing the wizard's first block contributes:
             // the format, the group, the date and the running time are read off
             // the performance rather than taken from the client, so whatever

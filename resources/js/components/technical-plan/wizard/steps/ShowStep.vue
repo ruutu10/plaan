@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { TriangleAlert } from '@lucide/vue';
+import { computed, onMounted, ref } from 'vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import PriorPlanPicker from '@/components/technical-plan/wizard/PriorPlanPicker.vue';
 import { requestJson } from '@/lib/http';
 import { applyPlanContent, resetPlanContent } from '@/lib/technical-plan/plan';
 import { usePlan } from '@/lib/technical-plan/planKey';
+import technicalPlan from '@/routes/technical-plan';
 import type { UpcomingPerformance } from '@/types/technicalPlan';
 
 const plan = usePlan();
@@ -73,8 +75,80 @@ function freshStart(): void {
         return;
     }
 
+    // A plan being started from another one keeps what it copied: picking a
+    // different night is choosing where it goes, not starting it over.
+    if (plan.basis) {
+        if (!plan.basis.applied) {
+            void applyBasis();
+        }
+
+        return;
+    }
+
     resetPlanContent(plan);
 }
+
+/** Why the basis could not be copied in, or empty when nothing went wrong. */
+const basisError = ref('');
+
+/**
+ * Copy in the plan this one is being started from — picked with "Kasuta
+ * põhjana uues plaanis" on its own page — now that a night has been chosen.
+ */
+async function applyBasis(): Promise<void> {
+    const basis = plan.basis;
+
+    if (!basis || applyingSource.value) {
+        return;
+    }
+
+    applyingSource.value = true;
+    basisError.value = '';
+
+    try {
+        const { ok, data } = await requestJson(
+            `/api/tehnikaplaan/plans/${encodeURIComponent(basis.token)}/copy`,
+            'POST',
+        );
+
+        // Asked again after the wait: the basis may have been let go of, or
+        // the wizard started over, while the copy was on its way.
+        if (plan.basis?.token !== basis.token) {
+            return;
+        }
+
+        if (ok) {
+            applyPlanContent(plan, data);
+            plan.basis.applied = true;
+        } else {
+            basisError.value =
+                'Plaani sisu kopeerimine ebaõnnestus. Proovi uuesti.';
+        }
+    } finally {
+        applyingSource.value = false;
+    }
+}
+
+/** Let go of the basis and start the plan from a blank slate instead. */
+function dropBasis(): void {
+    plan.basis = null;
+    basisError.value = '';
+    sourceToken.value = null;
+    resetPlanContent(plan);
+}
+
+/**
+ * Whether the basis is still waiting for its content: copying it in failed,
+ * or the page was left before it finished. Picking the same night again does
+ * nothing, so the banner offers to try again instead.
+ */
+const basisPending = computed(
+    () =>
+        plan.basis !== null &&
+        !plan.basis.applied &&
+        plan.meta.performanceId !== null &&
+        !applyingSource.value,
+);
 
 /**
  * Copy what the plan shows about its night off a row of the list. The night's
@@ -167,6 +241,73 @@ onMounted(loadPerformances);
             lead="Vali nimekirjast eelseisev etendus. Plaani täitmist saad alustada kas tühjalt lehelt või varasemalt saadetud plaani kopeerides."
         />
 
+        <!-- The plan this one is being started from. Its content comes in once
+             a night is picked below; the plan itself is left as it is. -->
+        <!-- Coloured as the environment notice in the header is, the app's one
+             amber warning. -->
+        <div
+            v-if="plan.basis && plan.token === null"
+            role="status"
+            class="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-100 px-4 py-3.5 text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-200"
+            data-test="plan-basis"
+        >
+            <TriangleAlert class="mt-0.5 size-4 shrink-0" />
+            <div
+                class="flex min-w-0 flex-1 flex-wrap items-start gap-x-4 gap-y-2"
+            >
+                <div class="min-w-0 flex-1">
+                    <span class="block font-r10-body text-sm font-bold">
+                        Juba esitatud plaani kopeerimine
+                    </span>
+                    <a
+                        :href="technicalPlan.public.url(plan.basis.token)"
+                        target="_blank"
+                        rel="noopener"
+                        class="mt-0.5 block text-sm font-semibold underline hover:text-r10-orange-700"
+                    >
+                        {{ plan.basis.label }}
+                    </a>
+                    <span class="mt-1 block text-[13px]">
+                        <template v-if="applyingSource">
+                            Kopeerin plaani sisu…
+                        </template>
+                        <template v-else-if="plan.basis.applied">
+                            Sisu on kopeeritud. Salvestades tekib valitud
+                            etendusele uus plaan — plaan, millest kopeerisid,
+                            jääb puutumata.
+                        </template>
+                        <template v-else>
+                            Vali etendus, millele tahad uut tehnikaplaani
+                            esitada — valitud vana plaani sisu kopeeritakse
+                            sinna.
+                        </template>
+                    </span>
+                    <span
+                        v-if="basisError"
+                        class="mt-1 block text-[13px] text-r10-orange"
+                    >
+                        {{ basisError }}
+                    </span>
+                    <button
+                        v-if="basisPending"
+                        type="button"
+                        class="mt-1 cursor-pointer text-[13px] font-semibold underline"
+                        @click="applyBasis"
+                    >
+                        Kopeeri sisu
+                    </button>
+                </div>
+                <button
+                    type="button"
+                    :disabled="applyingSource"
+                    class="shrink-0 cursor-pointer py-0.5 font-r10-body text-xs font-bold tracking-[0.06em] uppercase underline disabled:cursor-not-allowed disabled:opacity-50"
+                    @click="dropBasis"
+                >
+                    Alusta hoopis tühjalt lehelt
+                </button>
+            </div>
+        </div>
+
         <div v-if="loading" class="flex flex-col gap-3">
             <div
                 v-for="n in 3"
@@ -255,7 +396,9 @@ onMounted(loadPerformances);
 
                 <PriorPlanPicker
                     v-if="
-                        isSelected(performance) && performance.priorPlans.length
+                        !plan.basis &&
+                        isSelected(performance) &&
+                        performance.priorPlans.length
                     "
                     :plans="performance.priorPlans"
                     :selected="sourceToken"
@@ -304,7 +447,9 @@ onMounted(loadPerformances);
 
                 <PriorPlanPicker
                     v-if="
-                        isSelected(placeholder) && placeholder.priorPlans.length
+                        !plan.basis &&
+                        isSelected(placeholder) &&
+                        placeholder.priorPlans.length
                     "
                     :plans="placeholder.priorPlans"
                     :selected="sourceToken"

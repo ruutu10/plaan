@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { PlanSound, WizardConfig } from '@/types/technicalPlan';
 import { blankIntermission, intermissionMinutes } from './intermissions';
 import {
+    applyPlanContent,
+    basisLabel,
     blankPlan,
     blankScene,
     collapseScenes,
@@ -9,6 +11,8 @@ import {
     hydratePlan,
     isSmokeAllowedAt,
     nextSequentialId,
+    planFromBasis,
+    resetPlanContent,
     soundErrors,
     stepEyebrow,
 } from './plan';
@@ -233,5 +237,100 @@ describe('collapseScenes', () => {
 
     it('has nothing to do to an empty list', () => {
         expect(() => collapseScenes([])).not.toThrow();
+    });
+});
+
+describe('basisLabel', () => {
+    it('names the night, its date and who played it', () => {
+        expect(
+            basisLabel({
+                formatName: 'Improgolf',
+                title: 'Külalised',
+                performanceDate: '2026-09-12',
+                performer: 'Märold',
+            }),
+        ).toBe('Improgolf — Külalised · 12.09.2026 · Märold');
+    });
+
+    it('leaves out what the plan does not say', () => {
+        expect(
+            basisLabel({
+                formatName: 'Improgolf',
+                title: '',
+                performanceDate: '',
+                performer: '',
+            }),
+        ).toBe('Improgolf');
+    });
+});
+
+describe('planFromBasis', () => {
+    it('is a blank plan waiting for its basis to be copied in', () => {
+        const plan = planFromBasis('R10-2026-ABC', 'Improgolf · 12.09.2026');
+
+        expect(plan.basis).toEqual({
+            token: 'R10-2026-ABC',
+            label: 'Improgolf · 12.09.2026',
+            applied: false,
+        });
+        expect(plan.token).toBeNull();
+        expect(plan.copiedFrom).toBeNull();
+        expect(plan.meta.performanceId).toBeNull();
+        expect(plan.scenes).toEqual(blankPlan().scenes);
+    });
+});
+
+describe('copying a plan in', () => {
+    it('keeps the key of the plan copied from for the first save', () => {
+        const plan = blankPlan();
+
+        applyPlanContent(plan, {
+            token: 'R10-2026-ABC',
+            extra: { notes: 'Varasem plaan', files: [] },
+        });
+
+        expect(plan.copiedFrom).toBe('R10-2026-ABC');
+        expect(plan.extra.notes).toBe('Varasem plaan');
+        // The copy is not the plan copied from.
+        expect(plan.token).toBeNull();
+    });
+
+    it('forgets the source once the content is blanked', () => {
+        const plan = { ...blankPlan(), copiedFrom: 'R10-2026-ABC' };
+
+        resetPlanContent(plan);
+
+        expect(plan.copiedFrom).toBeNull();
+    });
+});
+
+describe('hydratePlan basis', () => {
+    it('restores a basis kept in the draft', () => {
+        const plan = hydratePlan({
+            copiedFrom: 'R10-2026-ABC',
+            basis: { token: 'R10-2026-ABC', label: 'Improgolf', applied: true },
+        });
+
+        expect(plan.copiedFrom).toBe('R10-2026-ABC');
+        expect(plan.basis).toEqual({
+            token: 'R10-2026-ABC',
+            label: 'Improgolf',
+            applied: true,
+        });
+    });
+
+    it('drops a basis without a key', () => {
+        const plan = hydratePlan({
+            basis: { token: '', label: 'x', applied: false },
+        });
+
+        expect(plan.basis).toBeNull();
+    });
+
+    it('starts a plan loaded without either from nothing', () => {
+        const plan = hydratePlan({ token: 'R10-2026-XYZ' });
+
+        expect(plan.copiedFrom).toBeNull();
+        expect(plan.basis).toBeNull();
     });
 });
