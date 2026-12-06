@@ -326,10 +326,12 @@ class UserAdminTest extends TestCase
             ->assertJsonPath('data.emailVerified', false)
             ->assertJsonPath('data.roles.0.name', 'staff')
             // Every role in the house, alphabetically, held or not.
-            ->assertJsonPath('roles.0.name', 'staff')
-            ->assertJsonPath('roles.0.label', 'Ruutu10 tiim')
-            ->assertJsonPath('roles.1.name', 'technician')
-            ->assertJsonPath('roles.1.label', 'Tehnik')
+            ->assertJsonPath('roles.0.name', 'developer')
+            ->assertJsonPath('roles.0.label', 'Arendaja')
+            ->assertJsonPath('roles.1.name', 'staff')
+            ->assertJsonPath('roles.1.label', 'Ruutu10 tiim')
+            ->assertJsonPath('roles.2.name', 'technician')
+            ->assertJsonPath('roles.2.label', 'Tehnik')
             ->assertJsonPath('permissions.canUpdateRoles', true);
     }
 

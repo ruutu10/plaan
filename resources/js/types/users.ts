@@ -29,6 +29,8 @@ export interface ManagedUser {
 export interface ManagedUserPermissions {
     /** False on the reader's own account: nobody edits their own roles. */
     canUpdateRoles: boolean;
+    /** False on the reader's own account, and while already impersonating. */
+    canImpersonate: boolean;
 }
 
 /** The fields an account is written through, and what the server refused. */

@@ -21,9 +21,16 @@ export type AuthAbilities = {
     viewAuditLog: boolean;
 };
 
+/** The developer behind a session that is acting as somebody else. */
+export type Impersonator = {
+    id: number;
+    name: string;
+};
+
 export type Auth = {
     user: User;
     can: AuthAbilities;
+    impersonator: Impersonator | null;
 };
 
 /* @chisel-passkeys */

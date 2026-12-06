@@ -4,6 +4,7 @@ import { CircleQuestionMark } from '@lucide/vue';
 import { computed } from 'vue';
 import AppFooter from '@/components/app-shell/AppFooter.vue';
 import EnvironmentNotice from '@/components/app-shell/EnvironmentNotice.vue';
+import ImpersonationBanner from '@/components/app-shell/ImpersonationBanner.vue';
 import { dashboard, login, logout, manual } from '@/routes';
 
 withDefaults(
@@ -24,6 +25,7 @@ const dashboardUrl = computed(() => dashboard().url);
 
 <template>
     <div class="min-h-screen bg-r10-paper font-r10-body text-r10-grey-700">
+        <ImpersonationBanner />
         <header
             class="sticky top-0 z-20 border-b border-white/15 bg-r10-navy"
             :class="{ 'r10-no-print': noPrintHeader }"

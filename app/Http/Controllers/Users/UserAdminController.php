@@ -175,6 +175,7 @@ class UserAdminController extends Controller
             'roles' => AdminRoleResource::collection(Role::orderBy('name')->get()),
             'permissions' => [
                 'canUpdateRoles' => Gate::allows('updateRoles', $user),
+                'canImpersonate' => Gate::allows('impersonate', $user),
             ],
         ]);
     }

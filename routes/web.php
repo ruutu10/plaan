@@ -22,6 +22,7 @@ use App\Http\Controllers\Teams\TeamAdminPageController;
 use App\Http\Controllers\Teams\TeamInvitationController;
 use App\Http\Controllers\TechnicalPlanCommentController;
 use App\Http\Controllers\TechnicalPlanController;
+use App\Http\Controllers\Users\ImpersonationController;
 use App\Http\Controllers\Users\UserAdminController;
 use App\Http\Controllers\Users\UserRoleController;
 use App\Models\ClaudeReasoningLog;
@@ -303,6 +304,17 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'can:'.User::MANAGE_PERM
     Route::get('users', [UserAdminController::class, 'overview'])->name('admin.users.index');
     Route::get('users/{user}/edit', [UserAdminController::class, 'edit'])->name('admin.users.edit');
 });
+
+// Signing in as somebody else to troubleshoot what they see, and back. Who may
+// start one is App\Policies\UserPolicy::impersonate(); the way back is open to
+// any session that started one, whatever the account it now runs as may do —
+// it may be unverified, so `verified` is left off.
+Route::post('admin/users/{user}/impersonate', [ImpersonationController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('admin.users.impersonate');
+Route::delete('impersonation', [ImpersonationController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('impersonation.destroy');
 
 // Finding an account by name, for any screen that adds a person to something —
 // a night's staff, say. Wider than the account screens below, so it answers to

@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\Users\ImpersonationController;
 use App\Models\Performance;
 use App\Models\Team;
 use App\Models\TechnicalPlan;
@@ -62,6 +63,11 @@ class HandleInertiaRequests extends Middleware
                     'manageUsers' => (bool) $user?->can(User::MANAGE_PERMISSION),
                     'viewAuditLog' => (bool) $user?->can(AuditLogController::VIEW_PERMISSION),
                 ],
+                // The developer behind this session when it is acting as
+                // somebody else, so every page can say so and offer the way back.
+                'impersonator' => fn (): ?array => ($impersonator = ImpersonationController::impersonator())
+                    ? ['id' => $impersonator->id, 'name' => $impersonator->name]
+                    : null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'currentTeam' => fn () => $user?->currentTeam ? $user->toUserTeam($user->currentTeam) : null,
