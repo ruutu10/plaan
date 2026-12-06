@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\PerformanceStaffRole;
+use App\Enums\PerformanceStatus;
 use App\Enums\TeamRole;
 use App\Enums\TechnicalPlanStatus;
 use App\Models\Format;
@@ -429,18 +430,26 @@ class DashboardTest extends TestCase
                 ->where('today.0.newPlanUrl', null));
     }
 
-    public function test_todays_bill_offers_no_wizard_for_a_draft_night(): void
+    public function test_todays_bill_lists_only_upcoming_nights(): void
     {
         Carbon::setTestNow($this->tonight()->subHours(3));
 
+        $upcoming = Performance::factory()->create(['date' => $this->tonight()]);
+
+        // An unconfirmed draft may not be happening at all, and an archived
+        // night is not on tonight's bill either.
         Performance::factory()->draft()->create(['date' => $this->tonight()]);
+        Performance::factory()->create([
+            'date' => $this->tonight(),
+            'status' => PerformanceStatus::Archived,
+        ]);
 
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->has('today', 1)
-                ->where('today.0.newPlanUrl', null));
+                ->where('today.0.id', $upcoming->id));
     }
 
     public function test_todays_bill_links_to_the_plans_the_reader_may_open(): void

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Data\RecordLinks;
+use App\Enums\PerformanceStatus;
 use App\Enums\TechnicalPlanStatus;
 use App\Http\Resources\AdminTechnicalPlan as AdminTechnicalPlanResource;
 use App\Http\Resources\StaffedPerformance as StaffedPerformanceResource;
@@ -176,7 +177,9 @@ class DashboardController extends Controller
 
     /**
      * The performances on today's bill, curtain-up first, each with the plans
-     * handed in for it.
+     * handed in for it. Only confirmed upcoming nights are listed: a draft the
+     * Planka import registered may not be happening at all, so it is no part of
+     * tonight's bill until somebody has vouched for it.
      *
      * @return Collection<int, Performance>
      */
@@ -184,6 +187,7 @@ class DashboardController extends Controller
     {
         return Performance::query()
             ->excludingPlaceholder()
+            ->where('status', PerformanceStatus::Upcoming)
             ->playedToday()
             ->with([
                 'team',
