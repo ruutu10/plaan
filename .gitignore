@@ -27,4 +27,5 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/.playwright-mcp
 testing
