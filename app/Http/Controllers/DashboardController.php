@@ -282,7 +282,9 @@ class DashboardController extends Controller
      * so tonight's stays ahead until it actually starts rather than until
      * midnight. The stand-in performance is left out: it is where the plans
      * without a night of their own are filed, not an evening to count or to
-     * chase a plan for.
+     * chase a plan for. So is an unconfirmed draft: it may not be happening at
+     * all, so it is neither counted, named as the next night, nor chased for a
+     * plan until somebody has vouched for it.
      *
      * @return Builder<Performance>
      */
@@ -290,6 +292,7 @@ class DashboardController extends Controller
     {
         return Performance::query()
             ->excludingPlaceholder()
+            ->where('status', PerformanceStatus::Upcoming)
             ->where('date', '>=', now());
     }
 

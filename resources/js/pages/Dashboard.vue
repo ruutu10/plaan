@@ -347,7 +347,7 @@ defineOptions({
                     Minu järgmised etendused
                 </h2>
                 <p class="mt-1 text-sm text-r10-grey-500">
-                    Õhtud, kus sulle on määratud roll Planka kaardil.
+                    Õhtud, kus sulle on määratud roll esinejana või õhtu toetavas tiimis.
                 </p>
 
                 <ol

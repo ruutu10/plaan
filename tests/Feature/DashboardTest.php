@@ -301,6 +301,27 @@ class DashboardTest extends TestCase
                 ->where('upcoming.next.formatName', $performance->format->name));
     }
 
+    public function test_dashboard_counts_only_upcoming_performances_as_ahead(): void
+    {
+        $upcoming = Performance::factory()->create(['date' => now()->addWeek()]);
+
+        // An unconfirmed draft may not be happening at all, so it is neither
+        // counted, named as next, nor chased for a plan — even when sooner.
+        Performance::factory()->draft()->create(['date' => now()->addDay()]);
+        Performance::factory()->create([
+            'date' => now()->addDays(2),
+            'status' => PerformanceStatus::Archived,
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('upcoming.performances', 1)
+                ->where('upcoming.missingPlans', 1)
+                ->where('upcoming.next.formatName', $upcoming->format->name));
+    }
+
     public function test_the_plan_timeline_lists_the_newest_submissions_first_for_technicians(): void
     {
         $author = User::factory()->create(['name' => 'Mart Naide']);
