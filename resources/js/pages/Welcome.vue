@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import Diamond from '@/components/r10/Diamond.vue';
 import R10Button from '@/components/r10/R10Button.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { login } from '@/routes';
 import { index as technicalPlan } from '@/routes/technical-plan';
+import { index as technicalPlans } from '@/routes/technical-plans';
+
+const page = usePage();
+const isSignedIn = computed(() => page.props.auth.user !== null);
 </script>
 
 <template>
@@ -75,13 +80,29 @@ import { index as technicalPlan } from '@/routes/technical-plan';
                     </h2>
 
                     <p
+                        v-if="isSignedIn"
+                        class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
+                    >
+                        Vaata esinejate saadetud tehnikaplaane.
+                    </p>
+                    <p
+                        v-else
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
                     >
                         Logi sisse, et näha esinejate saadetud tehnikaplaane.
                     </p>
 
                     <div class="mt-auto pt-8">
-                        <Link :href="login()">
+                        <Link v-if="isSignedIn" :href="technicalPlans()">
+                            <R10Button
+                                variant="outline"
+                                size="lg"
+                                data-test="technicians-plans-button"
+                            >
+                                Ava tehnikaplaanid
+                            </R10Button>
+                        </Link>
+                        <Link v-else :href="login()">
                             <R10Button
                                 variant="outline"
                                 size="lg"
