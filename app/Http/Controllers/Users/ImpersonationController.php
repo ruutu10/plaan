@@ -5,11 +5,12 @@ namespace App\Http\Controllers\Users;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Policies\UserPolicy;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Signing in as somebody else, and back. A developer troubleshooting what an
@@ -21,6 +22,10 @@ use Illuminate\Support\Facades\Log;
  * No remember-me cookie is ever written for the account taken over — closing
  * the browser must not leave anybody signed in as somebody they are not — and
  * signing out ends the whole session, the developer's included.
+ *
+ * Both ways answer with a full page load rather than an Inertia visit: the
+ * persistent layout (the sidebar, its menu and the name in it) is only built
+ * once per page load, and would otherwise go on showing the previous account.
  */
 class ImpersonationController extends Controller
 {
@@ -33,7 +38,7 @@ class ImpersonationController extends Controller
      * Sign in as the account. Who may, and as whom, is
      * {@see UserPolicy::impersonate()}.
      */
-    public function store(Request $request, User $user): RedirectResponse
+    public function store(Request $request, User $user): Response
     {
         Gate::authorize('impersonate', $user);
 
@@ -45,7 +50,7 @@ class ImpersonationController extends Controller
 
         $this->audit($impersonator, $user, 'impersonation_started', 'Impersonation of %s started by %s');
 
-        return redirect()->route('dashboard');
+        return Inertia::location(route('dashboard'));
     }
 
     /**
@@ -53,7 +58,7 @@ class ImpersonationController extends Controller
      * account they were looking at. A developer whose own account has since
      * gone has nothing to return to, so the session is simply ended.
      */
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request): Response
     {
         $impersonatorId = $request->session()->pull(self::SESSION_KEY);
 
@@ -68,14 +73,14 @@ class ImpersonationController extends Controller
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login');
+            return Inertia::location(route('login'));
         }
 
         Auth::login($impersonator);
 
         $this->audit($impersonator, $impersonated, 'impersonation_stopped', 'Impersonation of %s ended by %s');
 
-        return redirect()->route('admin.users.edit', $impersonated);
+        return Inertia::location(route('admin.users.edit', $impersonated));
     }
 
     /**

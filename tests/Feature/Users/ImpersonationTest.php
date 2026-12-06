@@ -45,6 +45,35 @@ class ImpersonationTest extends TestCase
         $this->assertAuthenticatedAs($subject);
     }
 
+    public function test_starting_from_an_inertia_visit_forces_a_full_page_load(): void
+    {
+        $developer = $this->developer();
+        $subject = User::factory()->create();
+
+        $this->actingAs($developer)
+            ->withHeader('X-Inertia', 'true')
+            ->post(route('admin.users.impersonate', $subject))
+            ->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', route('dashboard'));
+
+        $this->assertAuthenticatedAs($subject);
+    }
+
+    public function test_returning_from_an_inertia_visit_forces_a_full_page_load(): void
+    {
+        $developer = $this->developer();
+        $subject = User::factory()->create();
+
+        $this->actingAs($subject)
+            ->withSession([ImpersonationController::SESSION_KEY => $developer->id])
+            ->withHeader('X-Inertia', 'true')
+            ->delete(route('impersonation.destroy'))
+            ->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', route('admin.users.edit', $subject));
+
+        $this->assertAuthenticatedAs($developer);
+    }
+
     public function test_impersonating_sets_no_remember_me_cookie(): void
     {
         $developer = $this->developer();
