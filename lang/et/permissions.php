@@ -20,6 +20,7 @@ return [
     ],
     'users' => [
         'manage' => 'Kasutajate ja rollide haldamine',
+        'impersonate' => 'Teise kasutajana sisselogimine',
     ],
     'audit_log' => [
         'view' => 'Tegevuslogi vaatamine',

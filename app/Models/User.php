@@ -62,6 +62,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public const MANAGE_PERMISSION = 'users.manage';
 
     /**
+     * The permission — held by the "developer" role — to sign in as another
+     * account and see the application as its owner does, for troubleshooting.
+     */
+    public const IMPERSONATE_PERMISSION = 'users.impersonate';
+
+    /**
      * Create an account nobody signed up for by hand: one that will be got
      * into by a magic link, an SSO login or a password reset, and so carries a
      * password nobody is ever told.

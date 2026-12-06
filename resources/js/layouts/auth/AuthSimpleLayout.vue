@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import AppFooter from '@/components/app-shell/AppFooter.vue';
 import EnvironmentNotice from '@/components/app-shell/EnvironmentNotice.vue';
+import ImpersonationBanner from '@/components/app-shell/ImpersonationBanner.vue';
 import { home } from '@/routes';
 
 defineProps<{
@@ -14,6 +15,7 @@ defineProps<{
     <div
         class="flex min-h-svh flex-col items-center justify-center gap-6 bg-r10-paper p-6 font-r10-body text-r10-grey-700 md:p-10"
     >
+        <ImpersonationBanner class="max-w-sm rounded-xl" />
         <div class="w-full max-w-sm">
             <div class="flex flex-col gap-8">
                 <div class="flex flex-col items-center gap-5">

@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Http\Controllers\Users\ImpersonationController;
 use App\Models\Performance;
 use App\Models\User;
 
@@ -50,5 +51,19 @@ class UserPolicy
     public function updateRoles(User $user, User $subject): bool
     {
         return $user->can(User::MANAGE_PERMISSION) && ! $user->is($subject);
+    }
+
+    /**
+     * Determine whether the user can sign in as the subject.
+     *
+     * Never as themselves, which would change nothing, and never from inside
+     * another impersonation: the way back leads to the developer who started
+     * it, so a second hop would lose track of who is really at the keyboard.
+     */
+    public function impersonate(User $user, User $subject): bool
+    {
+        return $user->can(User::IMPERSONATE_PERMISSION)
+            && ! $user->is($subject)
+            && ! ImpersonationController::isImpersonating();
     }
 }

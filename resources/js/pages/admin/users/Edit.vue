@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Head, useHttp } from '@inertiajs/vue3';
-import { Check, Plus, X } from '@lucide/vue';
+import { Head, Link, router, useHttp } from '@inertiajs/vue3';
+import { Check, Plus, VenetianMask, X } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { toast } from 'vue-sonner';
 import R10BackLink from '@/components/r10/R10BackLink.vue';
@@ -13,7 +13,7 @@ import StepHeader from '@/components/r10/StepHeader.vue';
 import { useResource } from '@/composables/useResource';
 import { useTrailingCrumb } from '@/composables/useTrailingCrumb';
 import { formatLocalTimestamp } from '@/lib/date';
-import { edit, index } from '@/routes/admin/users';
+import { edit, impersonate, index } from '@/routes/admin/users';
 import { show as userApi, update } from '@/routes/api/users';
 import {
     destroy as revokeRole,
@@ -33,6 +33,7 @@ const roles = ref<ManagedRole[]>([]);
 /** What this reader may write; nothing at all until the account lands. */
 const permissions = ref<ManagedUserPermissions>({
     canUpdateRoles: false,
+    canImpersonate: false,
 });
 
 /** The role a toggle is waiting on, so only that row's button goes quiet. */
@@ -252,6 +253,25 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                     </dd>
                 </div>
             </dl>
+
+            <section v-if="permissions.canImpersonate" class="mt-9 max-w-2xl">
+                <R10SectionHeader
+                    title="Kasutajana sisselogimine"
+                    lead="Näed ja teed kõike nii, nagu see kasutaja ise. Algus ja lõpp jäävad tegevuslogisse."
+                    class="mb-4"
+                />
+
+                <Link
+                    :href="impersonate(props.userId)"
+                    as="button"
+                    data-test="impersonate-button"
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-r10-navy px-4 py-2 font-r10-body text-xs font-bold tracking-[0.06em] text-r10-navy uppercase transition hover:bg-r10-navy hover:text-white"
+                    @click="() => router.flushAll()"
+                >
+                    <VenetianMask class="h-3.5 w-3.5" />
+                    Logi sisse selle kasutajana
+                </Link>
+            </section>
 
             <section class="mt-9 max-w-2xl">
                 <R10SectionHeader

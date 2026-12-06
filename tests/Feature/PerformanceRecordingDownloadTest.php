@@ -270,6 +270,41 @@ class PerformanceRecordingDownloadTest extends TestCase
             ->etc());
     }
 
+    public function test_the_page_names_the_topics_the_night_touched_on(): void
+    {
+        $this->fakeFileDetails();
+        [$performance, $recording] = $this->recorded();
+        $recording->forceFill(['plot_tags' => ['armastus', 'laul'], 'plot_summary_generated_at' => now()])->save();
+
+        $this->get($this->link($performance))->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('plotTags', ['armastus', 'laul'])
+            ->where('plotTagsAreGenerated', true)
+            ->etc());
+    }
+
+    public function test_topics_typed_in_by_the_crew_are_not_put_down_to_the_model(): void
+    {
+        $this->fakeFileDetails();
+        [$performance, $recording] = $this->recorded();
+        $recording->forceFill(['plot_tags' => ['armastus'], 'plot_summary_generated_at' => null])->save();
+
+        $this->get($this->link($performance))->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('plotTags', ['armastus'])
+            ->where('plotTagsAreGenerated', false)
+            ->etc());
+    }
+
+    public function test_a_night_without_topics_shows_none(): void
+    {
+        $this->fakeFileDetails();
+        [$performance] = $this->recorded();
+
+        $this->get($this->link($performance))->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('plotTags', [])
+            ->where('plotTagsAreGenerated', false)
+            ->etc());
+    }
+
     public function test_a_library_that_is_down_leaves_the_file_out_but_keeps_the_button(): void
     {
         Http::fake(fn () => throw new ConnectionException('refused'));

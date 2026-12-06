@@ -39,6 +39,10 @@ class RecordingDownloadPage implements Responsable
             'performance' => $performance === null ? null : $this->performance($request, $performance),
             'file' => $this->file($performance),
             'available' => $this->available($performance),
+            'plotTags' => $performance?->recording->plot_tags ?? [],
+            // Typed in by the crew before the model got to them, they are not put
+            // down to it.
+            'plotTagsAreGenerated' => $performance?->recording?->plot_summary_generated_at !== null,
             'linkHolder' => $this->link->user()?->name,
             'source' => $this->link->linkSource()->value,
             'expiresAt' => $magicLink === null ? null : BuildRecordingDownloadLink::expiresAt($magicLink)?->toIso8601String(),

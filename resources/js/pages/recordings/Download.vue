@@ -4,6 +4,7 @@ import { Download } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { store as startDownload } from '@/actions/App/Http/Controllers/RecordingDownloadController';
 import R10Button from '@/components/r10/R10Button.vue';
+import R10Pill from '@/components/r10/R10Pill.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { formatLocalDate } from '@/lib/date';
 import type {
@@ -24,6 +25,10 @@ const props = defineProps<{
     file: { name: string; sizeLabel: string } | null;
     /** Whether there is a video to download at all. */
     available: boolean;
+    /** The topics the night touched on, as the recording's plot tags hold them. */
+    plotTags: string[];
+    /** Whether a model read the tags off the subtitles, rather than the crew. */
+    plotTagsAreGenerated: boolean;
     /** The link holder's name, while their account still exists. */
     linkHolder: string | null;
     source: RecordingDownloadLinkSource;
@@ -113,6 +118,34 @@ async function begin(): Promise<void> {
                 >
                     Etenduse salvestus
                 </h1>
+
+                <section
+                    v-if="plotTags.length > 0"
+                    class="space-y-2"
+                    data-test="recording-download-topics"
+                >
+                    <h2
+                        class="font-r10-display text-sm font-bold tracking-[0.04em] text-r10-ink uppercase"
+                    >
+                        Etenduses käsitletavad teemad
+                    </h2>
+                    <div class="flex flex-wrap gap-1.5">
+                        <R10Pill
+                            v-for="tag in plotTags"
+                            :key="tag"
+                            tone="accent"
+                            size="md"
+                        >
+                            {{ tag }}
+                        </R10Pill>
+                    </div>
+                    <p
+                        v-if="plotTagsAreGenerated"
+                        class="text-[13px] text-r10-grey-500"
+                    >
+                        Teemad on tuvastatud tehisaru abil video subtiitritest.
+                    </p>
+                </section>
 
                 <dl
                     class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[15px]"
