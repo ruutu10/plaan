@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, router, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { ExternalLink } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import RecordingDownloadLinkButton from '@/components/performances/RecordingDownloadLinkButton.vue';
@@ -30,6 +30,11 @@ const props = defineProps<{
      * approved plan offers one; null otherwise.
      */
     recordingDownload: RecordingDownloadOffer | null;
+    /**
+     * The plan this one was started as a copy of, linked to its details when
+     * this reader may open them. Null for a plan started blank.
+     */
+    copiedFrom: { label: string; url: string | null } | null;
 }>();
 
 defineOptions({
@@ -245,6 +250,27 @@ function confirmStatus(): void {
                             ? formatLocalDate(plan.approvedAt)
                             : 'Pole veel kinnitatud'
                     }}
+                </dd>
+            </div>
+
+            <div v-if="copiedFrom">
+                <dt
+                    class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
+                >
+                    Põhineb plaanil
+                </dt>
+                <dd
+                    class="mt-1 text-r10-ink"
+                    data-test="technical-plan-copied-from"
+                >
+                    <Link
+                        v-if="copiedFrom.url"
+                        :href="copiedFrom.url"
+                        class="underline transition hover:text-r10-orange-700"
+                    >
+                        {{ copiedFrom.label }}
+                    </Link>
+                    <template v-else>{{ copiedFrom.label }}</template>
                 </dd>
             </div>
 

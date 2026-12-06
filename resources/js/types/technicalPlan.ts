@@ -170,6 +170,18 @@ export interface PlanExtra {
     files: PlanFile[];
 }
 
+/**
+ * A plan a new one is to be started from, picked on that plan's own page.
+ * Its content is copied in once the new plan's night has been chosen.
+ */
+export interface PlanBasis {
+    token: string;
+    /** How the plan reads on the first step: its night and the act's name. */
+    label: string;
+    /** Whether its content has been copied in yet. */
+    applied: boolean;
+}
+
 export interface Plan {
     token: string | null;
     status: string;
@@ -185,6 +197,18 @@ export interface Plan {
      * no author yet) and for a guest on a share link, who is not given it.
      */
     authorEmail: string | null;
+    /**
+     * The key of the plan whose copy this one was started from, for as long as
+     * it has never been saved — the first save records it as the plan's source.
+     * Null for a plan started blank, and for one loaded from the server.
+     */
+    copiedFrom: string | null;
+    /**
+     * A plan chosen with "Kasuta põhjana uues plaanis" to start this one from.
+     * Waits on the first step for a night to be picked, and is gone once the
+     * new plan is saved. Null when the plan was not started that way.
+     */
+    basis: PlanBasis | null;
     meta: PlanMeta;
     sound: PlanSound;
     scenes: Scene[];

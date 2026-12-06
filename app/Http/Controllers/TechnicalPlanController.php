@@ -154,11 +154,37 @@ class TechnicalPlanController extends Controller
         return Inertia::render('technical-plans/Show', [
             'plan' => AdminTechnicalPlanResource::make($plan)->resolve($request),
             'recordingDownload' => $this->recordingDownload($request->user(), $plan),
+            'copiedFrom' => $this->copiedFrom($request->user(), $plan),
             'statuses' => TechnicalPlanStatus::options(),
             'performances' => $mayMoveIt
                 ? SelectablePerformanceResource::collection($this->reassignablePerformances($plan))->resolve($request)
                 : [],
         ]);
+    }
+
+    /**
+     * The plan this one was started as a copy of, as the details page names it.
+     * Linked to that plan's own details only for a reader who may open them: a
+     * link to its share page would hand out its key, which is what opens it.
+     *
+     * @return array{label: string, url: string|null}|null
+     */
+    private function copiedFrom(User $user, TechnicalPlan $plan): ?array
+    {
+        $source = $plan->copiedFrom()->with('performance.format')->first();
+
+        if ($source === null) {
+            return null;
+        }
+
+        $performance = $source->performance;
+
+        return [
+            'label' => $performance === null
+                ? $source->token
+                : $performance->displayName().' · '.$performance->startsAt()->format('d.m.Y'),
+            'url' => $source->isListableBy($user) ? route('technical-plans.show', $source) : null,
+        ];
     }
 
     /**
@@ -304,23 +330,18 @@ class TechnicalPlanController extends Controller
     }
 
     /**
-     * Duplicate a plan the user may reuse as the basis for a new one: return
-     * its content together with fresh staged copies of its attachments (files
-     * duplicated on disk), so submitting the new plan carries the files over
-     * without affecting the source.
+     * Duplicate a plan as the basis for a new one: return its content together
+     * with fresh staged copies of its attachments (files duplicated on disk),
+     * so submitting the new plan carries the files over without affecting the
+     * source.
+     *
+     * Holding the plan's key is enough, whatever its status. The key is what
+     * its share link hands out, and that link already opens the whole plan to
+     * anybody without an account; a copy shows nothing more than reading it
+     * does, and the plan copied from is left as it was.
      */
     public function copy(TechnicalPlan $plan, Request $request, StagePlanCopy $stageCopy): TechnicalPlanResource
     {
-        if (! $plan->isVisibleTo($request->user())) {
-            Log::warning('Refused to copy a plan the user may not open', [
-                'plan_id' => $plan->id,
-                'user_id' => $request->user()->id,
-                'ip' => $request->ip(),
-            ]);
-
-            abort(403);
-        }
-
         Log::info('Plan copied as the basis for a new one', [
             'plan_id' => $plan->id,
             'user_id' => $request->user()->id,

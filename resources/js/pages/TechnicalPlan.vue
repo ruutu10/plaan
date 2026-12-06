@@ -24,15 +24,18 @@ import R10Layout from '@/layouts/R10Layout.vue';
 import { failureMessage, requestJson } from '@/lib/http';
 import {
     clearDraft,
+    draftHoldsWork,
     outgrowsLocalDraft,
     readDraft,
     writeDraft,
 } from '@/lib/technical-plan/draftStorage';
 import { isReady } from '@/lib/technical-plan/files';
 import {
+    basisLabel,
     hasSoundErrors,
     hydratePlan,
     isSmokeAllowedAt,
+    planFromBasis,
 } from '@/lib/technical-plan/plan';
 import {
     configKey,
@@ -328,22 +331,76 @@ function loadIntoWizard(payload: Partial<Plan> | null, asNew = false): void {
     scrollTop();
 }
 
+/**
+ * Take the wizard, as it now stands, to the blank wizard's own address. A plan
+ * opened from a shared link lives at that link's URL; a new plan started from
+ * there must leave it behind, or a reload would pull the shared plan back in.
+ * The state is kept across the visit, so the plan on screen stays.
+ */
+function moveToWizardAddress(onArrive?: () => void): void {
+    const wizardUrl = technicalPlan.index.url();
+
+    if (window.location.pathname === wizardUrl) {
+        onArrive?.();
+
+        return;
+    }
+
+    visitWithoutAsking(wizardUrl, {
+        replace: true,
+        preserveState: true,
+        preserveScroll: true,
+        onSuccess: () => onArrive?.(),
+    });
+}
+
 function reset(): void {
     clearDraft();
     loadIntoWizard(null);
+    moveToWizardAddress();
+}
 
-    // A plan opened from a shared link lives at that link's own URL. Starting
-    // over must leave it behind, or a reload would pull the shared plan back
-    // in. The wizard state was just cleared, so keep it across the visit.
-    const wizardUrl = technicalPlan.index.url();
+const REPLACE_DRAFT_PROMPT =
+    'Selles brauseris on pooleli uus plaan, mida pole salvestatud. Kui jätkad, see kustutatakse.';
 
-    if (window.location.pathname !== wizardUrl) {
-        visitWithoutAsking(wizardUrl, {
-            replace: true,
-            preserveState: true,
-            preserveScroll: true,
-        });
+/**
+ * Whether the plan on screen can be offered as the basis of a new one: it has
+ * to be a saved plan, which anybody holding its link may copy.
+ */
+const canReuse = computed(() => plan.token !== null);
+
+/**
+ * Start a new plan from the one on screen. Nothing is copied yet: the wizard
+ * goes back to the first step with the plan named as the new one's basis, and
+ * its content comes in once a night has been picked. The plan on screen is not
+ * touched — it is the server's copy that is used, which is why the offer is
+ * held back while there are unsaved changes.
+ */
+function startFromThisPlan(): void {
+    const token = plan.token;
+
+    if (token === null || unsavedChanges.value) {
+        return;
     }
+
+    // The new plan takes this browser's draft slot; a half-written plan
+    // already in it would be lost without anybody saying so.
+    if (draftHoldsWork(readDraft()) && !window.confirm(REPLACE_DRAFT_PROMPT)) {
+        return;
+    }
+
+    const fresh = planFromBasis(token, basisLabel(plan.meta));
+
+    // Written down here rather than by the watch below: the page is still at
+    // the source plan's address, where nothing is kept as the local draft.
+    writeDraft({ step: 0, plan: fresh }, null);
+    loadIntoWizard(fresh);
+
+    // A guest reading a shared link needs an account to write a plan of their
+    // own. The draft waits in this browser while they log in.
+    moveToWizardAddress(() => {
+        showLogin.value = !props.canEdit;
+    });
 }
 
 function goTo(index: number): void {
@@ -458,6 +515,8 @@ function buildPayload(submit: boolean, force = false): Record<string, unknown> {
         submit,
         baseRevision: plan.revision,
         force,
+        // Recorded by the first save only; see App\Actions\SaveTechnicalPlan.
+        copiedFrom: plan.copiedFrom,
         ...planContent(),
     };
 }
@@ -577,6 +636,13 @@ async function savePlan(submit: boolean, force = false): Promise<boolean> {
     plan.status = (data.status as string) ?? plan.status;
     plan.revision =
         typeof data.revision === 'number' ? data.revision : plan.revision;
+
+    // The server has recorded where the plan came from; from here on it is a
+    // plan of its own, and the first step stops naming its basis.
+    if (wasUnsaved) {
+        plan.basis = null;
+        plan.copiedFrom = null;
+    }
 
     if (data.publicUrl) {
         publicLink.value = data.publicUrl as string;
@@ -873,10 +939,13 @@ watch(
                 :wizard-clickable="canEdit || (viewingOnly && !archived)"
                 :login-clickable="!canEdit && !archived"
                 :show-reset="canEdit"
+                :show-reuse="canReuse"
+                :reuse-disabled="unsavedChanges"
                 :unsaved-changes="unsavedChanges"
                 @go="goTo"
                 @login="openLogin"
                 @reset="reset"
+                @reuse="startFromThisPlan"
             />
 
             <main

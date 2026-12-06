@@ -17,6 +17,16 @@ const props = withDefaults(
         /** Whether to show the "start over" link. */
         showReset?: boolean;
         /**
+         * Whether to offer starting a new plan from the one on screen — any
+         * saved plan, whoever is reading it.
+         */
+        showReuse?: boolean;
+        /**
+         * Whether that offer is held back: a copy of changes the server does not
+         * hold would start the new plan from something nobody else has seen.
+         */
+        reuseDisabled?: boolean;
+        /**
          * Whether the plan on screen has changes the server does not hold. Said
          * at the foot of the rail on a wide screen; on a narrow one the page
          * says it beside the step buttons instead.
@@ -30,10 +40,17 @@ const props = withDefaults(
         wizardClickable: true,
         loginClickable: false,
         showReset: true,
+        showReuse: false,
+        reuseDisabled: false,
     },
 );
 
-const emit = defineEmits<{ go: [index: number]; login: []; reset: [] }>();
+const emit = defineEmits<{
+    go: [index: number];
+    login: [];
+    reset: [];
+    reuse: [];
+}>();
 
 const LOGIN_LABEL = 'Plaani koostaja';
 
@@ -136,7 +153,15 @@ const activeLabel = computed(
 );
 
 const resetClass =
-    'cursor-pointer border-none bg-transparent py-1.5 font-r10-body text-xs font-bold tracking-[0.06em] text-r10-grey-500 uppercase underline';
+    'cursor-pointer border-none bg-transparent py-1.5 font-r10-body text-xs font-bold tracking-[0.06em] text-r10-grey-500 uppercase underline disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50';
+
+const REUSE_LABEL = 'Kasuta põhjana uues plaanis';
+
+const reuseTitle = computed(() =>
+    props.reuseDisabled
+        ? 'Salvesta enne muudatused — uus plaan alustab salvestatud plaanist.'
+        : undefined,
+);
 
 function onNodeClick(node: StepNode): void {
     if (!node.clickable) {
@@ -214,14 +239,29 @@ function onNodeClick(node: StepNode): void {
                 >
                     {{ activeLabel }}
                 </span>
-                <button
-                    v-if="showReset"
-                    type="button"
-                    :class="[resetClass, 'shrink-0 px-0']"
-                    @click="emit('reset')"
+                <div
+                    v-if="showReuse || showReset"
+                    class="flex shrink-0 flex-wrap justify-end gap-x-3"
                 >
-                    Alusta otsast
-                </button>
+                    <button
+                        v-if="showReuse"
+                        type="button"
+                        :class="[resetClass, 'px-0']"
+                        :disabled="reuseDisabled"
+                        :title="reuseTitle"
+                        @click="emit('reuse')"
+                    >
+                        {{ REUSE_LABEL }}
+                    </button>
+                    <button
+                        v-if="showReset"
+                        type="button"
+                        :class="[resetClass, 'px-0']"
+                        @click="emit('reset')"
+                    >
+                        Alusta otsast
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -281,9 +321,27 @@ function onNodeClick(node: StepNode): void {
         </button>
 
         <button
+            v-if="showReuse"
+            type="button"
+            :class="[
+                resetClass,
+                'mt-4 hidden self-start px-0 text-left lg:block',
+            ]"
+            :disabled="reuseDisabled"
+            :title="reuseTitle"
+            @click="emit('reuse')"
+        >
+            {{ REUSE_LABEL }}
+        </button>
+
+        <button
             v-if="showReset"
             type="button"
-            :class="[resetClass, 'mt-4 hidden self-start px-0 lg:block']"
+            :class="[
+                resetClass,
+                showReuse ? 'mt-1' : 'mt-4',
+                'hidden self-start px-0 lg:block',
+            ]"
             @click="emit('reset')"
         >
             Alusta otsast

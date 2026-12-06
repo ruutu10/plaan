@@ -86,9 +86,12 @@ class SaveTechnicalPlan
 
         // A plan's owner is settled when it is created; a later save never
         // reassigns it, or holding the share link would be enough to take it.
+        // Where the plan came from is settled the same way, from the copy the
+        // wizard started it with: a later save does not rewrite its history.
         if ($wasNew) {
             $attributes['user_id'] = $user->id;
             $attributes['status'] = TechnicalPlanStatus::Draft;
+            $plan->copied_from_plan_id = $this->copiedFromId($data['copiedFrom'] ?? null);
         }
 
         if ($submitting) {
@@ -144,6 +147,22 @@ class SaveTechnicalPlan
         ]);
 
         return $plan;
+    }
+
+    /**
+     * The id of the plan a new plan was copied from, by the key the wizard sent.
+     * A key that no longer matches a plan — deleted since it was copied — is
+     * recorded as no source rather than refusing the save.
+     */
+    private function copiedFromId(mixed $token): ?int
+    {
+        if (! is_string($token) || $token === '') {
+            return null;
+        }
+
+        $id = TechnicalPlan::query()->where('token', $token)->value('id');
+
+        return $id === null ? null : (int) $id;
     }
 
     /**

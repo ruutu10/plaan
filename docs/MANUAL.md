@@ -175,6 +175,25 @@ mida sinu tiimid mängivad, nii et formaadi järgmise plaani võib kirjutada mõ
 teine tiimi liige kui see, kes eelmise saatis. Kopeerimine teeb ka manustest ja
 stseenide helifailidest uued koopiad - plaan, millest kopeerisid, jääb puutumata.
 
+**Ükskõik millise plaani põhjal alustamine.** Kui sobiv plaan on mõne teise
+formaadi või kellegi teise oma, ava see ja vajuta vasakul sammude all (kitsal
+ekraanil sammunumbrite all) **„Kasuta põhjana uues plaanis“** - see on kohe
+„Alusta otsast“ kohal. Link on igal salvestatud plaanil, ka mustandil ja
+arhiveeritud plaanil, ning igaühel, kes plaani avada saab - ka sellel, kes luges
+seda jagatud lingilt ilma kontota. Viimasel juhul küsitakse enne edasiminekut
+e-posti aadressi ja sisselogimislink toob ta tagasi uue plaani juurde.
+
+- Kui etendus on valitud, kopeeritakse plaani sisu koos manuste ja helifailide
+  uute koopiatega. Tavalist „Millest alustada?“ valikut sel ajal ei näidata.
+  Teisele etendusele ümber valimine jätab kopeeritud sisu alles.
+- **„Alusta hoopis tühjalt lehelt“** kastis loobub põhjast ja tühjendab sisu.
+- Salvestamine teeb valitud etendusele **uue plaani**. Plaan, millest kopeerisid,
+  jääb puutumata. Kast kaob esimese salvestusega.
+
+Kopeeritud plaan jätab meelde, millisest plaanist ta alguse sai - nii see kui
+„Millest alustada?“ kaudu kopeeritud plaan. See kirjutatakse üles esimesel
+salvestusel ega muutu hiljem. Detailivaade (§5.1) näitab seda.
+
 Valitud etenduse vahetamine lähtestab plaani sisu tühjaks - välja arvatud siis,
 kui plaan on juba salvestatud, mispuhul see lihtsalt tõstetakse teisele õhtule,
 sisu, failid ja link kaasa. Just nii tõstetakse asendusetenduse alla esitatud
@@ -340,7 +359,7 @@ Igal salvestatud plaanil on püsiv link (`/tehnikaplaan/p/{tunnus}`), mis:
   tagasi täpselt selle plaani juurde.
 
 Link ei aegu. Igaüks, kelle käes see on, saab plaani lugeda ja sisse logides ka
-muuta.
+muuta - ning kasutada seda uue plaani põhjana (§4.2).
 
 Nupp **Jagatav link** ülevaatelehel kopeerib salvestatud plaani lingi. Plaani
 ennast see ei salvesta: kui plaanil on salvestamata muudatusi või seda pole
@@ -458,6 +477,11 @@ seetõttu tippu, mis on täpselt õige koht - just neile on vaja päris õhtut l
 Iga rida avab detailivaate, kus on plaan ise, selle kirjutaja, etendus, mille
 kohta see käib, selle õhtu tehnik ja esitamise aeg. Detailivaade ulatub täpselt
 sama kaugele kui nimekiri: iga rida, mida pakutakse, ka avaneb.
+
+Kui plaan alustati teise plaani koopiana, on detailivaates rida **„Põhineb
+plaanil“**. See on lingiks ainult siis, kui lugeja tohib ka selle plaani
+detailivaadet avada, muidu on see lihtsalt tekst. Kui plaan, millest kopeeriti,
+on vahepeal kustutatud, rida kaob.
 
 Nupp **Vaata plaani** avab plaani enda ülevaatelehe - seal saab tehnik plaani
 ka **kommenteerida** (§4.8), mille peale läheb plaani autorile kiri.

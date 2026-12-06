@@ -1,5 +1,6 @@
 import type {
     Plan,
+    PlanBasis,
     PlanFile,
     PlanMeta,
     PlanSound,
@@ -213,6 +214,8 @@ export function blankPlan(): Plan {
         revision: null,
         submittedAt: null,
         authorEmail: null,
+        copiedFrom: null,
+        basis: null,
         meta: {
             performanceId: null,
             performanceUrl: null,
@@ -282,6 +285,8 @@ export function hydratePlan(payload: Partial<Plan> | null | undefined): Plan {
         revision: payload.revision ?? null,
         submittedAt: payload.submittedAt ?? null,
         authorEmail: payload.authorEmail ?? null,
+        copiedFrom: payload.copiedFrom ?? null,
+        basis: hydrateBasis(payload.basis),
         meta: mergeDefined(base.meta, payload.meta),
         sound: mergeDefined(base.sound, payload.sound),
         scenes:
@@ -311,9 +316,59 @@ export function hydratePlan(payload: Partial<Plan> | null | undefined): Plan {
 }
 
 /**
+ * A stored basis, as far as it can be trusted: a draft is whatever this browser
+ * kept, so anything without a key is no basis at all.
+ */
+function hydrateBasis(
+    basis: Partial<PlanBasis> | null | undefined,
+): PlanBasis | null {
+    if (!basis || typeof basis.token !== 'string' || basis.token === '') {
+        return null;
+    }
+
+    return {
+        token: basis.token,
+        label: basis.label ?? basis.token,
+        applied: basis.applied === true,
+    };
+}
+
+/**
+ * How a plan reads when it is named as the basis of a new one: its night — the
+ * format, the act's own name on a shared evening, the date — and who played it.
+ */
+export function basisLabel(
+    meta: Pick<
+        PlanMeta,
+        'formatName' | 'title' | 'performanceDate' | 'performer'
+    >,
+): string {
+    const night = [meta.formatName, meta.title]
+        .map((part) => part?.trim())
+        .filter(Boolean)
+        .join(' — ');
+
+    const [year, month, day] = (meta.performanceDate ?? '').split('-');
+    const date = year && month && day ? `${day}.${month}.${year}` : '';
+
+    return [night, date, meta.performer?.trim()].filter(Boolean).join(' · ');
+}
+
+/**
+ * A blank plan waiting to be started from the given one: nothing of it is
+ * copied until a night has been picked on the first step.
+ */
+export function planFromBasis(token: string, label: string): Plan {
+    return {
+        ...blankPlan(),
+        basis: { token, label, applied: false },
+    };
+}
+
+/**
  * Reset a plan's content (sound, scenes, equipment, extra) to a blank slate
  * while leaving its performance meta untouched — used when starting a fresh
- * plan for the selected performance.
+ * plan for the selected performance. A blank plan was copied from nothing.
  */
 export function resetPlanContent(plan: Plan): void {
     const blank = blankPlan();
@@ -322,12 +377,14 @@ export function resetPlanContent(plan: Plan): void {
     plan.scenes = blank.scenes;
     plan.equipment = blank.equipment;
     plan.extra = blank.extra;
+    plan.copiedFrom = null;
 }
 
 /**
  * Copy the content from a source plan onto the current one, keeping the
  * selected performance meta. Files come from the copy endpoint as freshly
- * staged duplicates (their own handles), so they carry across as-is.
+ * staged duplicates (their own handles), so they carry across as-is. The
+ * source's key is kept, so the first save can record where the plan came from.
  */
 export function applyPlanContent(plan: Plan, source: Partial<Plan>): void {
     const hydrated = hydratePlan(source);
@@ -336,4 +393,5 @@ export function applyPlanContent(plan: Plan, source: Partial<Plan>): void {
     plan.scenes = hydrated.scenes;
     plan.equipment = hydrated.equipment;
     plan.extra = hydrated.extra;
+    plan.copiedFrom = source.token ?? null;
 }
