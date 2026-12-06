@@ -20,6 +20,7 @@ defineEmits<{ 'update:modelValue': [value: T] }>();
             v-for="opt in options"
             :key="opt.value"
             type="button"
+            :data-test="`option-${opt.value}`"
             :class="[
                 'inline-flex cursor-pointer items-center rounded-full border-2 font-r10-body font-bold tracking-[0.04em] uppercase transition',
                 compact

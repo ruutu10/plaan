@@ -36,10 +36,15 @@ const yesNo = [
                     Kui jah — kogus, paigutus ja kas töötav mikrofon või
                     rekvisiit.
                 </p>
-                <RadioPills v-model="plan.sound.micsMode" :options="yesNo" />
+                <RadioPills
+                    v-model="plan.sound.micsMode"
+                    :options="yesNo"
+                    data-test="sound-mics-mode"
+                />
                 <div v-if="plan.sound.micsMode === 'yes'" class="mt-4">
                     <R10Textarea
                         v-model="plan.sound.micsDetail"
+                        data-test="sound-mics-detail"
                         :error="showValidation ? errors.micsDetail : ''"
                         hint="Kogus ja paigutus laval. N.B! Juhtmeta käsimikrofone saad kasutada maksimaalselt 1tk"
                         placeholder="Nt 2 käsimikrofoni, üks kummaski lava servas"
@@ -61,6 +66,7 @@ const yesNo = [
                 <RadioPills
                     v-model="plan.sound.musicianMode"
                     :options="yesNo"
+                    data-test="sound-musician-mode"
                 />
                 <div v-if="plan.sound.musicianMode === 'yes'" class="mt-4">
                     <R10Textarea

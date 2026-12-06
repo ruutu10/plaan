@@ -198,6 +198,7 @@ async function remove(): Promise<void> {
                 <R10Input
                     v-model="scene.name"
                     label="Nimi"
+                    data-test="scene-name"
                     placeholder="Nt 'lavale tulek' või 'järgmise mängu tutvustus'"
                 />
                 <R10Textarea

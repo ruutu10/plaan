@@ -270,6 +270,7 @@ function onNodeClick(node: StepNode): void {
             :key="node.pos"
             type="button"
             :disabled="!node.clickable"
+            :data-test="`wizard-step-${node.pos}`"
             :class="[
                 'hidden min-h-[46px] w-full items-stretch gap-3 rounded-[10px] border-none px-2.5 py-0.5 text-left transition-colors lg:flex',
                 stateOf(node.pos) === 'active'

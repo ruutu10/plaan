@@ -71,6 +71,7 @@ async function removeFile(index: number): Promise<void> {
         <R10Textarea
             v-model="plan.extra.notes"
             label="Märkused"
+            data-test="notes"
             placeholder="Kirjuta siia kõik, mida tehnik peaks veel teadma…"
             min-height="150px"
         />
