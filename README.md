@@ -47,6 +47,28 @@ npm run dev &
 
 The app is then available from http://localhost
 
+In the local environment, the seeders create a development account:
+`dev@ruutu10.ee` / `password`. It holds the staff, technician and developer
+roles, so it can open every admin screen and impersonate other accounts. To
+recreate it on an already-seeded database, run
+`./vendor/bin/sail artisan db:seed --class=LocalUserSeeder`.
+
+### Browser access for Claude Code
+
+To let Claude Code drive the running dev app in a browser (click through
+flows, read the console), add the Playwright MCP server and install Chromium
+on the host:
+
+```bash
+claude mcp add playwright -- npx @playwright/mcp@latest
+npx playwright install chromium
+```
+
+Restart the Claude Code session so it loads the new tools. Sail must be
+running, because the browser opens http://localhost. Claude signs in with the
+development account above. The MCP writes page snapshots and console logs to
+`.playwright-mcp/`, which is gitignored.
+
 ## Testing & quality
 
 ```bash

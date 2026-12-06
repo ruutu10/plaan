@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             TeamSeeder::class,
             FormatSeeder::class,
             PerformanceSeeder::class,
+            LocalUserSeeder::class,
         ]);
     }
 }
