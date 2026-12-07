@@ -77,6 +77,22 @@ composer test          # lint + static analysis + PHPUnit
 ./vendor/bin/sail artisan test --compact
 ```
 
+### Browser tests
+
+Browser tests use [Laravel Dusk](https://laravel.com/docs/dusk) and live in
+`tests/Browser`. They run against built assets, so stop `npm run dev` first:
+
+```bash
+npm run build
+./vendor/bin/sail dusk
+```
+
+While they run, `.env` is swapped for `.env.dusk.local` and the app uses its
+own SQLite database (`database/dusk.sqlite`). CI runs them in the `browser`
+job; on failure, screenshots and console logs are attached to the run. See
+[ADR 0007](docs/adr/0007-browser-tests-with-dusk.md) for why they are set up
+this way.
+
 ## License
 
 MIT License

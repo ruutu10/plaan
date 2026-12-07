@@ -217,6 +217,7 @@ const partsOverrun = computed(() => {
             <button
                 type="button"
                 class="inline-flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-dashed border-r10-navy-300 bg-white px-[22px] py-2.5 font-r10-body text-[13px] font-bold tracking-[0.04em] text-r10-navy uppercase transition hover:border-r10-orange hover:text-r10-orange"
+                data-test="add-scene"
                 @click="addScene"
             >
                 <span class="text-lg leading-none">+</span> Lisa stseen

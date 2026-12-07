@@ -358,6 +358,7 @@ async function confirmPlan(): Promise<void> {
                     variant="outline"
                     size="md"
                     :disabled="aiLoading"
+                    data-test="ai-review"
                     @click="$emit('ai-review')"
                 >
                     AI ülevaatus

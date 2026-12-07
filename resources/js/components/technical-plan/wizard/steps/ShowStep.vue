@@ -341,6 +341,7 @@ onMounted(loadPerformances);
                 <button
                     type="button"
                     class="flex w-full cursor-pointer items-start gap-3.5 px-4 py-3.5 text-left"
+                    :data-test="`performance-option-${performance.id}`"
                     @click="selectPerformance(performance)"
                 >
                     <span

@@ -60,6 +60,7 @@ const suggestOptions = [
                     <input
                         v-model="item.name"
                         type="text"
+                        data-test="equipment-name"
                         placeholder="Nt suitsumasin"
                         class="w-full rounded-lg border-2 border-r10-grey-200 bg-white px-3.5 py-2.5 font-r10-body text-sm text-r10-ink outline-none focus:border-r10-orange"
                     />
@@ -90,6 +91,7 @@ const suggestOptions = [
             <button
                 type="button"
                 class="inline-flex cursor-pointer items-center gap-2.5 self-start rounded-full border-2 border-dashed border-r10-navy-300 bg-white px-5 py-2.5 font-r10-body text-[13px] font-bold tracking-[0.04em] text-r10-navy uppercase transition hover:border-r10-orange hover:text-r10-orange"
+                data-test="add-equipment"
                 @click="addEquip"
             >
                 <span class="text-lg leading-none">+</span> Lisa erivahend

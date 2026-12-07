@@ -55,3 +55,76 @@ jobs:
 
       - name: Tests
         run: php artisan test
+
+  # Browser tests: a real Chrome clicking through the app as `php artisan serve`
+  # runs it. See docs/adr/0007-browser-tests-with-dusk.md. Not a required check
+  # yet; it becomes one once it has run reliably for a couple of weeks.
+  browser:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 8.5
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+        with:
+          node-version: '22'
+
+      - name: Install Node Dependencies
+        run: npm i
+
+      - name: Install Dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      # .env.dusk.local is the one place the browser-test environment is
+      # written down; only the two values that differ outside Sail change here.
+      # Its APP_ENV=testing means `php artisan dusk` finds no .env.dusk.testing
+      # to swap in, and leaves this .env as it is.
+      - name: Prepare Environment File
+        run: |
+          cp .env.dusk.local .env
+          sed -i "s#^APP_URL=.*#APP_URL=http://127.0.0.1:8000#" .env
+          sed -i "s#^DB_DATABASE=.*#DB_DATABASE=${GITHUB_WORKSPACE}/database/dusk.sqlite#" .env
+
+      - name: Build Assets
+        run: npm run build
+
+      - name: Install ChromeDriver
+        run: php artisan dusk:chrome-driver --detect
+
+      - name: Start Chrome Driver
+        run: ./vendor/laravel/dusk/bin/chromedriver-linux --port=9515 &
+
+      - name: Run Laravel Server
+        run: php artisan serve --no-reload --port=8000 > storage/logs/serve.log 2>&1 &
+
+      - name: Run Dusk Tests
+        run: php artisan dusk
+
+      - name: Upload Screenshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dusk-screenshots
+          path: tests/Browser/screenshots
+          retention-days: 7
+
+      - name: Upload Console Logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dusk-console
+          path: |
+            tests/Browser/console
+            storage/logs
+          retention-days: 7
