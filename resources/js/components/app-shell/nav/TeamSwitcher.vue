@@ -130,7 +130,7 @@ onUnmounted(() => {
                                 : 'truncate font-semibold'
                         "
                     >
-                        {{ currentTeam?.name ?? 'Select team' }}
+                        {{ currentTeam?.name ?? 'Vali tiim' }}
                     </span>
                 </div>
                 <ChevronsUpDown
@@ -150,7 +150,7 @@ onUnmounted(() => {
             :side-offset="props.inHeader ? undefined : 4"
         >
             <DropdownMenuLabel class="text-xs text-muted-foreground">
-                Teams
+                Tiimid
             </DropdownMenuLabel>
             <DropdownMenuItem
                 v-for="team in teams"
@@ -172,7 +172,7 @@ onUnmounted(() => {
                 @select="openCreateTeamModal"
             >
                 <Plus :class="plusIconClass" />
-                <span class="text-muted-foreground">New team</span>
+                <span class="text-muted-foreground">Uus tiim</span>
             </DropdownMenuItem>
         </DropdownMenuContent>
 

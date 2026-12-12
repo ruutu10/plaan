@@ -39,7 +39,7 @@ const declineInvitation = (invitation: DashboardInvitation) => {
     <R10Dialog
         v-model:open="open"
         title="Ootel tiimikutsed"
-        description="Kinnita või lükka tagasi tiimid, kuhu sind on kutsutud."
+        description="Võta vastu või lükka tagasi kutsed tiimidesse."
     >
         <!-- The marker sits on the body: `R10Dialog`'s root is renderless, so
              an attribute on the component itself would not reach the DOM. -->

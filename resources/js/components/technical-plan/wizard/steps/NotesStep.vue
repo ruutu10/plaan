@@ -65,7 +65,7 @@ async function removeFile(index: number): Promise<void> {
         <StepHeader
             :eyebrow="stepEyebrow(6, 'Lisainfo', plan.meta)"
             title="Lisainfo & failid"
-            lead="Vabas vormis, pole kohustuslik. Kõik muu vajaminev info ning failid."
+            lead="Valikuline. Kõik muu vajalik info ja failid vabas vormis."
         />
 
         <R10Textarea

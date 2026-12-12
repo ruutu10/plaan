@@ -25,8 +25,7 @@
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
         Järgnevatele etendustele ei ole veel tehnikut määratud.
-         Kui tahad olla etenduse
-        tehnik, märgi end etenduse Planka kaardile.
+        Kui tahad mõnel neist tehnik olla, märgi end selle Planka kaardile.
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">

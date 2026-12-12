@@ -24,7 +24,7 @@ class AdminPagesTest extends DuskTestCase
         return [
             'dashboard' => ['dashboard', 'Töölaud'],
             'formats' => ['formats.index', 'Formaadid'],
-            'submitted plans' => ['technical-plans.index', 'Tehnilised plaanid'],
+            'submitted plans' => ['technical-plans.index', 'Tehnikaplaanid'],
             'performances' => ['admin.performances.index', 'Etendused'],
             'teams' => ['admin.teams.index', 'Tiimid'],
             'users' => ['admin.users.index', 'Kasutajad'],

@@ -187,9 +187,8 @@ defineOptions({
                 </div>
 
                 <p class="mt-1 text-xs text-r10-grey-500">
-                    Tehnikaplaani oodatakse alates
-                    {{ upcoming.planExpectedWithinDays }} päevast enne etendust
-                    — kaugemaid etendusi siin ei loeta.
+                    Arvesse lähevad ainult järgmise
+                    {{ upcoming.planExpectedWithinDays }} päeva etendused.
                 </p>
             </div>
         </div>
@@ -347,7 +346,7 @@ defineOptions({
                     Minu järgmised etendused
                 </h2>
                 <p class="mt-1 text-sm text-r10-grey-500">
-                    Õhtud, kus sulle on määratud roll esinejana või õhtu toetavas tiimis.
+                    Õhtud, kus sa esined või oled meeskonnas.
                 </p>
 
                 <ol
@@ -470,9 +469,7 @@ defineOptions({
             >
                 Viimati esitatud tehnikaplaanid
             </h2>
-            <p class="mt-1 text-sm text-r10-grey-500">
-                Uuemad ees — ava plaan uues aknas.
-            </p>
+            <p class="mt-1 text-sm text-r10-grey-500">Uuemad eespool.</p>
 
             <ol
                 v-if="latestPlans.length > 0"
@@ -543,7 +540,7 @@ defineOptions({
             </ol>
 
             <p v-else class="mt-6 text-sm text-r10-grey-500">
-                Ühtegi tehnilist plaani pole veel esitatud.
+                Ühtegi tehnikaplaani pole veel esitatud.
             </p>
         </div>
     </R10Page>

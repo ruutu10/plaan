@@ -293,7 +293,7 @@ async function save(): Promise<void> {
         <R10Select
             v-model="form.status"
             label="Olek"
-            hint="Ülevaatamata etendust ei pakuta tehnikaplaani koostajale valikuna — imporditud etendused ootavad siin ülevaatamist. Arhiveeritud on ära mängitud õhtu; selle märgib süsteem ise iga nädal."
+            hint="Ülevaatamata etendust (nt värskelt imporditut) ei saa tehnikaplaanis valida. Mängitud etendused arhiveerib süsteem iga nädal ise."
             :options="statusOptions"
             data-test="performance-status-select"
             :error="form.errors.status"

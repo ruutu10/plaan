@@ -11,7 +11,7 @@ defineOptions({
     layout: {
         title: 'Kinnita e-post',
         description:
-            'Saatsime sulle e-kirja kinnituslingiga. Palun ava kiri, ja kliki kirjas oleval lingil.',
+            'Saatsime sulle kinnituslingi. Ava e-kiri ja klõpsa lingil.',
     },
 });
 

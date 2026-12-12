@@ -18,11 +18,11 @@
     </h1>
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-        Aitäh, et esinesid hiljuti Ruutu10 laval! Sinu etendusest tehti ka videosalvestis ja see on nüüd järelvaatamiseks saadaval.
+        Aitäh, et esinesid Ruutu10 laval! Sinu etenduse videosalvestus on nüüd järelvaatamiseks saadaval.
     </p>
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-        Salvestis on mõeldud eelkõige esinejatele endile: oma show analüüsiks ja grupi tutvustamiseks sotsiaalmeedias.
+        Salvestus on mõeldud eelkõige esinejatele endile: oma show analüüsiks ja grupi tutvustamiseks sotsiaalmeedias.
     </p>
 
     @if ($recordingUrl || $downloadUrl)
@@ -51,7 +51,7 @@
                             </p>
                         @endif
                         <p style="margin:12px 0 0 0; font-size:13px; line-height:1.5; color:#6b7386;">
-                            Selle lingiga saab videot alla laadida Plaani sisse logimata - jaga linki ainult esinejatega.@if ($downloadLinkExpiresOn) Kehtib kuni {{ $downloadLinkExpiresOn }}.@endif @unless ($recordingFile) Fail võib olla mitu gigabaiti suur.@endunless
+                            Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega.@if ($downloadLinkExpiresOn) Kehtib kuni {{ $downloadLinkExpiresOn }}.@endif @unless ($recordingFile) Fail võib olla mitu gigabaiti suur.@endunless
                         </p>
                     @endif
                 </td>

@@ -22,8 +22,8 @@ const action = computed(() =>
         test-id="remove-member-confirm"
     >
         <template #description>
-            Kas eemaldada <strong>{{ member?.name }}</strong> tiimist? Konto ise
-            jääb alles ja ta saab tiimi hiljem tagasi lisada.
+            Kas eemaldada <strong>{{ member?.name }}</strong> tiimist? Konto
+            jääb alles ja teda saab hiljem tiimi tagasi lisada.
         </template>
     </R10ConfirmVisit>
 </template>

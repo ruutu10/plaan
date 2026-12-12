@@ -87,8 +87,7 @@ function selectAll(event: FocusEvent): void {
             class="text-[13px] text-r10-grey-500"
             data-test="recording-download-link-note"
         >
-            Selle lingiga saab videot alla laadida Plaani sisse logimata - jaga
-            linki ainult esinejatega.
+            Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega.
             <template v-if="created?.expiresAt">
                 Kehtib kuni {{ formatLocalDate(created.expiresAt) }}.
             </template>

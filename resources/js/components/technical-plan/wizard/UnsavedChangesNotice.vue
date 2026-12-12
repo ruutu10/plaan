@@ -15,8 +15,7 @@ import R10Notice from '@/components/r10/R10Notice.vue';
             Salvestamata muudatused
         </div>
         <div class="text-[13px] leading-normal">
-            Teised ei näe neid enne salvestamist. Vajuta salvestamise nuppu
-            "Ülevaade" lehel.
+            Teised ei näe neid enne salvestamist. Salvesta „Ülevaade“ sammus.
         </div>
     </R10Notice>
 </template>

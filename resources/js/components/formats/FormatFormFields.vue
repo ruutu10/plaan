@@ -57,7 +57,7 @@ const teamOptions = computed(() =>
         <R10Textarea
             v-model="description"
             label="Kirjeldus"
-            hint="Lühikirjeldus, mida formaat endast kujutab. Just struktuuri poolest (mitte turunduslik tekst), nt: Küsime publikult inspiratsiooni, ning teeme siis pool tundi edititeta monostseeni."
+            hint="Kuidas formaat on üles ehitatud (mitte turundustekst), nt: Küsime publikult inspiratsiooni ja mängime pool tundi editideta monostseeni."
             :error="errors.description"
             :disabled="disabled"
         />
@@ -81,10 +81,10 @@ const teamOptions = computed(() =>
                         Tehnikaplaan on kohustuslik
                     </span>
                     <span class="text-xs text-r10-grey-500">
-                        Eemalda linnuke formaatidel, mis tehnikat ei vaja (nt
-                        õppelava või jämm). Nende etenduste kohta ei saadeta
-                        meeldetuletuskirju puuduva tehnikaplaani pärast, kuid
-                        plaani saab soovi korral ikka saata.
+                        Eemalda linnuke, kui formaat tehnikat ei vaja (nt
+                        õppelava või jämm). Siis ei saadeta puuduva plaani
+                        meeldetuletusi, kuid plaani saab soovi korral ikka
+                        esitada.
                     </span>
                 </span>
             </label>

@@ -321,7 +321,7 @@ const rowClass =
     <R10Dialog
         v-model:open="open"
         title="Lisa heli"
-        description="Kust see heli tuleb? Laadi helifail siia üles või lisa Spotify/Youtube vms link, kust seda mängida saab."
+        description="Laadi helifail üles või lisa link (Spotify, YouTube vms), kust seda mängida."
     >
         <div class="flex flex-col gap-4">
             <RadioPills v-model="source" compact :options="SOURCES" />

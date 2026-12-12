@@ -264,7 +264,7 @@ class RecordingAvailableNotificationTest extends TestCase
             ->toMail(User::factory()->create())
             ->render();
 
-        $this->assertStringContainsString('Plaani sisse logimata - jaga linki ainult esinejatega', $html);
+        $this->assertStringContainsString('Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega', $html);
         $this->assertStringContainsString('Kehtib kuni '.now()->addDays(30)->format('d.m.Y'), $html);
         $this->assertStringNotContainsString('logi Plaani sisse', $html);
     }

@@ -110,9 +110,8 @@ onMounted(async () => {
                         </div>
                     </div>
                     <p class="text-xs text-muted-foreground select-none">
-                        Iga taastekoodi saab kasutada üks kord ligipääsuks oma
-                        kontole ning see eemaldatakse pärast kasutamist. Kui
-                        vajad rohkem koode, klõpsa ülal nupul
+                        Iga koodi saab kasutada ühe korra. Uute koodide
+                        saamiseks klõpsa ülal nupul
                         <span class="font-bold">Genereeri koodid uuesti</span>.
                     </p>
                 </div>

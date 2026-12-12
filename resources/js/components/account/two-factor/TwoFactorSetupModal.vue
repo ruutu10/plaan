@@ -48,7 +48,7 @@ const modalConfig = computed<TwoFactorConfigContent>(() => {
         return {
             title: 'Kaheastmeline autentimine on lubatud',
             description:
-                'Kaheastmeline autentimine on nüüd lubatud. Skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.',
+                'Skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.',
             buttonText: 'Sulge',
         };
     }
@@ -64,7 +64,7 @@ const modalConfig = computed<TwoFactorConfigContent>(() => {
     return {
         title: 'Luba kaheastmeline autentimine',
         description:
-            'Kaheastmelise autentimise lubamise lõpetamiseks skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse',
+            'Lõpetamiseks skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.',
         buttonText: 'Jätka',
     };
 });

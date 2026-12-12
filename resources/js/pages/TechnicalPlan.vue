@@ -622,7 +622,7 @@ async function savePlan(submit: boolean, force = false): Promise<boolean> {
         );
 
         saveError.value = keyRejected
-            ? 'Selle plaani võtit ei tunta enam ära — plaan on vahepeal kustutatud. Vajuta vasakul „Alusta otsast“, et saata sisu uue plaanina.'
+            ? 'Seda plaani enam pole — see on vahepeal kustutatud. Sisu uue plaanina saatmiseks vajuta vasakul „Alusta otsast“.'
             : failureMessage(
                   status,
                   data,
@@ -859,7 +859,7 @@ async function aiReview(): Promise<void> {
         aiError.value = failureMessage(
             status,
             data,
-            'AI ülevaatus ebaõnnestus. Viga logiti.',
+            'AI ülevaatus ebaõnnestus. Proovi hetke pärast uuesti.',
         );
     }
 }

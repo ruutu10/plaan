@@ -71,9 +71,8 @@ const open = ref(false);
                         <DialogDescription
                             class="text-[15px] text-r10-grey-500"
                         >
-                            Kui konto on kustutatud, kustutatakse jäädavalt ka
-                            kõik selle andmed ja ressursid. Konto kustutamise
-                            kinnitamiseks sisesta oma parool.
+                            Koos kontoga kustutatakse jäädavalt kõik selle
+                            andmed. Kinnitamiseks sisesta oma parool.
                         </DialogDescription>
                     </DialogHeader>
 

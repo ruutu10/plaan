@@ -19,15 +19,14 @@ const authConfigContent = computed<TwoFactorConfigContent>(() => {
     if (showRecoveryInput.value) {
         return {
             title: 'Taastekood',
-            description:
-                'Kinnita ligipääs oma kontole, sisestades ühe oma varukoodidest.',
+            description: 'Sisesta üks oma taastekoodidest.',
             buttonText: 'logi sisse autentimiskoodiga',
         };
     }
 
     return {
         title: 'Autentimiskood',
-        description: 'Sisesta oma autentimisrakenduse pakutav autentimiskood.',
+        description: 'Sisesta kood oma autentimisrakendusest.',
         buttonText: 'logi sisse taastekoodiga',
     };
 });

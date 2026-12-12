@@ -41,7 +41,7 @@ defineOptions({
     layout: (props: { plan: AdminPlanRow }) => ({
         breadcrumbs: [
             {
-                title: 'Tehnilised plaanid',
+                title: 'Tehnikaplaanid',
                 href: index(),
             },
             {
@@ -100,7 +100,7 @@ function confirmStatus(): void {
         <StepHeader
             eyebrow="Tehnika"
             :title="plan.formatName ?? 'Nimeta plaan'"
-            lead="Tehnilise plaani detailid."
+            lead="Tehnikaplaani andmed."
         />
 
         <!-- The plan itself opens in its own tab, so the details page stays

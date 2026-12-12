@@ -209,8 +209,8 @@ async function begin(): Promise<void> {
                 </p>
 
                 <p class="text-[13px] text-r10-grey-500">
-                    Selle lingiga saab videot alla laadida Plaani sisse logimata
-                    - jaga linki ainult esinejatega.
+                    Link töötab ilma sisselogimiseta — jaga seda ainult
+                    esinejatega.
                 </p>
             </article>
         </main>

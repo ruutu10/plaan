@@ -40,9 +40,8 @@ onUnmounted(() => clearTwoFactorAuthData());
             class="flex flex-col items-start justify-start space-y-4"
         >
             <p class="text-sm text-muted-foreground">
-                Kui lülitad kaheastmelise autentimise sisse, küsitakse
-                sisselogimisel sinult turvakoodi. Selle koodi leiad oma telefoni
-                TOTP-autentimisrakendusest.
+                Kui 2FA on sees, küsitakse sisselogimisel ka turvakoodi sinu
+                telefoni autentimisrakendusest.
             </p>
 
             <div>

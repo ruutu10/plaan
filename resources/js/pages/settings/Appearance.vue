@@ -25,7 +25,7 @@ defineOptions({
         <Heading
             variant="small"
             title="Välimuse seaded"
-            description="Muuda oma konto välimuse seadeid"
+            description="Vali hele, tume või süsteemne teema"
         />
         <AppearanceTabs />
     </div>

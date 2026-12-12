@@ -61,7 +61,7 @@ defineOptions({
                 required
                 :tabindex="2"
                 autocomplete="email"
-                placeholder="trent@pancy.com"
+                placeholder="nimi@näide.ee"
                 :error="errors.email"
             />
 

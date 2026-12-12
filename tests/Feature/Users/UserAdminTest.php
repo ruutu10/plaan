@@ -226,7 +226,7 @@ class UserAdminTest extends TestCase
         $mail = (new AccountCreated('https://example.test/logi-sisse', User::factory()->create()))
             ->toMail(User::factory()->unverified()->create());
 
-        $this->assertSame('Tere tulemast Plaan\'i', $mail->subject);
+        $this->assertSame('Tere tulemast Plaani', $mail->subject);
         $this->assertSame('Ava Plaan', $mail->actionText);
     }
 

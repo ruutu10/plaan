@@ -54,9 +54,6 @@ const handleRegisterSuccess = () => {
                     <KeyRound class="h-7 w-7 text-muted-foreground" />
                 </div>
                 <p class="font-medium">Pääsuvõtmeid pole veel</p>
-                <p class="mt-1 text-sm text-muted-foreground">
-                    Lisa pääsuvõti, et logida sisse ilma paroolita
-                </p>
             </div>
         </div>
 

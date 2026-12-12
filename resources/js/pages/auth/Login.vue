@@ -133,7 +133,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                 autofocus
                 :tabindex="1"
                 autocomplete="email"
-                placeholder="trent@pancy.com"
+                placeholder="nimi@näide.ee"
                 :error="errors.email ?? linkForm.errors.email"
                 @keydown.enter="submitOnEnter"
             />
