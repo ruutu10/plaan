@@ -12,6 +12,7 @@ import {
     ComboboxTrigger,
     ComboboxViewport,
 } from 'reka-ui';
+import { watch } from 'vue';
 import type { R10ComboboxOption } from '@/types';
 
 /**
@@ -46,6 +47,18 @@ defineOptions({ inheritAttrs: false });
 const model = defineModel<R10ComboboxOption | null>({ required: true });
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' });
+
+/**
+ * A pick puts the chosen option's full label in the field in place of the
+ * fragment typed to find it. Done here rather than by reka's own reset on
+ * select, which skips the reset while the list is open — and the list is
+ * still open at the moment of a pick.
+ */
+watch(model, (option) => {
+    if (option) {
+        searchTerm.value = option.label;
+    }
+});
 </script>
 
 <template>

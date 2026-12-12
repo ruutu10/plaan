@@ -71,6 +71,11 @@ const emptyText = computed(() =>
 watchDebounced(
     searchTerm,
     async (term) => {
+        // A pick writes the chosen name into the field; that is not a new search.
+        if (chosenUser.value && term === chosenUser.value.label) {
+            return;
+        }
+
         const query = term.trim();
         const thisSearch = ++latestSearch;
 
