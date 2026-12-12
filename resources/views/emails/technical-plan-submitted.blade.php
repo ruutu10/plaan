@@ -32,8 +32,8 @@
         </p>
     @else
         <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-            Esineja esitas uue tehnikaplaani. Allpool on plaani ülevaade - ava plaan veebist, et näha stseenide fokuseeritud vaadet, või seda muuta.
-            Kui plaanis ei ole kõik vajalik kirjas, saad plaani "Ülevaade" vaates esitajale kommentaare ja küsimusi esitada.
+            Esineja esitas uue tehnikaplaani. Allpool on plaani ülevaade — veebis saad plaani muuta ja vaadata stseene tehniku vaates.
+            Kui midagi on puudu, küsi esinejalt plaani „Ülevaade“ sammus kommentaariga.
         </p>
     @endif
 

@@ -56,8 +56,7 @@ function change(value: boolean): void {
                         Kutsu liige
                     </DialogTitle>
                     <DialogDescription class="text-[15px] text-r10-grey-500">
-                        Saada kutse tiimiga liitumiseks. Kutse kehtib
-                        tähtajaliselt ja kutsutu saab selle kohta e-maili.
+                        Kutsutu saab e-kirja lingiga, mis kehtib piiratud aja.
                     </DialogDescription>
                 </DialogHeader>
 

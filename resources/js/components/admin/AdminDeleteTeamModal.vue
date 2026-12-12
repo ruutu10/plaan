@@ -31,9 +31,9 @@ const formatCount = computed(() => props.team?.formatCount ?? 0);
         </template>
 
         <template v-if="memberCount > 0 || formatCount > 0" #warning>
-            Tiimi {{ memberCount }} liiget kaotavad ligipääsu ja viiakse üle
-            mõnda teise oma tiimi, kui neil see on. Tiimi {{ formatCount }}
-            formaati jäävad alles, kuid ilma tiimita neid enam ei halda.
+            {{ memberCount }} liiget kaotavad ligipääsu ja viiakse üle mõnda
+            teise oma tiimi, kui neil see on. {{ formatCount }} formaati jäävad
+            alles, kuid ilma haldava tiimita.
         </template>
     </R10ConfirmDelete>
 </template>

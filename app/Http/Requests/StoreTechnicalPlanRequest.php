@@ -41,7 +41,7 @@ class StoreTechnicalPlanRequest extends FormRequest
     protected function failedValidation(Validator $validator): void
     {
         throw new HttpResponseException(response()->json([
-            'message' => 'Andmete valideerimine ebaõnnestus.',
+            'message' => 'Plaanis on vigu. Paranda märgitud väljad.',
             'errors' => $validator->errors(),
         ], 422));
     }

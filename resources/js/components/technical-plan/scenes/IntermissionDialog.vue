@@ -95,7 +95,7 @@ function save(): void {
     <R10FormDialog
         v-model:open="open"
         title="Vaheaeg"
-        description="Kui pikk on vaheaeg? Vaheaeg jagab etenduse kaheks pooleks; lisatud vaheaja saad lohistades õigesse kohta tõsta."
+        description="Vaheaeg jagab etenduse osadeks. Lisatud vaheaja saad lohistades õigesse kohta tõsta."
         submit-label="Salvesta"
         test-id-prefix="intermission"
         @submit="save"

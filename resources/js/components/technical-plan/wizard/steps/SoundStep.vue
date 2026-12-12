@@ -46,7 +46,7 @@ const yesNo = [
                         v-model="plan.sound.micsDetail"
                         data-test="sound-mics-detail"
                         :error="showValidation ? errors.micsDetail : ''"
-                        hint="Kogus ja paigutus laval. N.B! Juhtmeta käsimikrofone saad kasutada maksimaalselt 1tk"
+                        hint="NB! Juhtmeta käsimikrofon on saadaval ainult üks."
                         placeholder="Nt 2 käsimikrofoni, üks kummaski lava servas"
                         min-height="80px"
                     />
@@ -72,7 +72,7 @@ const yesNo = [
                     <R10Textarea
                         v-model="plan.sound.musicianDetail"
                         :error="showValidation ? errors.musicianDetail : ''"
-                        hint="Instrument ja kas ühendada helisüsteemi? Muusiku paigutus laval."
+                        hint="Lisa ka muusiku paigutus laval."
                         placeholder="Nt kitarr, palun ühendada helisüsteemi, muusik istub toolil lava aknapoolses ääres"
                         min-height="80px"
                     />

@@ -207,9 +207,8 @@ async function remove(): Promise<void> {
                     placeholder=""
                 />
                 <p class="text-xs text-r10-grey-500">
-                    Logistika kirjeldus, mis siin stseenis/üleminekus toimub.
-                    Täpsusta kõike, mis heli-valguse alla ei kuulu, nt mis seda
-                    stseeni alustab või lõpetab.
+                    Mis selles stseenis või üleminekus toimub peale heli ja
+                    valguse — nt mis stseeni alustab või lõpetab.
                 </p>
             </div>
             <div class="grid grid-cols-1 gap-4">

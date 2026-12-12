@@ -47,7 +47,7 @@ const rows = computed(() =>
 const lead = computed(() =>
     page.props.auth?.can?.viewAllTechnicalPlans
         ? 'Kõik tehnikatiimile esitatud plaanid. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.'
-        : 'Sinu ja sinu tiimide tehnikatiimile esitatud plaanid. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.',
+        : 'Plaanid, mille sina või sinu tiimid on esitanud. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.',
 );
 
 const emptyText = computed(() => {
@@ -58,15 +58,15 @@ const emptyText = computed(() => {
     }
 
     return page.props.auth?.can?.viewAllTechnicalPlans
-        ? 'Ühtegi tehnilist plaani pole veel esitatud.'
-        : 'Sinul ja sinu tiimidel pole veel ühtegi tehnilist plaani.';
+        ? 'Ühtegi tehnikaplaani pole veel esitatud.'
+        : 'Sinul ja sinu tiimidel pole veel ühtegi tehnikaplaani.';
 });
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Tehnilised plaanid',
+                title: 'Tehnikaplaanid',
                 href: index(),
             },
         ],
@@ -75,10 +75,10 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Tehnilised plaanid" />
+    <Head title="Tehnikaplaanid" />
 
     <R10Page>
-        <StepHeader eyebrow="Tehnika" title="Tehnilised plaanid" :lead="lead" />
+        <StepHeader eyebrow="Tehnika" title="Tehnikaplaanid" :lead="lead" />
 
         <TechnicalPlanTable :rows="rows" :empty-text="emptyText" narrowable>
             <template v-if="draftCount > 0 || archivedCount > 0" #toolbar>

@@ -58,9 +58,9 @@ const performanceCount = computed(() => props.format?.performanceCount ?? 0);
                 jäävad alles.
             </template>
             <template v-else>
-                Koos formaadiga kustutatakse jäädavalt ka selle
+                Koos formaadiga kustutatakse ka selle
                 {{ performanceCount }} etendust ja kõik neile esitatud
-                tehnikaplaanid. Seda ei saa tagasi võtta.
+                tehnikaplaanid.
             </template>
         </template>
 

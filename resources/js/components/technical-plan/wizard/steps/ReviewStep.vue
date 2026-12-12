@@ -224,17 +224,17 @@ async function confirmPlan(): Promise<void> {
                 v-else
                 :eyebrow="stepEyebrow(7, 'Ülevaade', plan.meta)"
                 title="Vaata üle & saada"
-                lead="Kontrolli plaan üle. Salvesta see mustandina, et hiljem edasi teha, või esita tehnikatiimile. Salvestatud plaani saab ka PDF-ina alla laadida või jagatava lingina välja saata."
+                lead="Kontrolli plaan üle. Salvesta mustandina, et hiljem jätkata, või esita tehnikatiimile. Salvestatud plaani saab alla laadida PDF-ina või jagada lingiga."
             />
 
             <R10Notice v-if="archived" class="mb-6" data-test="archived-notice">
-                Selle tehnikaplaani etendus on toimunud ja plaan on
-                arhiveeritud, seega saad seda ainult lugeda.
+                Etendus on toimunud ja plaan arhiveeritud — seda saab ainult
+                lugeda.
             </R10Notice>
 
             <R10Notice v-else-if="readOnly" class="mb-6">
-                Avaliku lingiga jagatud tehnikaplaane saad ainult lugeda. Plaani
-                sisu muutmiseks palun logi sisse.
+                Avaliku lingiga avatud plaani saab ainult lugeda. Muutmiseks
+                logi sisse.
             </R10Notice>
 
             <!-- A technician's reminder that the plan is still waiting on
@@ -252,10 +252,9 @@ async function confirmPlan(): Promise<void> {
                             Tehnik ei ole seda plaani veel kinnitanud.
                         </div>
                         <div>
-                            Kui plaan on läbi vaadatud ja sobib, kinnita see —
-                            esineja saab selle kohta teate. Kinnitatud plaan on
-                            märge, et tehnikaplaanis ei ole suuri vastamata
-                            küsimusi, ja selle alusel saab etendust mängida.
+                            Kui plaan sobib, kinnita see — esineja saab teate.
+                            Kinnitus tähendab, et plaanis pole suuri lahtisi
+                            küsimusi ja selle järgi saab etendust mängida.
                         </div>
                     </div>
                     <R10Button
@@ -411,10 +410,9 @@ async function confirmPlan(): Promise<void> {
             </div>
             <div>
                 Keegi teine salvestas plaani pärast seda, kui sa selle avasid.
-                „Lae uuesti“ toob ette uusima versiooni — sinu salvestamata
+                „Lae uuesti“ toob uusima versiooni ja sinu salvestamata
                 muudatused lähevad kaotsi. „Kirjuta üle“ salvestab sinu
-                versiooni teise inimese muudatuste üle - tema muudatused lähevad
-                kaotsi.
+                versiooni ja kaotsi lähevad tema muudatused.
             </div>
             <div class="mt-3 flex flex-wrap gap-2.5">
                 <R10Button
@@ -477,8 +475,7 @@ async function confirmPlan(): Promise<void> {
             <div
                 class="bg-white px-4 pb-4 text-xs text-r10-grey-500 sm:px-[22px]"
             >
-                See on AI-genereeritud soovitus ja ei pruugi olla täpne. AI
-                soovitused ei ole kohustus plaani muuta.
+                AI soovitused võivad olla ebatäpsed ega kohusta plaani muutma.
             </div>
         </div>
 
@@ -521,8 +518,7 @@ async function confirmPlan(): Promise<void> {
                 </span>
             </div>
             <p class="mt-0 mb-3 max-w-[66ch] text-[13px] text-r10-grey-500">
-                See link avab tehnikaplaani täidetud kujul. Muudatused
-                salvestatakse üle.
+                Link näitab alati plaani viimast salvestatud versiooni.
             </p>
             <div class="flex flex-wrap items-center gap-2.5">
                 <input

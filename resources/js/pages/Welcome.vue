@@ -41,9 +41,8 @@ const isSignedIn = computed(() => page.props.auth.user !== null);
                     <p
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
                     >
-                        Kui sul on Ruutu10 laval etendus tulemas, ja soovid
-                        meile saata oma tehnikaplaani, siis saad siin täita
-                        tehnikaplaani vormi.
+                        Kui sul on tulemas etendus Ruutu10 laval, saada meile
+                        siit oma tehnikaplaan.
                     </p>
                     <p
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"

@@ -238,7 +238,7 @@ onMounted(loadPerformances);
         <StepHeader
             eyebrow="Samm 1 / 7 · Etendus"
             title="Vali etendus"
-            lead="Vali nimekirjast eelseisev etendus. Plaani täitmist saad alustada kas tühjalt lehelt või varasemalt saadetud plaani kopeerides."
+            lead="Vali nimekirjast eelseisev etendus."
         />
 
         <!-- The plan this one is being started from. Its content comes in once
@@ -272,14 +272,12 @@ onMounted(loadPerformances);
                             Kopeerin plaani sisu…
                         </template>
                         <template v-else-if="plan.basis.applied">
-                            Sisu on kopeeritud. Salvestades tekib valitud
-                            etendusele uus plaan — plaan, millest kopeerisid,
-                            jääb puutumata.
+                            Sisu on kopeeritud. Salvestamisel tekib valitud
+                            etendusele uus plaan; algne plaan jääb puutumata.
                         </template>
                         <template v-else>
-                            Vali etendus, millele tahad uut tehnikaplaani
-                            esitada — valitud vana plaani sisu kopeeritakse
-                            sinna.
+                            Vali etendus, millele uus plaan teha — vana plaani
+                            sisu kopeeritakse sinna.
                         </template>
                     </span>
                     <span

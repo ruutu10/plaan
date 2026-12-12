@@ -51,7 +51,7 @@ async function save(): Promise<void> {
     <R10FormDialog
         v-model:open="open"
         title="Lisa liige"
-        description="Lisa tiimi kasutaja e-posti järgi. Kui lisataval kasutajal kontot veel pole, luuakse see automaatselt ja talle saadetakse kiri sisselogimise kohta."
+        description="Lisa kasutaja e-posti järgi. Kui tal pole veel kontot, luuakse see ja talle saadetakse sisselogimislink."
         submit-label="Lisa liige"
         :processing="form.processing"
         test-id-prefix="add-member"

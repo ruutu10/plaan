@@ -30,8 +30,8 @@ const action = computed(() =>
         @deleted="emit('removed')"
     >
         <template #description>
-            Kas eemaldada {{ member?.name }} tiimist? Konto ise jääb alles ja ta
-            saab tiimi hiljem tagasi lisada.
+            Kas eemaldada {{ member?.name }} tiimist? Konto jääb alles ja teda
+            saab hiljem tiimi tagasi lisada.
         </template>
     </R10ConfirmDelete>
 </template>

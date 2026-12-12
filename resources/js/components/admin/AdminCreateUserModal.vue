@@ -41,7 +41,7 @@ async function save(): Promise<void> {
     <R10FormDialog
         v-model:open="open"
         title="Uus kasutaja"
-        description="Konto luuakse ainult e-posti aadressiga. E-post jääb kinnitamata, kuni kasutaja esimest korda sisselogimislingiga sisse logib."
+        description="Kontoks piisab e-posti aadressist. See jääb kinnitamata, kuni kasutaja esimest korda lingiga sisse logib."
         submit-label="Loo konto"
         :processing="form.processing"
         test-id-prefix="create-user"
@@ -53,7 +53,7 @@ async function save(): Promise<void> {
             label="E-post"
             type="email"
             required
-            placeholder="nimi@naide.ee"
+            placeholder="nimi@näide.ee"
             :error="form.errors.email"
             error-test-id="create-user-email-error"
         />
@@ -72,9 +72,8 @@ async function save(): Promise<void> {
                     Saada tervituskiri
                 </span>
                 <span class="text-[13px] text-r10-grey-500">
-                    Kiri sisaldab ühekordset sisselogimislinki, mis kehtib kolm
-                    päeva. Ilma selleta saab kasutaja sisselogimislingi ise
-                    küsida sisselogimislehelt.
+                    Kirjas on ühekordne link, mis kehtib kolm päeva. Ilma
+                    selleta saab kasutaja lingi ise küsida sisselogimislehelt.
                 </span>
             </span>
         </label>

@@ -23,9 +23,9 @@
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
         @if ($fromTechnicalTeam)
-            Tehnikatiim lisas Sinu tehnikaplaanile kommentaari. Vastata saad plaani lehel.
+            Tehnikatiim kommenteeris sinu tehnikaplaani.
         @else
-            Tehnikaplaanile lisati kommentaar. Vastata saad plaani lehel.
+            Tehnikaplaanile lisati kommentaar.
         @endif
     </p>
 

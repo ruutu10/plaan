@@ -28,7 +28,7 @@ const cardId = defineModel<string>({ required: true });
         <R10Input
             v-model="cardId"
             label="Planka kaardi ID"
-            hint="Planka kaardi number, mille pealt see kirje imporditi. Automaatne import täidab selle ise; käsitsi sisestatud kirjel võib välja tühjaks jätta."
+            hint="Kaart, millelt kirje imporditi. Import täidab selle ise; käsitsi lisatud kirjel võib jätta tühjaks."
             placeholder="Nt 1234567890123456789"
             data-test="planka-card-input"
             :disabled="disabled"

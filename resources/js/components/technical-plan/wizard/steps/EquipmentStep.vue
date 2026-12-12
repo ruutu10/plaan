@@ -108,9 +108,8 @@ const suggestOptions = [
                     Kas tehnik tohib kasutada suitsuefekte?
                 </div>
                 <p class="mt-0 mb-3 text-[13px] text-r10-grey-500">
-                    N.B! Improkeskuse ruumides suitsuefekte kasutada ei saa, see
-                    valik kehtib ainult etendustel, mis toimuvad väljaspool
-                    improkeskust.
+                    NB! Improkeskuses suitsuefekte kasutada ei saa — see valik
+                    kehtib ainult väljaspool toimuvatel etendustel.
                 </p>
                 <RadioPills
                     v-model="plan.equipment.smoke"

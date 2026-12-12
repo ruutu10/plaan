@@ -30,7 +30,7 @@ const keepDeleted = defineModel<boolean>({ required: true });
             <span
                 class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
             >
-                Kustuta, ja ära uuesti Plankast impordi
+                Kustuta ja ära Plankast uuesti impordi
             </span>
             <span class="text-xs text-r10-grey-500">
                 Linnukesega jääb kirje andmebaasi peidetuks ja järgmised Planka

@@ -94,7 +94,7 @@ const partsOverrun = computed(() => {
         <StepHeader
             :eyebrow="stepEyebrow(4, 'Stseenid', plan.meta)"
             title="Stseenid"
-            lead="Stseen on etenduse loogiline või tehniline osa, kus kasutatud heli- või valguslahendus muutub. Kirjelda siin kõik erinevad valgus- ja helilahendused, mida sinu etendus vajab."
+            lead="Stseen on etenduse osa, kus heli või valgus muutub. Kirjelda siin kõik valgus- ja helilahendused, mida etendus vajab."
         />
 
         <!-- The whole running order takes the drop, so letting go over a gap
@@ -235,10 +235,8 @@ const partsOverrun = computed(() => {
              longer than the evening leaves the closing part with nothing. Only
              the performer can settle which number is wrong. -->
         <R10Notice v-if="partsOverrun" class="mt-[18px]">
-            Etenduse osade ja vaheaegade pikkused täidavad kogu etenduse aja ({{
-                showMinutes
-            }}
-            min), nii et viimasele osale ei jää midagi. Kontrolli osade pikkusi.
+            Osad ja vaheajad täidavad juba kogu etenduse aja ({{ showMinutes }}
+            min) ja viimasele osale ei jää aega. Kontrolli pikkusi.
         </R10Notice>
 
         <IntermissionDialog v-model="editing" />

@@ -38,9 +38,9 @@ class AccountCreated extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Tere tulemast Plaan\'i')
+            ->subject('Tere tulemast Plaani')
             ->line('Plaan on Ruutu10 improteatri tehnikaplaneerimise süsteem, kus esinevad trupid kirjeldavad oma etenduste valgus- ja helivajadused. Tehnikatiim kogub need plaanid kokku ja juhib nende järgi õhtut.')
-            ->line("{$this->createdBy->name} lisas sind Plaan kasutajaks.")
+            ->line("{$this->createdBy->name} lisas sind Plaani kasutajaks.")
             ->action('Ava Plaan', $this->loginUrl);
     }
 }

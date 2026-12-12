@@ -19,7 +19,7 @@ async function save(): Promise<void> {
         emit('created', data);
         open.value = false;
 
-        toast.success('Tiim loodud. Sina oled selle omanik.');
+        toast.success('Tiim loodud.');
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.

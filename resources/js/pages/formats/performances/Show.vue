@@ -200,7 +200,7 @@ async function regeneratePlotSummary(): Promise<void> {
         );
 
         toast.success(
-            'Sisukokkuvõte tellitud. Uus kokkuvõte ilmub mõne minuti pärast, kui subtiitrid on olemas.',
+            'Sisukokkuvõte tellitud. See ilmub mõne minuti pärast, kui subtiitrid on olemas.',
         );
     } catch {
         toast.error('Sisukokkuvõtte tellimine ebaõnnestus. Proovi uuesti.');
@@ -554,9 +554,8 @@ async function regeneratePlotSummary(): Promise<void> {
                             </TooltipTrigger>
                             <TooltipContent class="max-w-xs">
                                 <p>
-                                    Etendusel pole Planka kaarti. Lisa kaardi ID
-                                    etenduse muutmise vaates, siis saab selle
-                                    Plankast uuesti importida.
+                                    Etendusel pole Planka kaarti. Importimiseks
+                                    lisa kaardi ID etenduse muutmise vaates.
                                 </p>
                             </TooltipContent>
                         </Tooltip>
@@ -590,7 +589,7 @@ async function regeneratePlotSummary(): Promise<void> {
         <!-- The page's own error above already says the load failed. -->
         <section v-if="!loadFailed" class="mt-9">
             <R10SectionHeader
-                title="Tehnilised plaanid"
+                title="Tehnikaplaanid"
                 lead="Selle etenduse jaoks esitatud plaanid."
                 class="mb-4"
             >
@@ -643,9 +642,8 @@ async function regeneratePlotSummary(): Promise<void> {
                             </TooltipTrigger>
                             <TooltipContent class="max-w-xs">
                                 <p>
-                                    Etendus on ülevaatamata. Muuda etenduse
-                                    olekuks „Tulevane“, siis saab sellele
-                                    tehnikaplaani lisada.
+                                    Etendus on ülevaatamata. Tehnikaplaani
+                                    lisamiseks muuda olekuks „Tulevane“.
                                 </p>
                             </TooltipContent>
                         </Tooltip>

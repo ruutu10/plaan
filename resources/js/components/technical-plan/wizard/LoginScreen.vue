@@ -38,14 +38,14 @@ function submit(): void {
             v-if="props.viewingPlan"
             eyebrow="Samm 0 · Plaani koostaja tuvastamine"
             title="Plaani muutmiseks logi sisse"
-            lead="Plaani vaatamiseks pole kontot vaja. Muutmiseks sisesta oma e-post - saadetud link toob su tagasi sellesama plaani juurde ja avab selle muutmiseks."
+            lead="Plaani vaatamiseks pole kontot vaja. Muutmiseks sisesta oma e-post — saadame lingi, mis toob su siia tagasi."
         />
 
         <StepHeader
             v-else
             eyebrow="Samm 0 · Plaani koostaja tuvastamine"
             title="Plaani koostaja"
-            lead="Tehnikaplaani esitamine algab esitaja tuvastamisest. Sisesta oma e-post - saadame sulle ühekordse lingi, millega plaani koostamist jätkata."
+            lead="Sisesta oma e-post — saadame ühekordse lingi, millega plaani koostamist jätkata."
         />
 
         <!-- Confirmation: the magic link has been e-mailed. -->
@@ -70,8 +70,8 @@ function submit(): void {
                         <span class="font-bold break-all text-r10-ink">{{
                             props.sentTo
                         }}</span
-                        >. Ava kiri ja vajuta lingil — suuname su siia tagasi ja
-                        logime sisse. Link kehtib 30 minutit.
+                        >. Ava kiri ja vajuta lingil — see logib su sisse ja
+                        toob siia tagasi. Link kehtib 30 minutit.
                     </p>
                 </div>
             </div>
@@ -93,7 +93,7 @@ function submit(): void {
                         v-model="email"
                         type="email"
                         required
-                        placeholder="ando@ruutu10.ee"
+                        placeholder="nimi@näide.ee"
                         autocomplete="email"
                         class="w-full rounded-lg border-2 border-r10-grey-200 bg-white px-4 py-3 font-r10-body text-[15px] text-r10-ink outline-none focus:border-r10-orange"
                     />
@@ -123,8 +123,7 @@ function submit(): void {
                 class="mt-3.5 flex items-center gap-2 text-[13px] leading-relaxed text-r10-grey-500"
             >
                 <Diamond :size="7" />
-                Kui sa pole varem tehnikaplaani esitanud, registreerime sinu
-                emaili uue kasutajana.
+                Kui sul pole veel kontot, loome selle automaatselt.
             </p>
         </form>
 

@@ -15,11 +15,10 @@
         Tere{{ ! empty($name) ? ', '.$name : '' }}!
     </p>
     <p style="margin:0 0 12px 0; font-size:16px; line-height:1.6; color:#3d4557;">
-        Plaan on Ruutu10 improteatri tehnikaplaneerimise süsteem, kus esinevad trupid annavad tehnikatiimile üle oma etenduse valgus- ja helivajadused. Said selle kirja, sest küsisid tehnikaplaani keskkonda sisselogimiseks lingi.
+        Said selle kirja, sest küsisid linki Ruutu10 tehnikaplaanide keskkonda Plaan sisselogimiseks.
     </p>
     <p style="margin:0 0 28px 0; font-size:16px; line-height:1.6; color:#3d4557;">
-        Sisselogimiseks vajuta alloleval nupul.
-        Seejärel saad jätkata tehnikaplaani esitamist.
+        Vajuta allolevat nuppu ja jätka tehnikaplaani koostamist.
     </p>
 
     {{-- Bulletproof CTA button --}}
@@ -36,7 +35,7 @@
     </table>
 
     <p style="margin:0 0 6px 0; font-size:13px; line-height:1.6; color:#6b7386;">
-        Link kehtib <strong style="color:#3d4557;">30 minutit</strong>. Peale tehnikaplaani esitamist jääd mõneks ajaks sisselogituks.
+        Link kehtib <strong style="color:#3d4557;">30 minutit</strong>. Pärast plaani esitamist jääd mõneks ajaks sisselogituks.
     </p>
     <p style="margin:0; font-size:13px; line-height:1.6; color:#6b7386;">
         Kui sa seda linki ei tellinud, võid selle kirja eirata.

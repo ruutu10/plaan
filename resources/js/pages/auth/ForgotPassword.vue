@@ -36,7 +36,7 @@ defineProps<{
                 label="E-post"
                 autocomplete="off"
                 autofocus
-                placeholder="trent@pancy.com"
+                placeholder="nimi@näide.ee"
                 :error="errors.email"
             />
 
