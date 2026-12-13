@@ -108,6 +108,8 @@ etendus hoiab ainult seda, mis võib erineda.
   veel üle vaadanud), `Tulevane` (tehnik on kinnitanud) või `Arhiveeritud`
   (õhtu on ära mängitud). Ülevaatamata etendused on tehnikaplaani vormile
   nähtamatud ja nende pärast ei taga kunagi puuduvat plaani - vt §7.3.
+  Ülevaatamata etendus, mille kuupäevast on möödas üle nädala, kustutatakse
+  automaatselt.
 
 **Tehnikaplaan** - mida trupp ühe etenduse jaoks puldilt vajab. Igal plaanil on
 püsiv jagamistunnus kujul `R10-2026-XXXXXXXXXXXX`.

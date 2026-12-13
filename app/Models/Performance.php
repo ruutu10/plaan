@@ -310,6 +310,22 @@ class Performance extends Model
     }
 
     /**
+     * Limit the query to the drafts whose night is already behind the given
+     * moment — the ones nobody vouched for in time, which the daily pruning run
+     * clears away. A night that has passed unreviewed was never going to be
+     * one a plan is filed under.
+     *
+     * @param  Builder<Performance>  $query
+     */
+    #[Scope]
+    protected function staleDraft(Builder $query, CarbonInterface $before): void
+    {
+        $query
+            ->where('status', PerformanceStatus::Draft)
+            ->where('date', '<', $before);
+    }
+
+    /**
      * Determine whether the user may manage the performances of the given format at
      * all — the question {@see editableBy()} asks, for a format that has none yet.
      */
