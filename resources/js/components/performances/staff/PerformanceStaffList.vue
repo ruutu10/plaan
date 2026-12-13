@@ -44,7 +44,7 @@ function confirmRemoval(member: PerformanceStaffMember): void {
             <span
                 class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
             >
-                Meeskond
+                {{ $t('performances.staff.title') }}
             </span>
             <R10Button
                 v-if="canManage"
@@ -54,13 +54,11 @@ function confirmRemoval(member: PerformanceStaffMember): void {
                 @click="addModalOpen = true"
             >
                 <Plus class="h-3.5 w-3.5" />
-                Lisa meeskonnaliige
+                {{ $t('performances.staff.addButton') }}
             </R10Button>
         </div>
         <span class="-mt-0.5 text-xs text-r10-grey-500">
-            Kes seda etendust teevad, laval ja lava taga. Planka kaardilt
-            imporditud meeskonda uuendab ainult uus import; käsitsi lisatud
-            inimesi import ei muuda.
+            {{ $t('performances.staff.lead') }}
         </span>
 
         <p
@@ -68,7 +66,7 @@ function confirmRemoval(member: PerformanceStaffMember): void {
             data-test="performance-staff-empty"
             class="rounded-lg border-2 border-r10-grey-200 bg-r10-grey-100 px-4 py-3 text-[13px] text-r10-grey-700"
         >
-            Selle etenduse meeskonda pole kedagi lisatud.
+            {{ $t('performances.staff.empty') }}
         </p>
 
         <ul
@@ -88,13 +86,21 @@ function confirmRemoval(member: PerformanceStaffMember): void {
                         class="text-[11px] text-r10-grey-500"
                         data-test="performance-staff-origin"
                     >
-                        {{ member.manuallyAdded ? 'Käsitsi' : 'Planka' }}
+                        {{
+                            member.manuallyAdded
+                                ? $t('performances.staff.origin.manual')
+                                : $t('performances.staff.origin.planka')
+                        }}
                     </span>
                     <button
                         v-if="member.manuallyAdded && canManage"
                         type="button"
                         class="rounded p-1 text-r10-grey-500 hover:bg-r10-grey-100 hover:text-r10-orange-700"
-                        :aria-label="`Eemalda ${member.name}`"
+                        :aria-label="
+                            $t('performances.staff.removeLabel', {
+                                name: member.name,
+                            })
+                        "
                         data-test="remove-staff-button"
                         @click="confirmRemoval(member)"
                     >

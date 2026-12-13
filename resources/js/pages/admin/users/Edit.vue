@@ -13,6 +13,7 @@ import StepHeader from '@/components/r10/StepHeader.vue';
 import { useResource } from '@/composables/useResource';
 import { useTrailingCrumb } from '@/composables/useTrailingCrumb';
 import { formatLocalTimestamp } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { edit, impersonate, index } from '@/routes/admin/users';
 import { show as userApi, update } from '@/routes/api/users';
 import {
@@ -49,7 +50,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Kasutajad',
+                title: t('nav.users'),
                 href: index(),
             },
         ],
@@ -57,7 +58,7 @@ defineOptions({
 });
 
 const nameTheTrail = useTrailingCrumb(
-    { title: 'Kasutajad', href: index() },
+    { title: t('nav.users'), href: index() },
     edit(props.userId),
 );
 
@@ -98,12 +99,12 @@ async function save(): Promise<void> {
 
         nameTheTrail(data.name);
 
-        toast.success('Kasutaja salvestatud.');
+        toast.success(t('admin.users.saved'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Salvestamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('common.toasts.saveFailed'));
         }
     }
 }
@@ -129,9 +130,11 @@ async function toggleRole(role: ManagedRole): Promise<void> {
 
         user.value = data;
 
-        toast.success(held ? 'Roll eemaldatud.' : 'Roll antud.');
+        toast.success(
+            held ? t('admin.users.roleRevoked') : t('admin.users.roleGranted'),
+        );
     } catch {
-        toast.error('Rolli muutmine ebaõnnestus. Proovi uuesti.');
+        toast.error(t('admin.teams.roleChangeFailed'));
     } finally {
         rolePending.value = null;
     }
@@ -139,20 +142,20 @@ async function toggleRole(role: ManagedRole): Promise<void> {
 </script>
 
 <template>
-    <Head :title="user?.name ?? 'Kasutaja'" />
+    <Head :title="user?.name ?? $t('admin.users.user')" />
 
     <R10Page>
         <StepHeader
-            eyebrow="Haldus"
-            :title="user?.name ?? 'Kasutaja'"
-            lead="Muuda konto andmeid ja seda, milliseid rolle see kannab."
+            :eyebrow="$t('admin.eyebrow')"
+            :title="user?.name ?? $t('admin.users.user')"
+            :lead="$t('admin.users.editLead')"
         />
 
         <p
             v-if="loadFailed"
             class="max-w-2xl rounded-xl border-2 border-r10-grey-200 bg-white p-5 text-[15px] text-r10-orange-700 md:p-7"
         >
-            Kasutaja laadimine ebaõnnestus. Proovi lehte värskendada.
+            {{ $t('admin.users.loadFailed') }}
         </p>
 
         <!-- Nothing has arrived yet: a stand-in the shape of the two fields. -->
@@ -177,20 +180,20 @@ async function toggleRole(role: ManagedRole): Promise<void> {
             >
                 <R10Input
                     v-model="form.name"
-                    label="Nimi"
+                    :label="$t('common.fields.name')"
                     required
-                    placeholder="Kasutaja nimi"
+                    :placeholder="$t('admin.users.namePlaceholder')"
                     :error="form.errors.name"
                     error-test-id="user-name-error"
                 />
 
                 <R10Input
                     v-model="form.email"
-                    label="E-post"
+                    :label="$t('common.fields.email')"
                     type="email"
                     required
-                    hint="Aadressi muutmine tühistab selle kinnituse — kasutaja peab uue aadressi uuesti kinnitama."
-                    placeholder="nimi@näide.ee"
+                    :hint="$t('admin.users.emailHint')"
+                    :placeholder="$t('common.fields.emailPlaceholder')"
                     :error="form.errors.email"
                     error-test-id="user-email-error"
                 />
@@ -201,7 +204,7 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                         :disabled="form.processing"
                         data-test="user-save-button"
                     >
-                        Salvesta
+                        {{ $t('common.actions.save') }}
                     </R10Button>
 
                     <R10BackLink :href="index()" />
@@ -217,7 +220,7 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                     <dt
                         class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                     >
-                        E-post
+                        {{ $t('common.fields.email') }}
                     </dt>
                     <dd class="mt-1.5">
                         <R10Pill
@@ -226,8 +229,8 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                         >
                             {{
                                 user.emailVerified
-                                    ? 'Kinnitatud'
-                                    : 'Kinnitamata'
+                                    ? $t('admin.users.verified')
+                                    : $t('admin.users.unverified')
                             }}
                         </R10Pill>
                     </dd>
@@ -236,7 +239,7 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                     <dt
                         class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                     >
-                        Liitus
+                        {{ $t('admin.users.joined') }}
                     </dt>
                     <dd class="mt-1.5 text-[15px] text-r10-ink">
                         {{ formatLocalTimestamp(user.createdAt) }}
@@ -246,7 +249,7 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                     <dt
                         class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                     >
-                        Registreerus
+                        {{ $t('admin.users.signupSource') }}
                     </dt>
                     <dd class="mt-1.5 text-[15px] text-r10-ink">
                         {{ user.signupSourceLabel }}
@@ -256,8 +259,8 @@ async function toggleRole(role: ManagedRole): Promise<void> {
 
             <section v-if="permissions.canImpersonate" class="mt-9 max-w-2xl">
                 <R10SectionHeader
-                    title="Kasutajana sisselogimine"
-                    lead="Näed ja teed kõike nii, nagu see kasutaja ise. Algus ja lõpp jäävad tegevuslogisse."
+                    :title="$t('admin.users.impersonate.title')"
+                    :lead="$t('admin.users.impersonate.lead')"
                     class="mb-4"
                 />
 
@@ -269,14 +272,14 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                     @click="() => router.flushAll()"
                 >
                     <VenetianMask class="h-3.5 w-3.5" />
-                    Logi sisse selle kasutajana
+                    {{ $t('admin.users.impersonate.button') }}
                 </Link>
             </section>
 
             <section class="mt-9 max-w-2xl">
                 <R10SectionHeader
-                    title="Rollid"
-                    lead="Roll annab õigused kogu majas. Oma konto rolle muuta ei saa — seda teeb teine tehnik."
+                    :title="$t('admin.users.roles.title')"
+                    :lead="$t('admin.users.roles.lead')"
                     class="mb-4"
                 />
 
@@ -324,11 +327,11 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                         >
                             <template v-if="heldRoles.has(role.name)">
                                 <X class="h-3.5 w-3.5" />
-                                Eemalda
+                                {{ $t('common.actions.remove') }}
                             </template>
                             <template v-else>
                                 <Plus class="h-3.5 w-3.5" />
-                                Anna roll
+                                {{ $t('admin.users.roles.grant') }}
                             </template>
                         </R10Button>
                     </li>
@@ -337,7 +340,7 @@ async function toggleRole(role: ManagedRole): Promise<void> {
                         v-if="roles.length === 0"
                         class="px-5 py-12 text-center text-[15px] text-r10-grey-500"
                     >
-                        Ühtegi rolli pole loodud.
+                        {{ $t('admin.users.roles.empty') }}
                     </li>
                 </ul>
             </section>

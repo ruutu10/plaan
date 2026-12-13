@@ -35,10 +35,10 @@ const teamOptions = computed(() =>
     <div class="flex flex-col gap-6">
         <R10Select
             v-model="teamId"
-            label="Tiim"
+            :label="$t('teams.edit.eyebrow')"
             required
-            hint="Tiim, kellele formaat kuulub."
-            placeholder="Vali tiim"
+            :hint="$t('formats.fields.teamHint')"
+            :placeholder="$t('formats.fields.teamPlaceholder')"
             :options="teamOptions"
             :error="errors.team_id"
             :disabled="disabled"
@@ -47,17 +47,17 @@ const teamOptions = computed(() =>
 
         <R10Input
             v-model="name"
-            label="Nimi"
+            :label="$t('common.fields.name')"
             required
-            placeholder="Formaadi nimi"
+            :placeholder="$t('formats.fields.namePlaceholder')"
             :error="errors.name"
             :disabled="disabled"
         />
 
         <R10Textarea
             v-model="description"
-            label="Kirjeldus"
-            hint="Kuidas formaat on üles ehitatud (mitte turundustekst), nt: Küsime publikult inspiratsiooni ja mängime pool tundi editideta monostseeni."
+            :label="$t('formats.fields.description')"
+            :hint="$t('formats.fields.descriptionHint')"
             :error="errors.description"
             :disabled="disabled"
         />
@@ -78,13 +78,10 @@ const teamOptions = computed(() =>
                     <span
                         class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                     >
-                        Tehnikaplaan on kohustuslik
+                        {{ $t('formats.fields.planMandatory') }}
                     </span>
                     <span class="text-xs text-r10-grey-500">
-                        Eemalda linnuke, kui formaat tehnikat ei vaja (nt
-                        õppelava või jämm). Siis ei saadeta puuduva plaani
-                        meeldetuletusi, kuid plaani saab soovi korral ikka
-                        esitada.
+                        {{ $t('formats.fields.planMandatoryHint') }}
                     </span>
                 </span>
             </label>

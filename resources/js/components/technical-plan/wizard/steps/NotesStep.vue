@@ -63,16 +63,18 @@ async function removeFile(index: number): Promise<void> {
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            :eyebrow="stepEyebrow(6, 'Lisainfo', plan.meta)"
-            title="Lisainfo & failid"
-            lead="Valikuline. Kõik muu vajalik info ja failid vabas vormis."
+            :eyebrow="
+                stepEyebrow(6, $t('technicalPlan.notes.eyebrow'), plan.meta)
+            "
+            :title="$t('technicalPlan.notes.title')"
+            :lead="$t('technicalPlan.notes.lead')"
         />
 
         <R10Textarea
             v-model="plan.extra.notes"
-            label="Märkused"
+            :label="$t('technicalPlan.notes.notes')"
             data-test="notes"
-            placeholder="Kirjuta siia kõik, mida tehnik peaks veel teadma…"
+            :placeholder="$t('technicalPlan.notes.placeholder')"
             min-height="150px"
         />
 
@@ -80,11 +82,15 @@ async function removeFile(index: number): Promise<void> {
             <div
                 class="mb-2.5 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
             >
-                Failid
+                {{ $t('technicalPlan.notes.files') }}
             </div>
             <R10Dropzone
-                label="Lohista failid siia või vali"
-                :hint="`Lubatud: ${extensionHint}`"
+                :label="$t('technicalPlan.notes.dropzone')"
+                :hint="
+                    $t('technicalPlan.files.allowed', {
+                        extensions: extensionHint,
+                    })
+                "
                 :accept="accept"
                 multiple
                 @files="onFiles"

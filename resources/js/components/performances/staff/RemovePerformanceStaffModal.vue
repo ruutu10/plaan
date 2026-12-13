@@ -32,16 +32,21 @@ const action = computed(() =>
 <template>
     <R10ConfirmDelete
         v-model:open="open"
-        title="Eemalda meeskonnast"
+        :title="$t('performances.staff.remove.title')"
         :action="action"
-        confirm-label="Eemalda"
-        success-toast="Meeskonnaliige eemaldatud."
-        error-toast="Eemaldamine ebaõnnestus. Proovi uuesti."
+        :confirm-label="$t('common.actions.remove')"
+        :success-toast="$t('performances.staff.remove.removed')"
+        :error-toast="$t('admin.removeMember.failed')"
         test-id-prefix="remove-staff"
         @deleted="emit('removed')"
     >
         <template #description>
-            Kas eemaldada {{ member?.name }} rollist „{{ member?.roleLabel }}“?
+            {{
+                $t('performances.staff.remove.confirm', {
+                    name: member?.name,
+                    role: member?.roleLabel,
+                })
+            }}
         </template>
     </R10ConfirmDelete>
 </template>

@@ -8,28 +8,28 @@ import PasskeyVerify from '@/components/account/passkeys/PasskeyVerify.vue';
 import PasswordInput from '@/components/common/PasswordInput.vue';
 import R10Button from '@/components/r10/R10Button.vue';
 import { Spinner } from '@/components/ui/spinner';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/password/confirm';
 
 defineOptions({
     layout: {
-        title: 'Kinnita parool',
-        description:
-            'See on rakenduse turvaline ala. Enne jätkamist kinnita oma parool.',
+        title: t('auth.confirmPassword.title'),
+        description: t('auth.confirmPassword.description'),
     },
 });
 </script>
 
 <template>
-    <Head title="Kinnita parool" />
+    <Head :title="$t('auth.confirmPassword.title')" />
 
     <PasskeyVerify
         :routes="{
             options: confirmOptions(),
             submit: confirmStore(),
         }"
-        label="Kinnita pääsuvõtmega"
-        loading-label="Kinnitan..."
-        separator="Või kinnita parooliga"
+        :label="$t('auth.confirmPassword.withPasskey')"
+        :loading-label="$t('auth.confirmPassword.confirming')"
+        :separator="$t('auth.confirmPassword.orPassword')"
     />
 
     <Form
@@ -41,7 +41,7 @@ defineOptions({
             <PasswordInput
                 id="password"
                 name="password"
-                label="Parool"
+                :label="$t('common.fields.password')"
                 required
                 autocomplete="current-password"
                 autofocus
@@ -57,7 +57,7 @@ defineOptions({
                     data-test="confirm-password-button"
                 >
                     <Spinner v-if="processing" />
-                    Kinnita parool
+                    {{ $t('auth.confirmPassword.title') }}
                 </R10Button>
             </div>
         </div>

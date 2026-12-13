@@ -42,11 +42,12 @@ onMounted(async () => {
     <Card class="w-full">
         <CardHeader>
             <CardTitle class="flex gap-3">
-                <LockKeyhole class="size-4" />2FA taastekoodid
+                <LockKeyhole class="size-4" />{{
+                    $t('account.recoveryCodes.title')
+                }}
             </CardTitle>
             <CardDescription>
-                Taastekoodid võimaldavad taastada ligipääsu, kui kaotad oma 2FA
-                seadme. Hoia neid turvalises paroolihaldusrakenduses.
+                {{ $t('account.recoveryCodes.description') }}
             </CardDescription>
         </CardHeader>
         <CardContent>
@@ -58,7 +59,11 @@ onMounted(async () => {
                         :is="isRecoveryCodesVisible ? EyeOff : Eye"
                         class="size-4"
                     />
-                    {{ isRecoveryCodesVisible ? 'Peida' : 'Näita' }} taastekoode
+                    {{
+                        isRecoveryCodesVisible
+                            ? $t('account.recoveryCodes.hide')
+                            : $t('account.recoveryCodes.show')
+                    }}
                 </R10Button>
 
                 <Form
@@ -74,7 +79,8 @@ onMounted(async () => {
                         type="submit"
                         :disabled="processing"
                     >
-                        <RefreshCw class="size-4" /> Genereeri koodid uuesti
+                        <RefreshCw class="size-4" />
+                        {{ $t('account.recoveryCodes.regenerate') }}
                     </R10Button>
                 </Form>
             </div>
@@ -109,11 +115,17 @@ onMounted(async () => {
                             {{ code }}
                         </div>
                     </div>
-                    <p class="text-xs text-muted-foreground select-none">
-                        Iga koodi saab kasutada ühe korra. Uute koodide
-                        saamiseks klõpsa ülal nupul
-                        <span class="font-bold">Genereeri koodid uuesti</span>.
-                    </p>
+                    <i18n-t
+                        keypath="account.recoveryCodes.usage"
+                        tag="p"
+                        class="text-xs text-muted-foreground select-none"
+                    >
+                        <template #button>
+                            <span class="font-bold">{{
+                                $t('account.recoveryCodes.regenerate')
+                            }}</span>
+                        </template>
+                    </i18n-t>
                 </div>
             </div>
         </CardContent>

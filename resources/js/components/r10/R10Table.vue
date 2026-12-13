@@ -7,6 +7,7 @@ import R10Input from '@/components/r10/R10Input.vue';
 import R10Select from '@/components/r10/R10Select.vue';
 import type { ListingColumn, ListingSort } from '@/composables/useListingTable';
 import { useListingTable } from '@/composables/useListingTable';
+import { t } from '@/lib/i18n';
 
 /**
  * The listing table every management screen uses, together with the four states
@@ -56,8 +57,8 @@ const props = withDefaults(
     {
         loadFailed: false,
         narrowable: true,
-        noMatchesText: 'Otsingule vastavaid ridu pole.',
-        searchPlaceholder: 'Otsi…',
+        noMatchesText: t('common.table.noMatches'),
+        searchPlaceholder: t('common.table.search'),
         skeletonRows: 3,
         skeletonWidths: () => ['w-48', 'w-16'],
     },
@@ -86,7 +87,7 @@ const totalCount = computed(() => props.rows?.length ?? 0);
 
 function filterSelectOptions(id: string): { value: string; label: string }[] {
     return [
-        { value: '', label: 'Kõik' },
+        { value: '', label: t('common.table.all') },
         ...listing
             .filterOptions(id)
             .map((option) => ({ value: option, label: option })),
@@ -234,7 +235,11 @@ const justifyClass = {
                                 v-if="column.filterBy"
                                 :model-value="listing.filterChoice(column.id)"
                                 :options="filterSelectOptions(column.id)"
-                                :aria-label="`Filtreeri: ${column.label}`"
+                                :aria-label="
+                                    $t('common.table.filterBy', {
+                                        column: column.label,
+                                    })
+                                "
                                 class="px-2.5! py-1.5! text-[13px]!"
                                 :data-test="`listing-filter-${column.id}`"
                                 @update:model-value="
@@ -335,7 +340,7 @@ const justifyClass = {
                                 data-test="listing-clear-filters"
                                 @click="listing.clearNarrowing()"
                             >
-                                Tühjenda otsing ja filtrid
+                                {{ $t('common.table.clearFilters') }}
                             </R10Button>
                         </td>
                     </tr>

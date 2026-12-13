@@ -49,10 +49,10 @@ function change(value: boolean): void {
                     <DialogTitle
                         class="font-r10-display text-xl font-bold tracking-[0.02em] text-r10-ink uppercase"
                     >
-                        Kustuta tiim
+                        {{ $t('teams.delete.title') }}
                     </DialogTitle>
                     <DialogDescription class="text-[15px] text-r10-grey-500">
-                        Kas kustutada tiim „{{ team.name }}“?
+                        {{ $t('teams.delete.confirm', { team: team.name }) }}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -63,17 +63,15 @@ function change(value: boolean): void {
                         class="mt-0.5 h-5 w-5 shrink-0 text-r10-orange-700"
                     />
                     <span>
-                        Liikmed kaotavad tiimile ligipääsu ja viiakse üle mõnda
-                        teise oma tiimi, kui neil see on. Seda ei saa tagasi
-                        võtta.
+                        {{ $t('teams.delete.warning') }}
                     </span>
                 </p>
 
                 <R10Input
                     v-model="confirmationName"
                     name="name"
-                    :label="`Kinnituseks kirjuta „${team.name}“`"
-                    placeholder="Tiimi nimi"
+                    :label="$t('teams.delete.typeName', { team: team.name })"
+                    :placeholder="$t('teams.fields.name')"
                     autocomplete="off"
                     data-test="delete-team-name"
                     :error="errors.name"
@@ -81,7 +79,7 @@ function change(value: boolean): void {
 
                 <div class="flex items-center justify-end gap-3">
                     <R10Button variant="outline" @click="change(false)">
-                        Loobu
+                        {{ $t('common.actions.cancel') }}
                     </R10Button>
 
                     <R10Button
@@ -90,7 +88,7 @@ function change(value: boolean): void {
                         data-test="delete-team-confirm"
                         :disabled="!canDelete || processing"
                     >
-                        Kustuta tiim
+                        {{ $t('teams.delete.title') }}
                     </R10Button>
                 </div>
             </Form>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { t } from '@/lib/i18n';
 import { STEP_LABELS } from '@/lib/technical-plan/plan';
 import UnsavedChangesNotice from './UnsavedChangesNotice.vue';
 
@@ -52,7 +53,7 @@ const emit = defineEmits<{
     reuse: [];
 }>();
 
-const LOGIN_LABEL = 'Plaani koostaja';
+const LOGIN_LABEL = t('technicalPlan.wizard.login.title');
 
 // The login step sits at position 0; the wizard steps follow at 1…N.
 const TOTAL_POSITIONS = STEP_LABELS.length + 1;
@@ -155,11 +156,11 @@ const activeLabel = computed(
 const resetClass =
     'cursor-pointer border-none bg-transparent py-1.5 font-r10-body text-xs font-bold tracking-[0.06em] text-r10-grey-500 uppercase underline disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50';
 
-const REUSE_LABEL = 'Kasuta põhjana uues plaanis';
+const REUSE_LABEL = t('technicalPlan.wizard.stepper.reuse');
 
 const reuseTitle = computed(() =>
     props.reuseDisabled
-        ? 'Salvesta enne muudatused — uus plaan alustab salvestatud plaanist.'
+        ? t('technicalPlan.wizard.stepper.reuseDisabled')
         : undefined,
 );
 
@@ -192,7 +193,11 @@ function onNodeClick(node: StepNode): void {
             <div
                 class="mt-2 text-xs font-bold tracking-[0.1em] text-r10-grey-500 uppercase"
             >
-                {{ progress }}% täidetud
+                {{
+                    $t('technicalPlan.wizard.stepper.progress', {
+                        percent: progress,
+                    })
+                }}
             </div>
         </div>
 
@@ -259,7 +264,7 @@ function onNodeClick(node: StepNode): void {
                         :class="[resetClass, 'px-0']"
                         @click="emit('reset')"
                     >
-                        Alusta otsast
+                        {{ $t('technicalPlan.wizard.stepper.reset') }}
                     </button>
                 </div>
             </div>
@@ -345,7 +350,7 @@ function onNodeClick(node: StepNode): void {
             ]"
             @click="emit('reset')"
         >
-            Alusta otsast
+            {{ $t('technicalPlan.wizard.stepper.reset') }}
         </button>
 
         <!-- Wrapped, because the notice's own `flex` would fight a `hidden`

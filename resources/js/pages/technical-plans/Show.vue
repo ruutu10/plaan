@@ -11,6 +11,7 @@ import R10Select from '@/components/r10/R10Select.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import ChangePlanPerformanceModal from '@/components/technical-plan/ChangePlanPerformanceModal.vue';
 import { formatLocalDate } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { statusTone, techniciansLine } from '@/lib/technical-plan/presentPlan';
 import { index, show, updateStatus } from '@/routes/technical-plans';
 import type {
@@ -41,11 +42,11 @@ defineOptions({
     layout: (props: { plan: AdminPlanRow }) => ({
         breadcrumbs: [
             {
-                title: 'Tehnikaplaanid',
+                title: t('technicalPlan.index.title'),
                 href: index(),
             },
             {
-                title: props.plan.formatName ?? 'Nimeta plaan',
+                title: props.plan.formatName ?? t('technicalPlan.untitled'),
                 href: show(props.plan.token),
             },
         ],
@@ -94,13 +95,13 @@ function confirmStatus(): void {
 </script>
 
 <template>
-    <Head :title="plan.formatName ?? 'Nimeta plaan'" />
+    <Head :title="plan.formatName ?? $t('technicalPlan.untitled')" />
 
     <R10Page>
         <StepHeader
-            eyebrow="Tehnika"
-            :title="plan.formatName ?? 'Nimeta plaan'"
-            lead="Tehnikaplaani andmed."
+            :eyebrow="$t('technicalPlan.index.eyebrow')"
+            :title="plan.formatName ?? $t('technicalPlan.untitled')"
+            :lead="$t('technicalPlan.details.lead')"
         />
 
         <!-- The plan itself opens in its own tab, so the details page stays
@@ -113,7 +114,7 @@ function confirmStatus(): void {
             data-test="technical-plan-open"
             class="mb-8"
         >
-            Vaata plaani
+            {{ $t('technicalPlan.details.open') }}
             <ExternalLink class="h-4 w-4" />
         </R10Button>
 
@@ -122,7 +123,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Etendus
+                    {{ $t('performances.performance') }}
                 </dt>
                 <dd
                     class="mt-1 flex flex-wrap items-baseline gap-x-3 text-r10-ink"
@@ -140,7 +141,7 @@ function confirmStatus(): void {
                         data-test="technical-plan-performance-edit"
                         @click="changingPerformance = true"
                     >
-                        Muuda
+                        {{ $t('common.actions.edit') }}
                     </button>
                 </dd>
             </div>
@@ -149,7 +150,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Tiim
+                    {{ $t('technicalPlan.details.team') }}
                 </dt>
                 <dd class="mt-1 text-r10-ink">{{ plan.teamName ?? '—' }}</dd>
             </div>
@@ -158,7 +159,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Etenduse kuupäev
+                    {{ $t('technicalPlan.details.date') }}
                 </dt>
                 <dd class="mt-1 text-r10-ink">
                     {{ formatLocalDate(plan.performanceStartsAt) }}
@@ -169,7 +170,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Asukoht
+                    {{ $t('performances.fields.location') }}
                 </dt>
                 <dd
                     class="mt-1 text-r10-ink"
@@ -183,7 +184,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Tehnik
+                    {{ $t('technicalPlan.details.technician') }}
                 </dt>
                 <dd
                     class="mt-1 text-r10-ink"
@@ -197,7 +198,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Esitaja
+                    {{ $t('technicalPlan.table.columns.submittedBy') }}
                 </dt>
                 <dd class="mt-1 text-r10-ink">
                     {{ plan.submittedBy ?? '—' }}
@@ -214,7 +215,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Esitatud
+                    {{ $t('technicalPlan.status.submitted') }}
                 </dt>
                 <dd class="mt-1 text-r10-ink">
                     {{ formatLocalDate(plan.submittedAt) }}
@@ -225,7 +226,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Versioon
+                    {{ $t('technicalPlan.table.columns.revision') }}
                 </dt>
                 <dd
                     class="mt-1 text-r10-ink"
@@ -239,7 +240,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Tehniku kinnitus
+                    {{ $t('technicalPlan.details.approval') }}
                 </dt>
                 <dd
                     class="mt-1 text-r10-ink"
@@ -248,7 +249,7 @@ function confirmStatus(): void {
                     {{
                         plan.approvedAt
                             ? formatLocalDate(plan.approvedAt)
-                            : 'Pole veel kinnitatud'
+                            : $t('technicalPlan.table.notApproved')
                     }}
                 </dd>
             </div>
@@ -257,7 +258,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Põhineb plaanil
+                    {{ $t('technicalPlan.details.copiedFrom') }}
                 </dt>
                 <dd
                     class="mt-1 text-r10-ink"
@@ -278,7 +279,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Salvestus
+                    {{ $t('performances.fields.recording') }}
                 </dt>
                 <dd class="mt-1 text-r10-ink">
                     <RecordingDownloadLinkButton
@@ -292,7 +293,7 @@ function confirmStatus(): void {
                 <dt
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
-                    Staatus
+                    {{ $t('technicalPlan.table.columns.status') }}
                 </dt>
                 <dd class="mt-1">
                     <div
@@ -311,7 +312,7 @@ function confirmStatus(): void {
                             data-test="technical-plan-status-confirm"
                             @click="confirmStatus"
                         >
-                            Määra staatus
+                            {{ $t('technicalPlan.details.setStatus') }}
                         </R10Button>
                     </div>
                     <R10Pill v-else :tone="statusTone(plan.status)" size="md">

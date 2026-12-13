@@ -3,6 +3,7 @@ import { Sparkles, UserPen } from '@lucide/vue';
 import { computed } from 'vue';
 import R10Pill from '@/components/r10/R10Pill.vue';
 import { formatLocalTimestamp } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import type { CreatedBy } from '@/types';
 
 /**
@@ -28,7 +29,9 @@ const props = defineProps<{
 const wasImported = computed(() => props.createdBy === 'planka-import');
 
 const originLabel = computed(() =>
-    wasImported.value ? 'Planka import' : 'Käsitsi lisatud',
+    wasImported.value
+        ? t('plankaImport.origin.imported')
+        : t('plankaImport.origin.manual'),
 );
 </script>
 
@@ -37,11 +40,10 @@ const originLabel = computed(() =>
         <span
             class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
         >
-            Kirje päritolu
+            {{ $t('plankaImport.origin.title') }}
         </span>
         <span class="-mt-0.5 text-xs text-r10-grey-500">
-            Kes kirje lõi. Imporditud kirje andmed on loetud Planka kaardilt,
-            mitte käsitsi sisestatud.
+            {{ $t('plankaImport.origin.lead') }}
         </span>
 
         <div
@@ -60,7 +62,7 @@ const originLabel = computed(() =>
             </R10Pill>
 
             <span class="text-[13px] text-r10-grey-700">
-                Loodud
+                {{ $t('plankaImport.origin.createdAt') }}
                 <span
                     class="font-medium text-r10-ink tabular-nums"
                     data-test="record-created-at"
@@ -70,7 +72,7 @@ const originLabel = computed(() =>
             </span>
 
             <span v-if="importedAt" class="text-[13px] text-r10-grey-700">
-                Viimati imporditud
+                {{ $t('plankaImport.origin.importedAt') }}
                 <span
                     class="font-medium text-r10-ink tabular-nums"
                     data-test="record-imported-at"

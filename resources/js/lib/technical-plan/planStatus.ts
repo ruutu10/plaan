@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type { Plan } from '@/types/technicalPlan';
 
 /**
@@ -17,10 +18,14 @@ export function isDelivered(status: string): boolean {
  */
 export function primaryActionLabel(status: string, busy: boolean): string {
     if (isDelivered(status)) {
-        return busy ? 'Salvestan…' : 'Salvesta muudatused';
+        return busy
+            ? t('technicalPlan.review.saving')
+            : t('technicalPlan.review.saveChanges');
     }
 
-    return busy ? 'Esitan…' : 'Esita plaan';
+    return busy
+        ? t('technicalPlan.review.submitting')
+        : t('technicalPlan.review.submit');
 }
 
 /**

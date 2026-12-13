@@ -5,6 +5,7 @@ import { toast } from 'vue-sonner';
 import R10ChoiceRow from '@/components/r10/R10ChoiceRow.vue';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
 import R10Pill from '@/components/r10/R10Pill.vue';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/api/formats/performances/reminders';
 import type { PerformanceReminderRecipient } from '@/types';
 
@@ -67,14 +68,14 @@ async function send(): Promise<void> {
 
         toast.success(
             sent === 1
-                ? 'Meeldetuletus saadetud.'
-                : `Meeldetuletus saadetud (${sent}).`,
+                ? t('performances.reminder.sentOne')
+                : t('performances.reminder.sentMany', { count: sent }),
         );
     } catch {
         // A refused send leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Meeldetuletuse saatmine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('performances.reminder.failed'));
         }
     }
 }
@@ -83,9 +84,9 @@ async function send(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Saada meeldetuletus"
-        description="Vali, kellele saata meeldetuletus puuduva tehnikaplaani kohta. Ette on märgitud selle etenduse esinejad. Igaüks saab eraldi kirja lingiga, mis logib ta sisse ja avab plaani."
-        submit-label="Saada"
+        :title="$t('performances.reminder.title')"
+        :description="$t('performances.reminder.description')"
+        :submit-label="$t('performances.reminder.submit')"
         :processing="form.processing"
         test-id-prefix="send-reminder"
         @opened="selectTheCast"
@@ -96,7 +97,7 @@ async function send(): Promise<void> {
                 <span
                     class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                 >
-                    Saajad
+                    {{ $t('performances.reminder.recipients') }}
                 </span>
 
                 <!--
@@ -112,7 +113,7 @@ async function send(): Promise<void> {
                         data-test="reminder-select-all"
                         @click="selectEverybody"
                     >
-                        Vali kõik
+                        {{ $t('performances.reminder.selectAll') }}
                     </button>
 
                     <button
@@ -122,7 +123,7 @@ async function send(): Promise<void> {
                         data-test="reminder-select-none"
                         @click="selectNobody"
                     >
-                        Tühista valik
+                        {{ $t('performances.reminder.selectNone') }}
                     </button>
                 </span>
             </div>

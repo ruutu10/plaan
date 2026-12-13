@@ -13,6 +13,7 @@ import R10Table from '@/components/r10/R10Table.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { statusTone } from '@/lib/technical-plan/presentPlan';
 import { show } from '@/routes/technical-plans';
 import type { AdminPlanRow } from '@/types/technicalPlan';
@@ -33,47 +34,47 @@ withDefaults(
 const columns: ListingColumn<AdminPlanRow>[] = [
     {
         id: 'format',
-        label: 'Etendus',
+        label: t('performances.performance'),
         sortBy: (plan) => plan.formatName,
         searchBy: (plan) => [plan.formatName, plan.performanceTitle],
         filterBy: (plan) => plan.formatName,
     },
     {
         id: 'team',
-        label: 'Tiim',
+        label: t('teams.edit.eyebrow'),
         sortBy: (plan) => plan.teamName,
         searchBy: (plan) => plan.teamName,
         filterBy: (plan) => plan.teamName,
     },
     {
         id: 'startsAt',
-        label: 'Kuupäev',
+        label: t('performances.fields.date'),
         sortBy: (plan) => instantSortValue(plan.performanceStartsAt),
     },
     {
         id: 'submittedBy',
-        label: 'Esitaja',
+        label: t('technicalPlan.table.columns.submittedBy'),
         sortBy: (plan) => plan.submittedBy,
         searchBy: (plan) => [plan.submittedBy, plan.submittedByEmail],
     },
     {
         id: 'technicians',
-        label: 'Tehnik',
+        label: t('admin.performances.columns.technician'),
         searchBy: (plan) => plan.technicians,
         filterBy: (plan) => plan.technicians,
     },
     {
         id: 'status',
-        label: 'Staatus',
+        label: t('technicalPlan.table.columns.status'),
         sortBy: (plan) => plan.statusLabel,
         filterBy: (plan) => plan.statusLabel,
     },
     {
         id: 'revision',
-        label: 'Versioon',
+        label: t('technicalPlan.table.columns.revision'),
         sortBy: (plan) => plan.revision,
     },
-    { label: 'Tegevused', align: 'right', srOnly: true },
+    { label: t('common.table.actions'), align: 'right', srOnly: true },
 ];
 </script>
 
@@ -85,9 +86,9 @@ const columns: ListingColumn<AdminPlanRow>[] = [
         :row-href="(plan) => show(plan.token).url"
         row-test-id="technical-plan-row"
         :empty-text="emptyText"
-        search-placeholder="Otsi etendust, tiimi, esitajat või tehnikut…"
-        no-matches-text="Otsingule vastavaid plaane pole."
-        error-text="Plaanide laadimine ebaõnnestus. Proovi lehte värskendada."
+        :search-placeholder="$t('technicalPlan.table.searchPlaceholder')"
+        :no-matches-text="$t('technicalPlan.table.noMatches')"
+        :error-text="$t('technicalPlan.table.error')"
     >
         <template v-if="$slots.toolbar" #toolbar>
             <slot name="toolbar" />
@@ -98,7 +99,7 @@ const columns: ListingColumn<AdminPlanRow>[] = [
                 <span
                     class="font-r10-display text-base font-semibold text-r10-ink"
                 >
-                    {{ plan.formatName ?? 'Nimeta plaan' }}
+                    {{ plan.formatName ?? $t('technicalPlan.untitled') }}
                 </span>
             </td>
             <td class="px-5 py-4 align-top text-r10-grey-500">
@@ -139,8 +140,10 @@ const columns: ListingColumn<AdminPlanRow>[] = [
                 >
                     {{
                         plan.approvedAt
-                            ? `Kinnitatud ${formatLocalDate(plan.approvedAt)}`
-                            : 'Pole veel kinnitatud'
+                            ? $t('technicalPlan.table.approvedAt', {
+                                  date: formatLocalDate(plan.approvedAt),
+                              })
+                            : $t('technicalPlan.table.notApproved')
                     }}
                 </span>
             </td>
@@ -162,7 +165,7 @@ const columns: ListingColumn<AdminPlanRow>[] = [
                         data-test="technical-plan-link"
                         class="px-4 py-2"
                     >
-                        Ava
+                        {{ $t('common.actions.open') }}
                         <ExternalLink class="h-3.5 w-3.5" />
                     </R10Button>
                 </div>

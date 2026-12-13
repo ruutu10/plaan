@@ -8,6 +8,7 @@ import ManageTwoFactor from '@/components/account/two-factor/ManageTwoFactor.vue
 import Heading from '@/components/common/Heading.vue';
 import PasswordInput from '@/components/common/PasswordInput.vue';
 import R10Button from '@/components/r10/R10Button.vue';
+import { t } from '@/lib/i18n';
 import { edit } from '@/routes/security';
 
 type Props = {
@@ -21,7 +22,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Turvalisuse seaded',
+                title: t('settings.security.pageTitle'),
                 href: edit(),
             },
         ],
@@ -30,15 +31,15 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Turvalisuse seaded" />
+    <Head :title="$t('settings.security.pageTitle')" />
 
-    <h1 class="sr-only">Turvalisuse seaded</h1>
+    <h1 class="sr-only">{{ $t('settings.security.pageTitle') }}</h1>
 
     <div class="space-y-6">
         <Heading
             variant="small"
-            title="Muuda parooli"
-            description="Turvalisuse huvides kasuta pikka ja juhuslikku parooli"
+            :title="$t('settings.security.title')"
+            :description="$t('settings.security.description')"
         />
 
         <Form
@@ -58,18 +59,18 @@ defineOptions({
             <PasswordInput
                 id="current_password"
                 name="current_password"
-                label="Praegune parool"
+                :label="$t('settings.security.currentPassword')"
                 autocomplete="current-password"
-                placeholder="Praegune parool"
+                :placeholder="$t('settings.security.currentPassword')"
                 :error="errors.current_password"
             />
 
             <PasswordInput
                 id="password"
                 name="password"
-                label="Uus parool"
+                :label="$t('settings.security.newPassword')"
                 autocomplete="new-password"
-                placeholder="Uus parool"
+                :placeholder="$t('settings.security.newPassword')"
                 :passwordrules="props.passwordRules"
                 :error="errors.password"
             />
@@ -77,9 +78,9 @@ defineOptions({
             <PasswordInput
                 id="password_confirmation"
                 name="password_confirmation"
-                label="Kinnita parool"
+                :label="$t('common.fields.passwordConfirmation')"
                 autocomplete="new-password"
-                placeholder="Kinnita parool"
+                :placeholder="$t('common.fields.passwordConfirmation')"
                 :passwordrules="props.passwordRules"
                 :error="errors.password_confirmation"
             />
@@ -90,7 +91,7 @@ defineOptions({
                     :disabled="processing"
                     data-test="update-password-button"
                 >
-                    Salvesta
+                    {{ $t('common.actions.save') }}
                 </R10Button>
             </div>
         </Form>

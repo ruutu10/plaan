@@ -24,7 +24,7 @@ const emit = defineEmits<{ choose: [token: string | null] }>();
         <span
             class="mb-2 block font-r10-body text-[11px] font-bold tracking-[0.12em] text-r10-grey-700 uppercase"
         >
-            Millest alustada?
+            {{ $t('technicalPlan.wizard.priorPlan.title') }}
         </span>
         <div class="flex max-h-72 flex-col gap-1 overflow-y-auto">
             <button
@@ -47,7 +47,7 @@ const emit = defineEmits<{ choose: [token: string | null] }>();
                     />
                 </span>
                 <span class="text-sm font-semibold text-r10-ink">
-                    Alusta tühjalt lehelt
+                    {{ $t('technicalPlan.wizard.priorPlan.blank') }}
                 </span>
             </button>
 
@@ -74,14 +74,18 @@ const emit = defineEmits<{ choose: [token: string | null] }>();
                 </span>
                 <span class="min-w-0 flex-1">
                     <span class="block text-sm text-r10-ink">
-                        Kopeeri varem esitatud plaan
+                        {{ $t('technicalPlan.wizard.priorPlan.copy') }}
                         <span class="font-semibold">· {{ prior.label }}</span>
                     </span>
                     <span
                         v-if="prior.author"
                         class="block text-[12px] text-r10-grey-500"
                     >
-                        Koostas {{ prior.author }}
+                        {{
+                            $t('technicalPlan.wizard.priorPlan.author', {
+                                name: prior.author,
+                            })
+                        }}
                     </span>
                 </span>
             </button>

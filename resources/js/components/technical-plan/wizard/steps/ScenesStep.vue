@@ -92,9 +92,11 @@ const partsOverrun = computed(() => {
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            :eyebrow="stepEyebrow(4, 'Stseenid', plan.meta)"
-            title="Stseenid"
-            lead="Stseen on etenduse osa, kus heli või valgus muutub. Kirjelda siin kõik valgus- ja helilahendused, mida etendus vajab."
+            :eyebrow="
+                stepEyebrow(4, $t('technicalPlan.scenes.title'), plan.meta)
+            "
+            :title="$t('technicalPlan.scenes.title')"
+            :lead="$t('technicalPlan.scenes.lead')"
         />
 
         <!-- The whole running order takes the drop, so letting go over a gap
@@ -184,17 +186,25 @@ const partsOverrun = computed(() => {
                         />
                         <button
                             type="button"
-                            title="Muuda vaheaja pikkust"
+                            :title="$t('technicalPlan.scenes.editIntermission')"
                             class="flex shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-dashed border-r10-orange bg-white px-5 py-2 font-r10-body text-sm font-bold tracking-[0.06em] text-r10-navy uppercase transition hover:border-r10-orange-700 hover:text-r10-orange"
                             @click="editing = block.scene"
                         >
                             <Diamond :size="10" />
-                            Vaheaeg · {{ block.minutes }} min
+                            {{
+                                $t('technicalPlan.scenes.intermission', {
+                                    minutes: block.minutes,
+                                })
+                            }}
                         </button>
                         <button
                             type="button"
-                            title="Kustuta vaheaeg"
-                            aria-label="Kustuta vaheaeg"
+                            :title="
+                                $t('technicalPlan.scenes.deleteIntermission')
+                            "
+                            :aria-label="
+                                $t('technicalPlan.scenes.deleteIntermission')
+                            "
                             class="flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-r10-grey-200 bg-white p-1.5 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                             @click="removeIntermission(block.scene)"
                         >
@@ -220,14 +230,16 @@ const partsOverrun = computed(() => {
                 data-test="add-scene"
                 @click="addScene"
             >
-                <span class="text-lg leading-none">+</span> Lisa stseen
+                <span class="text-lg leading-none">+</span>
+                {{ $t('technicalPlan.scenes.addScene') }}
             </button>
             <button
                 type="button"
                 class="inline-flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-dashed border-r10-navy-300 bg-white px-[22px] py-2.5 font-r10-body text-[13px] font-bold tracking-[0.04em] text-r10-navy uppercase transition hover:border-r10-orange hover:text-r10-orange"
                 @click="addIntermission"
             >
-                <span class="text-lg leading-none">+</span> Lisa vaheaeg
+                <span class="text-lg leading-none">+</span>
+                {{ $t('technicalPlan.scenes.addIntermission') }}
             </button>
         </div>
 
@@ -235,8 +247,11 @@ const partsOverrun = computed(() => {
              longer than the evening leaves the closing part with nothing. Only
              the performer can settle which number is wrong. -->
         <R10Notice v-if="partsOverrun" class="mt-[18px]">
-            Osad ja vaheajad täidavad juba kogu etenduse aja ({{ showMinutes }}
-            min) ja viimasele osale ei jää aega. Kontrolli pikkusi.
+            {{
+                $t('technicalPlan.scenes.partsOverrun', {
+                    minutes: showMinutes,
+                })
+            }}
         </R10Notice>
 
         <IntermissionDialog v-model="editing" />

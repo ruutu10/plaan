@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type {
     PlanDocumentScene,
     PlanDocumentSound,
@@ -55,9 +56,21 @@ export function printBlocks(scenes: PlanDocumentScene[]): PlanPrintBlock[] {
             kind: 'scene',
             title: `${scene.num}. ${scene.name}`,
             details: [
-                { label: 'Kirjeldus', sounds: [], text: scene.notes },
-                { label: 'Valgus', sounds: [], text: scene.light },
-                { label: 'Heli', sounds: scene.sounds, text: scene.soundText },
+                {
+                    label: t('technicalPlan.document.columns.notes'),
+                    sounds: [],
+                    text: scene.notes,
+                },
+                {
+                    label: t('technicalPlan.document.columns.light'),
+                    sounds: [],
+                    text: scene.light,
+                },
+                {
+                    label: t('technicalPlan.document.columns.sound'),
+                    sounds: scene.sounds,
+                    text: scene.soundText,
+                },
             ],
         });
     }

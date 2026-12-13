@@ -18,6 +18,7 @@ import PlanComments from '@/components/technical-plan/document/PlanComments.vue'
 import PlanDocument from '@/components/technical-plan/document/PlanDocument.vue';
 import ScenePlayback from '@/components/technical-plan/scenes/ScenePlayback.vue';
 import { failureMessage, requestJson } from '@/lib/http';
+import { t } from '@/lib/i18n';
 import { stepEyebrow } from '@/lib/technical-plan/plan';
 import { usePlan } from '@/lib/technical-plan/planKey';
 import {
@@ -125,7 +126,7 @@ const submitLabel = computed(() =>
 );
 
 /** Why the PDF and the link are shut, said on the buttons themselves. */
-const unsavedHint = 'Salvesta enne muudatused';
+const unsavedHint = t('technicalPlan.review.unsavedHint');
 
 /** Whether there is a saved plan whose link can be handed out as it stands. */
 const linkAvailable = computed(
@@ -144,10 +145,12 @@ const showDraftButton = computed(() => canSaveDraft(plan));
 
 const draftLabel = computed(() => {
     if (props.savingDraft) {
-        return 'Salvestan…';
+        return t('technicalPlan.review.saving');
     }
 
-    return plan.token ? 'Uuenda mustandit' : 'Salvesta mustand';
+    return plan.token
+        ? t('technicalPlan.review.updateDraft')
+        : t('technicalPlan.review.saveDraft');
 });
 
 /** Whether either save is in flight, and so both buttons are shut. */
@@ -195,7 +198,7 @@ async function confirmPlan(): Promise<void> {
         confirmError.value = failureMessage(
             response.status,
             response.data,
-            'Plaani kinnitamine ebaõnnestus.',
+            t('technicalPlan.review.confirm.failed'),
         );
 
         return;
@@ -211,30 +214,34 @@ async function confirmPlan(): Promise<void> {
         <div class="r10-no-print">
             <StepHeader
                 v-if="readOnly"
-                eyebrow="Ülevaade"
-                title="Etenduse tehnikaplaan"
+                :eyebrow="$t('technicalPlan.wizard.steps.review')"
+                :title="$t('technicalPlan.review.readOnly.title')"
                 :lead="
                     archived
-                        ? 'See tehnikaplaan on arhiveeritud.'
-                        : 'See tehnikaplaan on jagatud avaliku lingi kaudu.'
+                        ? $t('technicalPlan.review.readOnly.archivedLead')
+                        : $t('technicalPlan.review.readOnly.sharedLead')
                 "
             />
 
             <StepHeader
                 v-else
-                :eyebrow="stepEyebrow(7, 'Ülevaade', plan.meta)"
-                title="Vaata üle & saada"
-                lead="Kontrolli plaan üle. Salvesta mustandina, et hiljem jätkata, või esita tehnikatiimile. Salvestatud plaani saab alla laadida PDF-ina või jagada lingiga."
+                :eyebrow="
+                    stepEyebrow(
+                        7,
+                        $t('technicalPlan.wizard.steps.review'),
+                        plan.meta,
+                    )
+                "
+                :title="$t('technicalPlan.review.title')"
+                :lead="$t('technicalPlan.review.lead')"
             />
 
             <R10Notice v-if="archived" class="mb-6" data-test="archived-notice">
-                Etendus on toimunud ja plaan arhiveeritud — seda saab ainult
-                lugeda.
+                {{ $t('technicalPlan.review.readOnly.archivedNotice') }}
             </R10Notice>
 
             <R10Notice v-else-if="readOnly" class="mb-6">
-                Avaliku lingiga avatud plaani saab ainult lugeda. Muutmiseks
-                logi sisse.
+                {{ $t('technicalPlan.review.readOnly.sharedNotice') }}
             </R10Notice>
 
             <!-- A technician's reminder that the plan is still waiting on
@@ -249,12 +256,10 @@ async function confirmPlan(): Promise<void> {
                 >
                     <div>
                         <div class="mb-0.5 font-r10-body text-sm font-bold">
-                            Tehnik ei ole seda plaani veel kinnitanud.
+                            {{ $t('technicalPlan.review.confirm.title') }}
                         </div>
                         <div>
-                            Kui plaan sobib, kinnita see — esineja saab teate.
-                            Kinnitus tähendab, et plaanis pole suuri lahtisi
-                            küsimusi ja selle järgi saab etendust mängida.
+                            {{ $t('technicalPlan.review.confirm.body') }}
                         </div>
                     </div>
                     <R10Button
@@ -265,7 +270,11 @@ async function confirmPlan(): Promise<void> {
                         data-test="confirm-plan"
                         @click="confirmPlan"
                     >
-                        {{ confirming ? 'Kinnitan…' : 'Kinnita plaan' }}
+                        {{
+                            confirming
+                                ? $t('technicalPlan.review.confirm.confirming')
+                                : $t('technicalPlan.review.confirm.action')
+                        }}
                         <CircleCheck class="h-4 w-4" aria-hidden="true" />
                     </R10Button>
                 </div>
@@ -281,7 +290,7 @@ async function confirmPlan(): Promise<void> {
                 data-test="confirmed-notice"
             >
                 <div class="font-r10-body text-sm font-bold text-white">
-                    Plaan on kinnitatud. Esineja saab selle kohta teate.
+                    {{ $t('technicalPlan.review.confirm.done') }}
                 </div>
             </R10Notice>
         </div>
@@ -292,8 +301,8 @@ async function confirmPlan(): Promise<void> {
                 <R10Button
                     variant="outline"
                     size="sm"
-                    title="Tehniku vaade"
-                    aria-label="Tehniku vaade"
+                    :title="$t('technicalPlan.playback.title')"
+                    :aria-label="$t('technicalPlan.playback.title')"
                     class="r10-no-print ml-auto"
                     @click="playbackOpen = true"
                 >
@@ -311,16 +320,14 @@ async function confirmPlan(): Promise<void> {
         >
             <div class="mb-0.5 font-r10-body text-sm font-bold">
                 <template v-if="justSavedDraft">
-                    Mustand on salvestatud, aga tehnikatiimile ei ole seda veel
-                    esitatud.
+                    {{ $t('technicalPlan.review.draft.justSaved') }}
                 </template>
                 <template v-else>
-                    See plaan on mustand — tehnikatiim ei ole seda veel saanud.
+                    {{ $t('technicalPlan.review.draft.isDraft') }}
                 </template>
             </div>
             <div>
-                Kui plaan on valmis, vajuta „Esita plaan“ — alles siis saab
-                tehnikatiim sellest teate.
+                {{ $t('technicalPlan.review.draft.body') }}
             </div>
         </R10Notice>
 
@@ -338,7 +345,7 @@ async function confirmPlan(): Promise<void> {
                 data-test="open-pdf"
                 @click="$emit('download')"
             >
-                Ava PDF
+                {{ $t('technicalPlan.review.openPdf') }}
                 <Download class="h-4 w-4" aria-hidden="true" />
             </R10Button>
             <template v-if="!readOnly">
@@ -350,7 +357,7 @@ async function confirmPlan(): Promise<void> {
                     data-test="share-link"
                     @click="$emit('create-link')"
                 >
-                    Jagatav link
+                    {{ $t('technicalPlan.review.shareLink') }}
                     <Link2 class="h-4 w-4" aria-hidden="true" />
                 </R10Button>
                 <R10Button
@@ -360,7 +367,7 @@ async function confirmPlan(): Promise<void> {
                     data-test="ai-review"
                     @click="$emit('ai-review')"
                 >
-                    AI ülevaatus
+                    {{ $t('technicalPlan.review.ai.action') }}
                     <Sparkles class="h-4 w-4" aria-hidden="true" />
                 </R10Button>
                 <R10Button
@@ -405,14 +412,14 @@ async function confirmPlan(): Promise<void> {
             data-test="stale-revision"
         >
             <div class="mb-0.5 font-r10-body text-sm font-bold">
-                Plaani on vahepeal muudetud — nüüd versioon
-                {{ staleRevision }}.
+                {{
+                    $t('technicalPlan.review.stale.title', {
+                        revision: staleRevision,
+                    })
+                }}
             </div>
             <div>
-                Keegi teine salvestas plaani pärast seda, kui sa selle avasid.
-                „Lae uuesti“ toob uusima versiooni ja sinu salvestamata
-                muudatused lähevad kaotsi. „Kirjuta üle“ salvestab sinu
-                versiooni ja kaotsi lähevad tema muudatused.
+                {{ $t('technicalPlan.review.stale.body') }}
             </div>
             <div class="mt-3 flex flex-wrap gap-2.5">
                 <R10Button
@@ -421,7 +428,7 @@ async function confirmPlan(): Promise<void> {
                     data-test="reload-latest"
                     @click="$emit('reload-latest')"
                 >
-                    Lae uuesti
+                    {{ $t('technicalPlan.review.stale.reload') }}
                 </R10Button>
                 <R10Button
                     variant="primary"
@@ -430,7 +437,7 @@ async function confirmPlan(): Promise<void> {
                     data-test="overwrite"
                     @click="$emit('overwrite')"
                 >
-                    Kirjuta üle
+                    {{ $t('technicalPlan.review.stale.overwrite') }}
                 </R10Button>
             </div>
         </R10Notice>
@@ -440,7 +447,7 @@ async function confirmPlan(): Promise<void> {
         </R10Notice>
 
         <R10Notice v-if="aiLoading" tone="busy" class="r10-no-print mt-4">
-            AI vaatab praegu plaani sisu üle, oota…
+            {{ $t('technicalPlan.review.ai.loading') }}
         </R10Notice>
 
         <R10Notice v-if="aiError" class="r10-no-print mt-4">
@@ -458,14 +465,14 @@ async function confirmPlan(): Promise<void> {
                 <span
                     class="font-r10-display text-sm font-semibold tracking-[0.04em] text-white uppercase"
                 >
-                    AI soovitused
+                    {{ $t('technicalPlan.review.ai.title') }}
                 </span>
                 <button
                     type="button"
                     class="ml-auto shrink-0 cursor-pointer rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-r10-body text-[11px] font-bold tracking-[0.06em] text-white uppercase"
                     @click="$emit('ai-review')"
                 >
-                    Kontrolli uuesti
+                    {{ $t('technicalPlan.review.ai.again') }}
                 </button>
             </div>
             <div
@@ -475,7 +482,7 @@ async function confirmPlan(): Promise<void> {
             <div
                 class="bg-white px-4 pb-4 text-xs text-r10-grey-500 sm:px-[22px]"
             >
-                AI soovitused võivad olla ebatäpsed ega kohusta plaani muutma.
+                {{ $t('technicalPlan.review.ai.disclaimer') }}
             </div>
         </div>
 
@@ -486,22 +493,27 @@ async function confirmPlan(): Promise<void> {
         >
             <div v-if="justUpdated">
                 <div class="mb-0.5 font-r10-body text-sm font-bold text-white">
-                    Esitatud plaan on uuendatud.
+                    {{ $t('technicalPlan.review.submitted.updatedTitle') }}
                 </div>
                 <div class="text-[13px] leading-normal text-r10-navy-200">
-                    Tehnikatiimile uut teadet ei saadetud — nad näevad plaani
-                    lingilt alati kõige värskemat versiooni.
+                    {{ $t('technicalPlan.review.submitted.updatedBody') }}
                 </div>
             </div>
             <div v-else>
                 <div class="mb-0.5 font-r10-body text-sm font-bold text-white">
-                    Plaan on esitatud tehnikatiimile.
+                    {{ $t('technicalPlan.review.submitted.title') }}
                 </div>
-                <div class="text-[13px] leading-normal text-r10-navy-200">
-                    Tehnikatiim saab plaanist teate ja võtab vajadusel ühendust.
-                    Staatus:
-                    <strong class="text-white">Esitatud</strong>.
-                </div>
+                <i18n-t
+                    keypath="technicalPlan.review.submitted.body"
+                    tag="div"
+                    class="text-[13px] leading-normal text-r10-navy-200"
+                >
+                    <template #status>
+                        <strong class="text-white">{{
+                            $t('technicalPlan.status.submitted')
+                        }}</strong>
+                    </template>
+                </i18n-t>
             </div>
         </R10Notice>
 
@@ -514,11 +526,11 @@ async function confirmPlan(): Promise<void> {
                 <span
                     class="font-r10-body text-xs font-semibold tracking-[0.12em] text-r10-ink uppercase"
                 >
-                    Avalik link
+                    {{ $t('technicalPlan.review.publicLink.title') }}
                 </span>
             </div>
             <p class="mt-0 mb-3 max-w-[66ch] text-[13px] text-r10-grey-500">
-                Link näitab alati plaani viimast salvestatud versiooni.
+                {{ $t('technicalPlan.review.publicLink.lead') }}
             </p>
             <div class="flex flex-wrap items-center gap-2.5">
                 <input
@@ -532,12 +544,12 @@ async function confirmPlan(): Promise<void> {
                     class="shrink-0 cursor-pointer rounded-full border-2 border-r10-navy bg-white px-[22px] py-2.5 font-r10-body text-[13px] font-bold tracking-[0.04em] text-r10-navy uppercase transition hover:bg-r10-navy hover:text-white"
                     @click="$emit('copy-link')"
                 >
-                    Kopeeri link
+                    {{ $t('technicalPlan.review.publicLink.copy') }}
                 </button>
                 <span
                     v-if="linkCopied"
                     class="text-[13px] font-bold text-r10-navy"
-                    >Kopeeritud!</span
+                    >{{ $t('technicalPlan.review.publicLink.copied') }}</span
                 >
             </div>
         </div>

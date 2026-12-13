@@ -31,8 +31,8 @@ onUnmounted(() => clearTwoFactorAuthData());
     <div v-if="canManageTwoFactor" class="space-y-6">
         <Heading
             variant="small"
-            title="Kaheastmeline autentimine"
-            description="Halda oma kaheastmelise autentimise seadeid"
+            :title="$t('account.twoFactor.title')"
+            :description="$t('account.twoFactor.description')"
         />
 
         <div
@@ -40,13 +40,14 @@ onUnmounted(() => clearTwoFactorAuthData());
             class="flex flex-col items-start justify-start space-y-4"
         >
             <p class="text-sm text-muted-foreground">
-                Kui 2FA on sees, küsitakse sisselogimisel ka turvakoodi sinu
-                telefoni autentimisrakendusest.
+                {{ $t('account.twoFactor.disabledIntro') }}
             </p>
 
             <div>
                 <R10Button v-if="hasSetupData" @click="showSetupModal = true">
-                    <ShieldCheck class="h-4 w-4" />Jätka seadistamist
+                    <ShieldCheck class="h-4 w-4" />{{
+                        $t('account.twoFactor.continueSetup')
+                    }}
                 </R10Button>
                 <Form
                     v-else
@@ -55,7 +56,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                     #default="{ processing }"
                 >
                     <R10Button type="submit" :disabled="processing">
-                        Luba 2FA
+                        {{ $t('account.twoFactor.enable') }}
                     </R10Button>
                 </Form>
             </div>
@@ -63,8 +64,7 @@ onUnmounted(() => clearTwoFactorAuthData());
 
         <div v-else class="flex flex-col items-start justify-start space-y-4">
             <p class="text-sm text-muted-foreground">
-                Sisselogimisel küsitakse sinult juhuslikku turvakoodi, mille
-                leiad oma telefoni TOTP-autentimisrakendusest.
+                {{ $t('account.twoFactor.enabledIntro') }}
             </p>
 
             <div class="relative inline">
@@ -74,7 +74,7 @@ onUnmounted(() => clearTwoFactorAuthData());
                         type="submit"
                         :disabled="processing"
                     >
-                        Keela 2FA
+                        {{ $t('account.twoFactor.disable') }}
                     </R10Button>
                 </Form>
             </div>

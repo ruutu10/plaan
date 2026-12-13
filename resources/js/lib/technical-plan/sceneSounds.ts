@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type { Plan, SceneSound, WizardConfig } from '@/types/technicalPlan';
 import { isReady } from './files';
 
@@ -5,12 +6,9 @@ import { isReady } from './files';
  * The one-click sound cues offered under the scene's description. Shared by the
  * scene card and the add-a-sound dialog, which write to the same field.
  */
-export const SOUND_PRESETS = [
-    'ruutu10 tunnus 3s',
-    'ruutu10 tunnus 15s',
-    'film noare (vabal valikul)',
-    'shakespeare (vabal valikul)',
-];
+export const SOUND_PRESETS = (
+    ['jingleShort', 'jingleLong', 'filmNoir', 'shakespeare'] as const
+).map((preset) => t(`technicalPlan.scene.soundPresets.${preset}`));
 
 /**
  * Whether a cue points at something real: a file that finished uploading, or a
@@ -123,11 +121,13 @@ export function soundLinkError(
     const value = url.trim();
 
     if (value === '') {
-        return 'Lisa helifaili link.';
+        return t('technicalPlan.soundLink.missing');
     }
 
     if (value.length > config.maxSoundUrlLength) {
-        return `Link on liiga pikk (max ${config.maxSoundUrlLength} märki).`;
+        return t('technicalPlan.soundLink.tooLong', {
+            max: config.maxSoundUrlLength,
+        });
     }
 
     let parsed: URL;
@@ -137,11 +137,11 @@ export function soundLinkError(
         // bare `example.com/lugu.mp3` is as unusable as a relative path.
         parsed = new URL(value);
     } catch {
-        return 'Link peab olema täielik aadress, nt https://example.com/muusika.mp3';
+        return t('technicalPlan.soundLink.notAbsolute');
     }
 
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        return 'Link peab algama http:// või https:// aadressiga.';
+        return t('technicalPlan.soundLink.badScheme');
     }
 
     return null;

@@ -1,0 +1,61 @@
+{
+    "actions": {
+        "back": "Tagasi",
+        "cancel": "Loobu",
+        "close": "Sulge",
+        "confirm": "Kinnita",
+        "continue": "Jätka",
+        "copy": "Kopeeri",
+        "delete": "Kustuta",
+        "deleting": "Kustutan…",
+        "download": "Laadi alla",
+        "edit": "Muuda",
+        "leave": "Lahku",
+        "open": "Ava",
+        "remove": "Eemalda",
+        "revoke": "Tühista",
+        "save": "Salvesta",
+        "view": "Vaata"
+    },
+    "fields": {
+        "name": "Nimi",
+        "fullNamePlaceholder": "Ees- ja perekonnanimi",
+        "email": "E-post",
+        "emailPlaceholder": "nimi{'@'}näide.ee",
+        "password": "Parool",
+        "passwordConfirmation": "Kinnita parool",
+        "role": "Roll"
+    },
+    "yes": "Jah",
+    "no": "Ei",
+    "minutes": "{minutes} min",
+    "toasts": {
+        "deleteFailed": "Kustutamine ebaõnnestus. Proovi uuesti.",
+        "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti."
+    },
+    "errors": {
+        "generic": "Midagi läks valesti.",
+        "connection": "Ühendus serveriga katkes. Kontrolli internetiühendust ja proovi uuesti.",
+        "sessionExpiredDraftKept": "Sessioon aegus. Laadi leht uuesti ja logi sisse — plaan on siin mustandina alles."
+    },
+    "combobox": {
+        "empty": "Midagi ei leitud.",
+        "open": "Ava valikud"
+    },
+    "files": {
+        "uploading": "Laen üles…"
+    },
+    "table": {
+        "actions": "Tegevused",
+        "all": "Kõik",
+        "search": "Otsi…",
+        "noMatches": "Otsingule vastavaid ridu pole.",
+        "clearFilters": "Tühjenda otsing ja filtrid",
+        "filterBy": "Filtreeri: {column}",
+        "reveal": "Näita {label} ({count})"
+    },
+    "password": {
+        "show": "Näita parooli",
+        "hide": "Peida parool"
+    }
+}

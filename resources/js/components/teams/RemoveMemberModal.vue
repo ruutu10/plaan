@@ -16,14 +16,17 @@ const action = computed(() =>
 <template>
     <R10ConfirmVisit
         v-model:open="open"
-        title="Eemalda liige"
-        confirm-label="Eemalda"
+        :title="$t('teams.removeMember.title')"
+        :confirm-label="$t('common.actions.remove')"
         :action="action"
         test-id="remove-member-confirm"
     >
         <template #description>
-            Kas eemaldada <strong>{{ member?.name }}</strong> tiimist? Konto
-            jääb alles ja teda saab hiljem tiimi tagasi lisada.
+            <i18n-t keypath="teams.removeMember.confirm" tag="span">
+                <template #name>
+                    <strong>{{ member?.name }}</strong>
+                </template>
+            </i18n-t>
         </template>
     </R10ConfirmVisit>
 </template>

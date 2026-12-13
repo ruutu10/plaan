@@ -28,33 +28,31 @@ const isSignedIn = computed(() => page.props.auth.user !== null);
                         <span
                             class="text-xs font-bold tracking-[0.1em] text-r10-grey-500 uppercase"
                         >
-                            Esinejatele
+                            {{ $t('welcome.performers.eyebrow') }}
                         </span>
                     </div>
 
                     <h1
                         class="font-r10-display text-3xl font-black tracking-[0.02em] text-r10-navy sm:text-4xl"
                     >
-                        Tehnikaplaani esitamine
+                        {{ $t('welcome.performers.title') }}
                     </h1>
 
                     <p
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
                     >
-                        Kui sul on tulemas etendus Ruutu10 laval, saada meile
-                        siit oma tehnikaplaan.
+                        {{ $t('welcome.performers.lead') }}
                     </p>
                     <p
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
                     >
-                        Nii teame juba ette, millist heli, valgust ja tehnikat
-                        sinu etendus vajab.
+                        {{ $t('welcome.performers.why') }}
                     </p>
 
                     <div class="mt-auto pt-8">
                         <Link :href="technicalPlan()">
                             <R10Button variant="primary" size="lg">
-                                Esita tehnikaplaan
+                                {{ $t('welcome.performers.action') }}
                             </R10Button>
                         </Link>
                     </div>
@@ -68,27 +66,27 @@ const isSignedIn = computed(() => page.props.auth.user !== null);
                         <span
                             class="text-xs font-bold tracking-[0.1em] text-r10-grey-500 uppercase"
                         >
-                            Tehnikutele
+                            {{ $t('welcome.technicians.eyebrow') }}
                         </span>
                     </div>
 
                     <h2
                         class="font-r10-display text-3xl font-black tracking-[0.02em] text-r10-navy sm:text-4xl"
                     >
-                        Saadetud tehnikaplaanide vaatamine
+                        {{ $t('welcome.technicians.title') }}
                     </h2>
 
                     <p
                         v-if="isSignedIn"
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
                     >
-                        Vaata esinejate saadetud tehnikaplaane.
+                        {{ $t('welcome.technicians.lead') }}
                     </p>
                     <p
                         v-else
                         class="mt-4 text-[15px] leading-relaxed text-r10-grey-700"
                     >
-                        Logi sisse, et näha esinejate saadetud tehnikaplaane.
+                        {{ $t('welcome.technicians.leadSignedOut') }}
                     </p>
 
                     <div class="mt-auto pt-8">
@@ -98,7 +96,7 @@ const isSignedIn = computed(() => page.props.auth.user !== null);
                                 size="lg"
                                 data-test="technicians-plans-button"
                             >
-                                Ava tehnikaplaanid
+                                {{ $t('welcome.technicians.action') }}
                             </R10Button>
                         </Link>
                         <Link v-else :href="login()">
@@ -107,7 +105,7 @@ const isSignedIn = computed(() => page.props.auth.user !== null);
                                 size="lg"
                                 data-test="technicians-login-button"
                             >
-                                Logi sisse
+                                {{ $t('nav.login') }}
                             </R10Button>
                         </Link>
                     </div>

@@ -7,6 +7,7 @@ import R10Button from '@/components/r10/R10Button.vue';
 import R10Pill from '@/components/r10/R10Pill.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { formatLocalDate } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import type {
     RecordingDownloadLinkSource,
     RecordingDownloadPerformance,
@@ -42,13 +43,15 @@ const failure = ref<string | null>(null);
 const started = ref(false);
 
 const holderLabel = computed(() =>
-    props.source === 'email' ? 'Link saadeti' : 'Lingi jagas',
+    props.source === 'email'
+        ? t('recordings.download.sentTo')
+        : t('recordings.download.sharedBy'),
 );
 
 const when = computed(() =>
     [props.performance?.date, props.performance?.startTime]
         .filter((part) => part && part !== '—')
-        .join(' kell '),
+        .join(t('recordings.download.at')),
 );
 
 /** The server's words for why not, when it gave any. */
@@ -67,7 +70,7 @@ function refusal(error: unknown): string {
         }
     }
 
-    return 'Allalaadimist ei õnnestunud alustada. Proovi mõne aja pärast uuesti.';
+    return t('recordings.download.failed');
 }
 
 async function begin(): Promise<void> {
@@ -84,12 +87,12 @@ async function begin(): Promise<void> {
 </script>
 
 <template>
-    <Head title="Salvestuse allalaadimine">
+    <Head :title="$t('recordings.download.pageTitle')">
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
     </Head>
 
-    <R10Layout title="Salvestus">
+    <R10Layout :title="$t('performances.fields.recording')">
         <main class="mx-auto max-w-[640px] px-4 pt-10 pb-16 sm:px-6">
             <article
                 class="space-y-6 rounded-[22px] border border-r10-grey-200 bg-white px-5 py-8 shadow-[0_6px_18px_rgba(10,14,23,0.1)] sm:px-10 sm:py-10"
@@ -116,7 +119,7 @@ async function begin(): Promise<void> {
                     v-else
                     class="font-r10-display text-2xl font-bold text-r10-navy"
                 >
-                    Etenduse salvestus
+                    {{ $t('recordings.download.title') }}
                 </h1>
 
                 <section
@@ -127,7 +130,7 @@ async function begin(): Promise<void> {
                     <h2
                         class="font-r10-display text-sm font-bold tracking-[0.04em] text-r10-ink uppercase"
                     >
-                        Etenduses käsitletavad teemad
+                        {{ $t('recordings.download.topics') }}
                     </h2>
                     <div class="flex flex-wrap gap-1.5">
                         <R10Pill
@@ -143,7 +146,7 @@ async function begin(): Promise<void> {
                         v-if="plotTagsAreGenerated"
                         class="text-[13px] text-r10-grey-500"
                     >
-                        Teemad on tuvastatud tehisaru abil video subtiitritest.
+                        {{ $t('recordings.download.topicsGenerated') }}
                     </p>
                 </section>
 
@@ -151,7 +154,9 @@ async function begin(): Promise<void> {
                     class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[15px]"
                 >
                     <template v-if="file">
-                        <dt class="text-r10-grey-500">Fail</dt>
+                        <dt class="text-r10-grey-500">
+                            {{ $t('recordings.download.file') }}
+                        </dt>
                         <dd
                             class="font-medium break-all text-r10-ink"
                             data-test="recording-download-file"
@@ -169,7 +174,9 @@ async function begin(): Promise<void> {
                         </dd>
                     </template>
                     <template v-if="expiresAt">
-                        <dt class="text-r10-grey-500">Kehtib kuni</dt>
+                        <dt class="text-r10-grey-500">
+                            {{ $t('recordings.download.validUntil') }}
+                        </dt>
                         <dd>{{ formatLocalDate(expiresAt) }}</dd>
                     </template>
                 </dl>
@@ -182,14 +189,14 @@ async function begin(): Promise<void> {
                         @click="begin"
                     >
                         <Download class="h-4 w-4" />
-                        Alusta allalaadimist
+                        {{ $t('recordings.download.start') }}
                     </R10Button>
                     <p
                         v-if="started"
                         class="text-[14px] text-r10-grey-500"
                         role="status"
                     >
-                        Allalaadimine algas.
+                        {{ $t('recordings.download.started') }}
                     </p>
                     <p
                         v-if="failure"
@@ -205,12 +212,11 @@ async function begin(): Promise<void> {
                     class="rounded-lg bg-r10-grey-100 p-4 text-[15px]"
                     data-test="recording-download-unavailable"
                 >
-                    Salvestus pole praegu saadaval.
+                    {{ $t('recordings.download.unavailable') }}
                 </p>
 
                 <p class="text-[13px] text-r10-grey-500">
-                    Link töötab ilma sisselogimiseta — jaga seda ainult
-                    esinejatega.
+                    {{ $t('recordings.download.shareWarning') }}
                 </p>
             </article>
         </main>

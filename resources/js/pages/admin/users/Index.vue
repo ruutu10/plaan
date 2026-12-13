@@ -12,6 +12,7 @@ import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { useResource } from '@/composables/useResource';
 import { formatLocalTimestamp } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { edit, index } from '@/routes/admin/users';
 import { index as usersApi } from '@/routes/api/users';
 import type { ManagedUser } from '@/types';
@@ -21,25 +22,25 @@ const createOpen = ref(false);
 const columns: ListingColumn<ManagedUser>[] = [
     {
         id: 'name',
-        label: 'Kasutaja',
+        label: t('admin.users.user'),
         sortBy: (user) => user.name,
         searchBy: (user) => [user.name, user.email],
     },
     {
         id: 'roles',
-        label: 'Rollid',
+        label: t('admin.users.roles.title'),
         searchBy: (user) => user.roles.map((role) => role.label),
         filterBy: (user) => user.roles.map((role) => role.label),
     },
     {
         id: 'teams',
-        label: 'Tiime',
+        label: t('admin.users.columns.teams'),
         sortBy: (user) => user.teamCount ?? 0,
         sortDescFirst: true,
     },
     {
         id: 'createdAt',
-        label: 'Liitunud',
+        label: t('admin.users.columns.joined'),
         sortBy: (user) => instantSortValue(user.createdAt),
         sortDescFirst: true,
     },
@@ -63,7 +64,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Kasutajad',
+                title: t('nav.users'),
                 href: index(),
             },
         ],
@@ -72,14 +73,14 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Kasutajad" />
+    <Head :title="$t('nav.users')" />
 
     <R10Page>
         <div class="flex flex-wrap items-start justify-between gap-4">
             <StepHeader
-                eyebrow="Haldus"
-                title="Kasutajad"
-                lead="Kõik maja kontod. Ava konto, et muuta selle andmeid või rolle."
+                :eyebrow="$t('admin.eyebrow')"
+                :title="$t('nav.users')"
+                :lead="$t('admin.users.lead')"
             />
 
             <R10Button
@@ -87,22 +88,22 @@ defineOptions({
                 @click="createOpen = true"
             >
                 <Plus class="h-4 w-4" />
-                Uus kasutaja
+                {{ $t('admin.createUser.title') }}
             </R10Button>
         </div>
 
         <R10Table
             :columns="columns"
             :rows="users"
-            search-placeholder="Otsi nime, e-posti või rolli…"
-            no-matches-text="Otsingule vastavaid kontosid pole."
+            :search-placeholder="$t('admin.users.searchPlaceholder')"
+            :no-matches-text="$t('admin.users.noMatches')"
             :row-href="(user) => edit(user.id).url"
             :load-failed="loadFailed"
             :skeleton-widths="['w-48', 'w-24', 'w-8', 'w-28']"
             row-test-id="user-row"
             skeleton-test-id="user-skeleton-row"
-            empty-text="Ühtegi kontot pole veel loodud."
-            error-text="Kasutajate laadimine ebaõnnestus. Proovi lehte värskendada."
+            :empty-text="$t('admin.users.empty')"
+            :error-text="$t('admin.users.listLoadFailed')"
         >
             <template #row="{ row: user }">
                 <td class="px-5 py-4 align-top">
@@ -120,7 +121,7 @@ defineOptions({
                         tone="accent"
                         data-test="user-unverified-pill"
                     >
-                        E-post kinnitamata
+                        {{ $t('admin.users.emailUnverified') }}
                     </R10Pill>
                 </td>
                 <td class="px-5 py-4 align-top">

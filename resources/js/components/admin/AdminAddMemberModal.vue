@@ -5,6 +5,7 @@ import { toast } from 'vue-sonner';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
 import R10Input from '@/components/r10/R10Input.vue';
 import R10Select from '@/components/r10/R10Select.vue';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/api/teams/members';
 import type {
     AddTeamMemberFormData,
@@ -36,12 +37,12 @@ async function save(): Promise<void> {
         emit('added', data);
         open.value = false;
 
-        toast.success('Liige lisatud.');
+        toast.success(t('admin.addMember.added'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Liikme lisamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('admin.addMember.failed'));
         }
     }
 }
@@ -50,9 +51,9 @@ async function save(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Lisa liige"
-        description="Lisa kasutaja e-posti järgi. Kui tal pole veel kontot, luuakse see ja talle saadetakse sisselogimislink."
-        submit-label="Lisa liige"
+        :title="$t('admin.addMember.title')"
+        :description="$t('admin.addMember.description')"
+        :submit-label="$t('admin.addMember.title')"
         :processing="form.processing"
         test-id-prefix="add-member"
         @opened="form.resetAndClearErrors()"
@@ -60,17 +61,17 @@ async function save(): Promise<void> {
     >
         <R10Input
             v-model="form.email"
-            label="E-post"
+            :label="$t('common.fields.email')"
             type="email"
             required
-            placeholder="nimi@näide.ee"
+            :placeholder="$t('common.fields.emailPlaceholder')"
             :error="form.errors.email"
             error-test-id="add-member-email-error"
         />
 
         <R10Select
             v-model="form.role"
-            label="Roll"
+            :label="$t('common.fields.role')"
             required
             :options="roleOptions"
             :error="form.errors.role"

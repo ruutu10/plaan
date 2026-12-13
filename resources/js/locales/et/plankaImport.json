@@ -1,0 +1,35 @@
+{
+    "card": {
+        "short": "Planka kaart",
+        "open": "Ava kaart Plankas",
+        "openShort": "Ava Plankas",
+        "idLabel": "Planka kaardi ID",
+        "idHint": "Kaart, millelt kirje imporditi. Import täidab selle ise; käsitsi lisatud kirjel võib jätta tühjaks.",
+        "idPlaceholder": "Nt 1234567890123456789"
+    },
+    "reasoningLog": {
+        "short": "Põhjendused",
+        "open": "Vaata impordi põhjendusi",
+        "title": "AI põhjendused",
+        "description": "Miks Planka import selle kirje just nii lõi.",
+        "loadFailed": "Põhjenduste laadimine ebaõnnestus. Proovi uuesti.",
+        "emptyRecord": "Selle kirje kohta pole põhjendusi.",
+        "emptyReading": "Selle lugemise kohta pole põhjendusi.",
+        "card": "Kaart",
+        "readAt": "loetud {date} {time}",
+        "thinking": "Claude mõttekäik",
+        "rawResponse": "Claude JSON-vastus"
+    },
+    "keepDeleted": {
+        "label": "Kustuta ja ära Plankast uuesti impordi",
+        "hint": "Linnukesega jääb kirje andmebaasi peidetuks ja järgmised Planka impordid ei loo seda uuesti. Ilma linnukeseta kustutatakse kirje jäädavalt ning Planka import võib selle sama kaardi pealt uuesti luua."
+    },
+    "origin": {
+        "title": "Kirje päritolu",
+        "lead": "Kes kirje lõi. Imporditud kirje andmed on loetud Planka kaardilt, mitte käsitsi sisestatud.",
+        "imported": "Planka import",
+        "manual": "Käsitsi lisatud",
+        "createdAt": "Loodud",
+        "importedAt": "Viimati imporditud"
+    }
+}

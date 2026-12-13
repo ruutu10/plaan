@@ -12,10 +12,10 @@ import R10Notice from '@/components/r10/R10Notice.vue';
 <template>
     <R10Notice data-test="unsaved-changes" role="status">
         <div class="mb-0.5 font-r10-body text-sm font-bold">
-            Salvestamata muudatused
+            {{ $t('technicalPlan.wizard.unsaved.title') }}
         </div>
         <div class="text-[13px] leading-normal">
-            Teised ei näe neid enne salvestamist. Salvesta „Ülevaade“ sammus.
+            {{ $t('technicalPlan.wizard.unsaved.body') }}
         </div>
     </R10Notice>
 </template>

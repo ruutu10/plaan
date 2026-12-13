@@ -36,16 +36,16 @@ function submit(): void {
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
             v-if="props.viewingPlan"
-            eyebrow="Samm 0 · Plaani koostaja tuvastamine"
-            title="Plaani muutmiseks logi sisse"
-            lead="Plaani vaatamiseks pole kontot vaja. Muutmiseks sisesta oma e-post — saadame lingi, mis toob su siia tagasi."
+            :eyebrow="$t('technicalPlan.wizard.login.eyebrow')"
+            :title="$t('technicalPlan.wizard.login.viewingTitle')"
+            :lead="$t('technicalPlan.wizard.login.viewingLead')"
         />
 
         <StepHeader
             v-else
-            eyebrow="Samm 0 · Plaani koostaja tuvastamine"
-            title="Plaani koostaja"
-            lead="Sisesta oma e-post — saadame ühekordse lingi, millega plaani koostamist jätkata."
+            :eyebrow="$t('technicalPlan.wizard.login.eyebrow')"
+            :title="$t('technicalPlan.wizard.login.title')"
+            :lead="$t('technicalPlan.wizard.login.lead')"
         />
 
         <!-- Confirmation: the magic link has been e-mailed. -->
@@ -63,16 +63,19 @@ function submit(): void {
                     <div
                         class="mb-1.5 font-r10-display text-[18px] font-bold tracking-[0.03em] text-r10-ink uppercase"
                     >
-                        Kontrolli oma postkasti
+                        {{ $t('technicalPlan.wizard.login.sentTitle') }}
                     </div>
-                    <p class="m-0 text-sm leading-relaxed text-r10-grey-700">
-                        Saatsime sisselogimislingi aadressile
-                        <span class="font-bold break-all text-r10-ink">{{
-                            props.sentTo
-                        }}</span
-                        >. Ava kiri ja vajuta lingil — see logib su sisse ja
-                        toob siia tagasi. Link kehtib 30 minutit.
-                    </p>
+                    <i18n-t
+                        keypath="technicalPlan.wizard.login.sentBody"
+                        tag="p"
+                        class="m-0 text-sm leading-relaxed text-r10-grey-700"
+                    >
+                        <template #email>
+                            <span class="font-bold break-all text-r10-ink">{{
+                                props.sentTo
+                            }}</span>
+                        </template>
+                    </i18n-t>
                 </div>
             </div>
         </div>
@@ -86,14 +89,14 @@ function submit(): void {
                     <span
                         class="font-r10-body text-[11px] font-bold tracking-[0.12em] text-r10-ink uppercase"
                     >
-                        E-post
+                        {{ $t('common.fields.email') }}
                         <span class="text-r10-orange">*</span>
                     </span>
                     <input
                         v-model="email"
                         type="email"
                         required
-                        placeholder="nimi@näide.ee"
+                        :placeholder="$t('common.fields.emailPlaceholder')"
                         autocomplete="email"
                         class="w-full rounded-lg border-2 border-r10-grey-200 bg-white px-4 py-3 font-r10-body text-[15px] text-r10-ink outline-none focus:border-r10-orange"
                     />
@@ -115,7 +118,11 @@ function submit(): void {
                     class="mt-5 w-full"
                     :disabled="props.busy"
                 >
-                    {{ props.busy ? 'Saadan…' : 'Saada link' }}
+                    {{
+                        props.busy
+                            ? $t('technicalPlan.comments.sending')
+                            : $t('technicalPlan.wizard.login.send')
+                    }}
                 </R10Button>
             </div>
 
@@ -123,7 +130,7 @@ function submit(): void {
                 class="mt-3.5 flex items-center gap-2 text-[13px] leading-relaxed text-r10-grey-500"
             >
                 <Diamond :size="7" />
-                Kui sul pole veel kontot, loome selle automaatselt.
+                {{ $t('technicalPlan.wizard.login.autoAccount') }}
             </p>
         </form>
 
@@ -133,7 +140,7 @@ function submit(): void {
             class="mt-4 cursor-pointer border-none bg-transparent px-0 py-1.5 font-r10-body text-xs font-bold tracking-[0.06em] text-r10-grey-500 uppercase underline"
             @click="emit('back')"
         >
-            Tagasi plaani juurde
+            {{ $t('technicalPlan.wizard.login.backToPlan') }}
         </button>
     </section>
 </template>

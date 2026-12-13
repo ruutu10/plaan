@@ -8,6 +8,7 @@ import Heading from '@/components/common/Heading.vue';
 import R10Button from '@/components/r10/R10Button.vue';
 import R10Input from '@/components/r10/R10Input.vue';
 import R10Notice from '@/components/r10/R10Notice.vue';
+import { t } from '@/lib/i18n';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
 
@@ -15,7 +16,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Profiili seaded',
+                title: t('settings.profile.pageTitle'),
                 href: edit(),
             },
         ],
@@ -27,15 +28,15 @@ const user = computed(() => page.props.auth.user);
 </script>
 
 <template>
-    <Head title="Profiili seaded" />
+    <Head :title="$t('settings.profile.pageTitle')" />
 
-    <h1 class="sr-only">Profiili seaded</h1>
+    <h1 class="sr-only">{{ $t('settings.profile.pageTitle') }}</h1>
 
     <div class="flex flex-col space-y-6">
         <Heading
             variant="small"
-            title="Profiil"
-            description="Muuda oma nime ja e-posti aadressi"
+            :title="$t('settings.profile.title')"
+            :description="$t('settings.profile.description')"
         />
 
         <Form
@@ -46,11 +47,11 @@ const user = computed(() => page.props.auth.user);
             <R10Input
                 id="name"
                 name="name"
-                label="Nimi"
+                :label="$t('common.fields.name')"
                 :default-value="user.name"
                 required
                 autocomplete="name"
-                placeholder="Ees- ja perekonnanimi"
+                :placeholder="$t('common.fields.fullNamePlaceholder')"
                 :error="errors.name"
             />
 
@@ -58,23 +59,23 @@ const user = computed(() => page.props.auth.user);
                 id="email"
                 type="email"
                 name="email"
-                label="E-post"
+                :label="$t('common.fields.email')"
                 :default-value="user.email"
                 required
                 autocomplete="username"
-                placeholder="E-posti aadress"
+                :placeholder="$t('settings.profile.emailPlaceholder')"
                 :error="errors.email"
             />
 
             <div v-if="page.props.mustVerifyEmail && !user.email_verified_at">
                 <p class="-mt-4 text-sm text-r10-grey-500">
-                    Sinu e-posti aadress on kinnitamata.
+                    {{ $t('settings.profile.unverified') }}
                     <Link
                         :href="send()"
                         as="button"
                         class="cursor-pointer font-medium text-r10-orange underline underline-offset-4 transition-colors hover:text-r10-orange-700"
                     >
-                        Klõpsa siin, et saata kinnituskiri uuesti.
+                        {{ $t('settings.profile.resendVerification') }}
                     </Link>
                 </p>
 
@@ -83,7 +84,7 @@ const user = computed(() => page.props.auth.user);
                     tone="success"
                     class="mt-2"
                 >
-                    Uus kinnituslink on saadetud sinu e-posti aadressile.
+                    {{ $t('settings.profile.verificationSent') }}
                 </R10Notice>
             </div>
 
@@ -93,7 +94,7 @@ const user = computed(() => page.props.auth.user);
                     :disabled="processing"
                     data-test="update-profile-button"
                 >
-                    Salvesta
+                    {{ $t('common.actions.save') }}
                 </R10Button>
             </div>
         </Form>

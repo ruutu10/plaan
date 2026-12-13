@@ -15,10 +15,18 @@ defineProps<Props>();
         <!-- `busy` spins its marker, so the still navy panel reads better here. -->
         <R10Notice tone="success">
             <template v-if="action === 'login'">
-                Tiimiga „{{ invitation.teamName }}“ liitumiseks logi sisse.
+                {{
+                    $t('teams.invitationAlert.login', {
+                        team: invitation.teamName,
+                    })
+                }}
             </template>
             <template v-else>
-                Tiimiga „{{ invitation.teamName }}“ liitumiseks registreeru.
+                {{
+                    $t('teams.invitationAlert.register', {
+                        team: invitation.teamName,
+                    })
+                }}
             </template>
         </R10Notice>
     </div>

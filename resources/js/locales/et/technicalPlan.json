@@ -1,0 +1,421 @@
+{
+    "untitled": "Nimeta plaan",
+    "untitledPerformance": "Nimeta etendus",
+    "revision": "Versioon {revision}",
+    "index": {
+        "eyebrow": "Tehnika",
+        "title": "Tehnikaplaanid",
+        "leadAll": "Kõik tehnikatiimile esitatud plaanid. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.",
+        "leadOwn": "Plaanid, mille sina või sinu tiimid on esitanud. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.",
+        "allHidden": "Kõik plaanid on filtritega peidetud.",
+        "emptyAll": "Ühtegi tehnikaplaani pole veel esitatud.",
+        "emptyOwn": "Sinul ja sinu tiimidel pole veel ühtegi tehnikaplaani.",
+        "drafts": "mustandeid",
+        "archived": "arhiveerituid"
+    },
+    "details": {
+        "lead": "Tehnikaplaani andmed.",
+        "open": "Vaata plaani",
+        "team": "Tiim",
+        "date": "Etenduse kuupäev",
+        "technician": "Tehnik",
+        "approval": "Tehniku kinnitus",
+        "copiedFrom": "Põhineb plaanil",
+        "setStatus": "Määra staatus"
+    },
+    "unsaved": "Salvestamata",
+    "status": {
+        "draft": "Mustand",
+        "submitted": "Esitatud",
+        "received": "Tehniku kinnitatud",
+        "archived": "Arhiveeritud"
+    },
+    "smoke": {
+        "no": "Ei tohi",
+        "minimal": "Jah, kuid minimaalselt"
+    },
+    "files": {
+        "allowed": "Lubatud: {extensions}",
+        "tooLarge": "Fail on liiga suur (max {max}).",
+        "typeNotAllowed": "Seda failitüüpi ei lubata.",
+        "sessionExpired": "Sessioon on aegunud. Logi uuesti sisse ja proovi uuesti.",
+        "uploadFailed": "Üleslaadimine ebaõnnestus.",
+        "reuseFailed": "Heli lisamine ebaõnnestus."
+    },
+    "soundLink": {
+        "missing": "Lisa helifaili link.",
+        "tooLong": "Link on liiga pikk (max {max} märki).",
+        "notAbsolute": "Link peab olema täielik aadress, nt https://example.com/muusika.mp3",
+        "badScheme": "Link peab algama http:// või https:// aadressiga."
+    },
+    "sound": {
+        "title": "Heliplaan",
+        "lead": "Mikrofonid ja instrumenti mängiv muusik.",
+        "mics": {
+            "question": "Kas kasutad mikrofone?",
+            "description": "Kui jah — kogus, paigutus ja kas töötav mikrofon või rekvisiit.",
+            "hint": "NB! Juhtmeta käsimikrofon on saadaval ainult üks.",
+            "placeholder": "Nt 2 käsimikrofoni, üks kummaski lava servas"
+        },
+        "musician": {
+            "question": "Kasutad oma muusikut?",
+            "description": "Instrument, PA vs akustiline, voolu- ja kaablivajadus, kes toob.",
+            "hint": "Lisa ka muusiku paigutus laval.",
+            "placeholder": "Nt kitarr, palun ühendada helisüsteemi, muusik istub toolil lava aknapoolses ääres"
+        },
+        "errors": {
+            "micsDetail": "Kirjelda mikrofonide kogust ja paigutust laval.",
+            "musicianDetail": "Kirjelda instrumenti ja muusiku paigutust laval."
+        }
+    },
+    "review": {
+        "title": "Vaata üle & saada",
+        "lead": "Kontrolli plaan üle. Salvesta mustandina, et hiljem jätkata, või esita tehnikatiimile. Salvestatud plaani saab alla laadida PDF-ina või jagada lingiga.",
+        "readOnly": {
+            "title": "Etenduse tehnikaplaan",
+            "archivedLead": "See tehnikaplaan on arhiveeritud.",
+            "sharedLead": "See tehnikaplaan on jagatud avaliku lingi kaudu.",
+            "archivedNotice": "Etendus on toimunud ja plaan arhiveeritud — seda saab ainult lugeda.",
+            "sharedNotice": "Avaliku lingiga avatud plaani saab ainult lugeda. Muutmiseks logi sisse."
+        },
+        "confirm": {
+            "title": "Tehnik ei ole seda plaani veel kinnitanud.",
+            "body": "Kui plaan sobib, kinnita see — esineja saab teate. Kinnitus tähendab, et plaanis pole suuri lahtisi küsimusi ja selle järgi saab etendust mängida.",
+            "action": "Kinnita plaan",
+            "confirming": "Kinnitan…",
+            "done": "Plaan on kinnitatud. Esineja saab selle kohta teate.",
+            "failed": "Plaani kinnitamine ebaõnnestus."
+        },
+        "draft": {
+            "justSaved": "Mustand on salvestatud, aga tehnikatiimile ei ole seda veel esitatud.",
+            "isDraft": "See plaan on mustand — tehnikatiim ei ole seda veel saanud.",
+            "body": "Kui plaan on valmis, vajuta „Esita plaan“ — alles siis saab tehnikatiim sellest teate."
+        },
+        "unsavedHint": "Salvesta enne muudatused",
+        "saving": "Salvestan…",
+        "saveChanges": "Salvesta muudatused",
+        "submitting": "Esitan…",
+        "submit": "Esita plaan",
+        "saveDraft": "Salvesta mustand",
+        "updateDraft": "Uuenda mustandit",
+        "openPdf": "Ava PDF",
+        "shareLink": "Jagatav link",
+        "stale": {
+            "title": "Plaani on vahepeal muudetud — nüüd versioon {revision}.",
+            "body": "Keegi teine salvestas plaani pärast seda, kui sa selle avasid. „Lae uuesti“ toob uusima versiooni ja sinu salvestamata muudatused lähevad kaotsi. „Kirjuta üle“ salvestab sinu versiooni ja kaotsi lähevad tema muudatused.",
+            "reload": "Lae uuesti",
+            "overwrite": "Kirjuta üle"
+        },
+        "ai": {
+            "action": "AI ülevaatus",
+            "failed": "AI ülevaatus ebaõnnestus. Proovi hetke pärast uuesti.",
+            "loading": "AI vaatab praegu plaani sisu üle, oota…",
+            "title": "AI soovitused",
+            "again": "Kontrolli uuesti",
+            "disclaimer": "AI soovitused võivad olla ebatäpsed ega kohusta plaani muutma."
+        },
+        "submitted": {
+            "updatedTitle": "Esitatud plaan on uuendatud.",
+            "updatedBody": "Tehnikatiimile uut teadet ei saadetud — nad näevad plaani lingilt alati kõige värskemat versiooni.",
+            "title": "Plaan on esitatud tehnikatiimile.",
+            "body": "Tehnikatiim saab plaanist teate ja võtab vajadusel ühendust. Staatus: {status}."
+        },
+        "publicLink": {
+            "title": "Avalik link",
+            "lead": "Link näitab alati plaani viimast salvestatud versiooni.",
+            "copy": "Kopeeri link",
+            "copied": "Kopeeritud!"
+        }
+    },
+    "show": {
+        "eyebrow": "Samm 1 / 7 · Etendus",
+        "title": "Vali etendus",
+        "lead": "Vali nimekirjast eelseisev etendus.",
+        "loadFailed": "Etenduste laadimine ebaõnnestus.",
+        "empty": "Ühtegi eelseisvat etendust pole nimekirjas.",
+        "optional": "Selle etenduse tehnikaplaan ei ole kohustuslik.",
+        "basis": {
+            "title": "Juba esitatud plaani kopeerimine",
+            "copying": "Kopeerin plaani sisu…",
+            "copied": "Sisu on kopeeritud. Salvestamisel tekib valitud etendusele uus plaan; algne plaan jääb puutumata.",
+            "pickPerformance": "Vali etendus, millele uus plaan teha — vana plaani sisu kopeeritakse sinna.",
+            "retry": "Kopeeri sisu",
+            "drop": "Alusta hoopis tühjalt lehelt",
+            "copyFailed": "Plaani sisu kopeerimine ebaõnnestus. Proovi uuesti."
+        },
+        "placeholder": {
+            "title": "Etendust pole nimekirjas",
+            "lead": "Plaan jõuab tehnikuni ka nii. Kirjuta etenduse nimi, kuupäev ja kellaaeg viimase sammu lisainfo lahtrisse — tehnik seob plaani hiljem õige etendusega."
+        }
+    },
+    "scenes": {
+        "title": "Stseenid",
+        "lead": "Stseen on etenduse osa, kus heli või valgus muutub. Kirjelda siin kõik valgus- ja helilahendused, mida etendus vajab.",
+        "editIntermission": "Muuda vaheaja pikkust",
+        "deleteIntermission": "Kustuta vaheaeg",
+        "intermission": "Vaheaeg · {minutes} min",
+        "addScene": "Lisa stseen",
+        "addIntermission": "Lisa vaheaeg",
+        "partsOverrun": "Osad ja vaheajad täidavad juba kogu etenduse aja ({minutes} min) ja viimasele osale ei jää aega. Kontrolli pikkusi."
+    },
+    "standardInfo": {
+        "eyebrow": "Tehniku standardinfo",
+        "title": "Standardinfo",
+        "lead": "Järgnev kehtib tüüpilisele improetendusele ja ka siis, kui tehnikaplaani ei esita. Erisoovid kirjelda tehnikaplaanis.",
+        "points": {
+            "deadline": "Esita tehnikaplaan hiljemalt 24 h enne etenduse algust. Hilisemaid soove ei pruugi jõuda arvestada — tehnik vajab aega ettevalmistuseks.",
+            "desk": "Tehnik istub tehnikalauas, publiku selja taga.",
+            "doors": "Saal avatakse publikule 30 min enne algust. Tehnilised läbimängud valguse ja heliga on (võimalusel) 60 min enne algust - täpsusta tehnikaplaanis, kui soovid kindlasti tehnikuga briifi ja proovi aega.",
+            "houseMusic": "Enne etendust ja vaheajal mängib majamuusika - energiline ja pigem helge muusika.",
+            "timer": "Laval on esinejatele nähtav suur taimer. Tehnik käivitab selle, kui õhtujuht on esinejad lavale kutsunud, ja see loeb aega nullini.",
+            "mics": "Etendust mängitakse mikrofonideta, kuid vähemalt üks mikrofon on lava kõrval saadaval, et esinejad saaksid vajadusel teha voiceover-pakkumisi (telefon, „jumal“ jne).",
+            "edits": "Stseenide vahelise editi ajal on fade-out 1–2 sekundit ja fade-in, kui uus stseen algab. Editi võib käivitada nii improviseerija kui ka tehnik (valgusega).",
+            "lightFreedom": "Kui pole märgitud teisiti, võib valgus etenduse ajal muutuda - valgustaja võib pimendada kasutamata lavaosa või kasutada värvilist valgust meeleolu rõhutamiseks.",
+            "soundOffers": "Kui pole märgitud teisiti, võib tehnik teha omapoolseid helipakkumisi.",
+            "ending": "Kui stseenide tabelis pole teisiti kirjeldatud, lõpetab etenduse tehnik valguse kustutamisega (fade-out või kiire blackout). Head lõpukohta otsitakse viimase 3 minuti jooksul; vajadusel võib etendus minna kuni minuti üle aja.",
+            "blackout": "Lõpu-blackout kestab 5–10 sekundit — tavaliselt hakkab publik siis plaksutama.",
+            "improviser": "Tehnik on improviseerija ja saab aru, mis etenduses impro, stseeni ja formaadi mõttes toimub.",
+            "trainee": "Õppelava etendustel võib osaleda õppiv tehnik - kõrvalekalded esitatud plaanist on võimalikud ja on õppimise loomulik osa.",
+            "ideal": "Tehnikaplaan kirjeldab sinu soovide ideaalset teostust. Kui tehnik formaati ja truppi ei tunne, ei pruugi tulemus sellega täpselt kattuda. Parima tulemuse saamiseks kutsu tehnik proovi või tee enne etendust tehniline läbimäng."
+        },
+        "venue": {
+            "title": "Ruumi tehniline võimekus",
+            "lead": "Tehnilisest raiderist leiad Ruutu10 Improkeskuse tehnika ja paigutuse. Tutvu sellega, kui sul on erisoove.",
+            "rider": "Vaata tehnilist raiderit"
+        }
+    },
+    "equipment": {
+        "eyebrow": "Tehnilised erivahendid",
+        "title": "Erivahendid",
+        "lead": "Valikuline — kui etendus vajab erivahendeid nagu arvuti, tahvel, suitsumasin, projektor või video.",
+        "name": "Nimetus",
+        "namePlaceholder": "Nt suitsumasin",
+        "use": "Kasutus / piirangud",
+        "usePlaceholder": "Nt kerge haze lavaletuleku ajal",
+        "add": "Lisa erivahend",
+        "smoke": {
+            "question": "Kas tehnik tohib kasutada suitsuefekte?",
+            "description": "NB! Improkeskuses suitsuefekte kasutada ei saa — see valik kehtib ainult väljaspool toimuvatel etendustel."
+        },
+        "suggestions": {
+            "question": "Kas tehnik tohib teha omapoolseid stseeni mõjutavaid pakkumisi?",
+            "description": "Nt panna taustale mängima muusika või suunata spotlight ühele näitlejale. Vali „ei“, kui tahad, et kõik läheks täpselt sinu koostatud plaani järgi.",
+            "hint": "Täpsustus (valikuline)",
+            "placeholder": "Nt väikesed pakkumised on teretulnud…"
+        }
+    },
+    "notes": {
+        "eyebrow": "Lisainfo",
+        "title": "Lisainfo & failid",
+        "lead": "Valikuline. Kõik muu vajalik info ja failid vabas vormis.",
+        "notes": "Märkused",
+        "placeholder": "Kirjuta siia kõik, mida tehnik peaks veel teadma…",
+        "files": "Failid",
+        "dropzone": "Lohista failid siia või vali"
+    },
+    "defaultScenes": {
+        "entrance": {
+            "name": "Lavale tulek",
+            "sound": "Vabalt valitud energiline muusika",
+            "notes": "Õhtujuht kutsub esinejad lavale"
+        },
+        "scenes": {
+            "name": "Stseenid"
+        },
+        "exit": {
+            "name": "Lavalt äraminek",
+            "notes": "Kui aeg saab otsa - kummardus, lavalt mahaminek"
+        }
+    },
+    "act": {
+        "label": "{num}. vaatus",
+        "labelWithMinutes": "{num}. vaatus — {minutes} min"
+    },
+    "wizard": {
+        "stepOf": "Samm {step} / {count}",
+        "next": "Edasi",
+        "toReview": "Vaata üle",
+        "pickPerformance": "Vali etendus, et edasi liikuda",
+        "replaceDraftPrompt": "Selles brauseris on pooleli uus plaan, mida pole salvestatud. Kui jätkad, see kustutatakse.",
+        "planGone": "Seda plaani enam pole — see on vahepeal kustutatud. Sisu uue plaanina saatmiseks vajuta vasakul „Alusta otsast“.",
+        "saveFailed": "Plaani salvestamine ebaõnnestus. Proovi uuesti.",
+        "steps": {
+            "performance": "Etendus",
+            "info": "Info",
+            "sound": "Heli",
+            "scenes": "Stseenid",
+            "equipment": "Erivahendid",
+            "notes": "Lisainfo",
+            "review": "Ülevaade"
+        },
+        "stepper": {
+            "reuse": "Kasuta põhjana uues plaanis",
+            "reuseDisabled": "Salvesta enne muudatused — uus plaan alustab salvestatud plaanist.",
+            "progress": "{percent}% täidetud",
+            "reset": "Alusta otsast"
+        },
+        "unsaved": {
+            "title": "Salvestamata muudatused",
+            "body": "Teised ei näe neid enne salvestamist. Salvesta „Ülevaade“ sammus.",
+            "leavePrompt": "Plaanis on salvestamata muudatusi. Kui lahkud, lähevad need kaotsi. Kas lahkuda?"
+        },
+        "priorPlan": {
+            "title": "Millest alustada?",
+            "blank": "Alusta tühjalt lehelt",
+            "copy": "Kopeeri varem esitatud plaan",
+            "author": "Koostas {name}"
+        },
+        "login": {
+            "eyebrow": "Samm 0 · Plaani koostaja tuvastamine",
+            "viewingTitle": "Plaani muutmiseks logi sisse",
+            "viewingLead": "Plaani vaatamiseks pole kontot vaja. Muutmiseks sisesta oma e-post — saadame lingi, mis toob su siia tagasi.",
+            "title": "Plaani koostaja",
+            "lead": "Sisesta oma e-post — saadame ühekordse lingi, millega plaani koostamist jätkata.",
+            "sentTitle": "Kontrolli oma postkasti",
+            "sentBody": "Saatsime sisselogimislingi aadressile {email}. Ava kiri ja vajuta lingil — see logib su sisse ja toob siia tagasi. Link kehtib 30 minutit.",
+            "send": "Saada link",
+            "autoAccount": "Kui sul pole veel kontot, loome selle automaatselt.",
+            "backToPlan": "Tagasi plaani juurde",
+            "emailMissing": "Sisesta e-post.",
+            "sendFailed": "Lingi saatmine ebaõnnestus. Proovi uuesti."
+        }
+    },
+    "scene": {
+        "untitled": "Nimeta stseen",
+        "soundPresets": {
+            "jingleShort": "ruutu10 tunnus 3s",
+            "jingleLong": "ruutu10 tunnus 15s",
+            "filmNoir": "film noare (vabal valikul)",
+            "shakespeare": "shakespeare (vabal valikul)"
+        },
+        "numbered": "Stseen {num}",
+        "toggle": "Ava/sulge",
+        "dragToReorder": "Lohista ümberjärjestamiseks",
+        "namePlaceholder": "Nt 'lavale tulek' või 'järgmise mängu tutvustus'",
+        "notesHint": "Mis selles stseenis või üleminekus toimub peale heli ja valguse — nt mis stseeni alustab või lõpetab.",
+        "lightPlaceholder": "Valguse soovid, nt 'Spot lava keskele' või 'punane hämar valgus üle kogu lava'",
+        "lightPresets": {
+            "blackout": "kiire blackout",
+            "general": "üldvalgus",
+            "centerSpot": "spot valgus lava keskel",
+            "dimBlue": "väga hämar sinine valgus",
+            "fadeout": "fadeout 1s"
+        },
+        "soundRules": {
+            "specific": "Iga muusikapala peab olema {specific} (pealkiri + esitaja) või teadlikult \"juhuslik\" valik (nt \"vabalt valitud kurb instrumentaalne klaveripala\").",
+            "specificWord": "konkreetne",
+            "timing": "Kui alguskoht vajab täpsust, lisa juurde {entry} (nt „0:10 alates“), vajadusel valjus ja {howToPlay} (fade, järsk katkestus).",
+            "entryWord": "algusaeg/sisenemispunkt",
+            "howToPlayWord": "kuidas mängida/lõpetada"
+        },
+        "openInNewWindow": "Ava uues aknas",
+        "addSound": "Lisa helifail",
+        "maxSounds": "Ühel stseenil saab olla kuni {count} heli.",
+        "soundPlaceholder": "Heli kasutuse kirjeldus, nt „alusta 10. sekundist, pane mängima siis kui esinejad tarduvad“"
+    },
+    "soundDialog": {
+        "title": "Lisa heli",
+        "description": "Laadi helifail üles või lisa link (Spotify, YouTube vms), kust seda mängida.",
+        "sources": {
+            "upload": "Laadi üles",
+            "url": "Link",
+            "reuse": "Vali olemasolev"
+        },
+        "chooseFile": "Vali helifail",
+        "urlPlaceholder": "Link helifailile (https://…)",
+        "searching": "Otsin varem lisatud helisid…",
+        "allOnScene": "Kõik su üleslaaditud helifailid on juba selles stseenis. Laadi uus üles või lisa link.",
+        "none": "Sul pole veel ühtegi üleslaaditud helifaili. Laadi esimene üles või lisa link.",
+        "onThisPlan": "Sellel plaanil",
+        "fromOtherPlans": "Sinu teistelt plaanidelt"
+    },
+    "intermission": {
+        "title": "Vaheaeg",
+        "description": "Vaheaeg jagab etenduse osadeks. Lisatud vaheaja saad lohistades õigesse kohta tõsta.",
+        "minutes": "Vaheaja pikkus minutites",
+        "act": "Eelneva osa pikkus minutites",
+        "actHint": "Kui pikk on etenduse osa, mis selle vaheajaga lõpeb?",
+        "actHintWithShow": "Kui pikk on etenduse osa, mis selle vaheajaga lõpeb? Kogu etendus kestab {minutes} min; viimase osa pikkuse arvutame ise.",
+        "actPlaceholder": "nt 25",
+        "label": "Vaheaeg — {minutes} min",
+        "errors": {
+            "minutes": "Vaheaeg peab kestma 1–{max} minutit.",
+            "act": "Märgi eelneva osa pikkus: 1–{max} minutit."
+        }
+    },
+    "audio": {
+        "play": "Mängi",
+        "pause": "Peata",
+        "restart": "Algusesse",
+        "loading": "Laen helilainet…",
+        "failed": "Heli ei õnnestunud laadida. Ava fail allolevalt lingilt."
+    },
+    "playback": {
+        "title": "Tehniku vaade",
+        "close": "Sulge vaade",
+        "step": "Stseen {num} / {count}",
+        "clock": "Kell",
+        "overrunning": "Üle aja",
+        "previous": "Eelmine",
+        "next": "Järgmine"
+    },
+    "changePerformance": {
+        "description": "Vali etendus, mille alla see tehnikaplaan kuulub. Nimekirjas on tulevased etendused ja viimane kuu.",
+        "moved": "Plaan tõsteti teise etenduse alla.",
+        "failed": "Etenduse muutmine ebaõnnestus. Proovi uuesti."
+    },
+    "table": {
+        "searchPlaceholder": "Otsi etendust, tiimi, esitajat või tehnikut…",
+        "noMatches": "Otsingule vastavaid plaane pole.",
+        "error": "Plaanide laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "approvedAt": "Kinnitatud {date}",
+        "notApproved": "Pole veel kinnitatud",
+        "columns": {
+            "submittedBy": "Esitaja",
+            "status": "Staatus",
+            "revision": "Versioon"
+        }
+    },
+    "comments": {
+        "title": "Kommentaarid",
+        "lead": "Siin saavad esineja ja tehnikatiim plaani üle täpsustada. Uuest kommentaarist saab teine pool e-kirja.",
+        "loading": "Laen kommentaare…",
+        "loadFailed": "Kommentaare ei õnnestunud laadida.",
+        "saveFailed": "Kommentaari ei õnnestunud salvestada.",
+        "deleteFailed": "Kommentaari ei õnnestunud kustutada.",
+        "technicalTeam": "Tehnikatiim",
+        "delete": "Kustuta kommentaar",
+        "add": "Lisa kommentaar",
+        "placeholder": "Kirjuta, mis plaani juures täpsustamist vajab…",
+        "sending": "Saadan…",
+        "loginToComment": "Kommenteerimiseks palun logi sisse.",
+        "confirmDelete": {
+            "title": "Kustuta kommentaar?",
+            "description": "Kommentaar kaob plaani lehelt jäädavalt. Juba saadetud teavitust see tagasi ei võta."
+        }
+    },
+    "document": {
+        "heading": "Ruutu10 | Tehnikaplaan",
+        "noTechnician": "Tehnikut pole veel kinnitatud",
+        "yesWith": "Jah — {text}",
+        "token": "Plaani võti",
+        "performer": "Esineja",
+        "contact": "Kontakt",
+        "description": "Lühikirjeldus",
+        "soundPlan": "Heliplaan",
+        "mics": "Mikrofonid",
+        "musician": "Oma muusik",
+        "scenes": "Stseenid",
+        "columns": {
+            "number": "Nr",
+            "notes": "Kirjeldus",
+            "light": "Valgus",
+            "sound": "Heli"
+        },
+        "equipment": "Erivahendid & load",
+        "smoke": "Suitsuefektid",
+        "suggestions": "Tehniku pakkumised",
+        "notes": "Lisainfo",
+        "attachments": "Manused"
+    }
+}

@@ -21,17 +21,16 @@ const action = computed(() =>
 <template>
     <R10ConfirmDelete
         v-model:open="open"
-        title="Eemalda liige"
+        :title="$t('teams.removeMember.title')"
         :action="action"
-        confirm-label="Eemalda"
-        success-toast="Liige eemaldatud."
-        error-toast="Eemaldamine ebaõnnestus. Proovi uuesti."
+        :confirm-label="$t('common.actions.remove')"
+        :success-toast="$t('admin.removeMember.removed')"
+        :error-toast="$t('admin.removeMember.failed')"
         test-id-prefix="remove-member"
         @deleted="emit('removed')"
     >
         <template #description>
-            Kas eemaldada {{ member?.name }} tiimist? Konto jääb alles ja teda
-            saab hiljem tiimi tagasi lisada.
+            {{ $t('teams.removeMember.confirm', { name: member?.name }) }}
         </template>
     </R10ConfirmDelete>
 </template>

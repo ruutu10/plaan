@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { Monitor, Moon, Sun } from '@lucide/vue';
 import { useAppearance } from '@/composables/useAppearance';
+import { t } from '@/lib/i18n';
 
 const { appearance, updateAppearance } = useAppearance();
 
 const tabs = [
-    { value: 'light', Icon: Sun, label: 'Hele' },
-    { value: 'dark', Icon: Moon, label: 'Tume' },
-    { value: 'system', Icon: Monitor, label: 'Süsteemne' },
+    { value: 'light', Icon: Sun, label: t('account.appearance.light') },
+    { value: 'dark', Icon: Moon, label: t('account.appearance.dark') },
+    { value: 'system', Icon: Monitor, label: t('account.appearance.system') },
 ] as const;
 </script>
 

@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type { Scene, WizardConfig } from '@/types/technicalPlan';
 import { blankScene } from './plan';
 
@@ -41,7 +42,7 @@ export function isIntermission(scene: Pick<Scene, 'intermission'>): boolean {
 
 /** The interval as every reader is shown it, minutes included. */
 export function intermissionLabel(minutes: number): string {
-    return `Vaheaeg — ${minutes} min`;
+    return t('technicalPlan.intermission.label', { minutes });
 }
 
 /**
@@ -100,11 +101,15 @@ export function readIntermissionForm(
         errors: {
             minutes:
                 minutes === null
-                    ? `Vaheaeg peab kestma 1–${config.maxIntermissionMinutes} minutit.`
+                    ? t('technicalPlan.intermission.errors.minutes', {
+                          max: config.maxIntermissionMinutes,
+                      })
                     : '',
             act:
                 act === null
-                    ? `Märgi eelneva osa pikkus: 1–${config.maxActMinutes} minutit.`
+                    ? t('technicalPlan.intermission.errors.act', {
+                          max: config.maxActMinutes,
+                      })
                     : '',
         },
     };
@@ -198,8 +203,8 @@ export function showParts(
 /** One part of the show as every reader is shown it, its length included. */
 export function actLabel(num: number, minutes: number | null): string {
     return minutes === null
-        ? `${num}. vaatus`
-        : `${num}. vaatus — ${minutes} min`;
+        ? t('technicalPlan.act.label', { num })
+        : t('technicalPlan.act.labelWithMinutes', { num, minutes });
 }
 
 /**

@@ -12,6 +12,7 @@ import StepHeader from '@/components/r10/StepHeader.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import {
     performanceStatusLabel,
     performanceStatusRank,
@@ -75,25 +76,27 @@ const rows = computed(() =>
 );
 
 function planLabel(performance: AdminPerformanceRow): string {
-    return performance.hasSentTechnicalPlan ? 'Saadetud' : 'Puudu';
+    return performance.hasSentTechnicalPlan
+        ? t('admin.performances.planSent')
+        : t('admin.performances.planMissing');
 }
 
 const columns: ListingColumn<AdminPerformanceRow>[] = [
     {
         id: 'startsAt',
-        label: 'Algus',
+        label: t('admin.performances.columns.startsAt'),
         sortBy: (performance) => instantSortValue(performance.startsAt),
     },
     {
         id: 'format',
-        label: 'Formaat',
+        label: t('admin.performances.columns.format'),
         sortBy: (performance) => performance.formatName,
         searchBy: (performance) => performance.formatName,
         filterBy: (performance) => performance.formatName,
     },
     {
         id: 'act',
-        label: 'Etteaste',
+        label: t('admin.performances.columns.act'),
         class: 'hidden lg:table-cell',
         sortBy: (performance) => performance.title ?? performance.teamName,
         searchBy: (performance) => [
@@ -104,19 +107,19 @@ const columns: ListingColumn<AdminPerformanceRow>[] = [
     },
     {
         id: 'technicians',
-        label: 'Tehnik',
+        label: t('admin.performances.columns.technician'),
         class: 'hidden lg:table-cell',
         searchBy: (performance) => performance.technicians,
     },
     {
         id: 'status',
-        label: 'Olek',
+        label: t('admin.performances.columns.status'),
         sortBy: (performance) => performanceStatusRank(performance.status),
         filterBy: (performance) => performanceStatusLabel(performance.status),
     },
     {
         id: 'plan',
-        label: 'Tehnikaplaan',
+        label: t('admin.performances.columns.plan'),
         sortBy: (performance) => (performance.hasSentTechnicalPlan ? 1 : 0),
         filterBy: planLabel,
     },
@@ -124,23 +127,23 @@ const columns: ListingColumn<AdminPerformanceRow>[] = [
 
 const lead = computed(() =>
     canEditEveryPerformance.value
-        ? 'Kõik etendused, olenemata formaadist ja tiimist. Arhiveeritud etendused on vaikimisi peidus. Muutmiseks ava etendus.'
-        : 'Kõik etendused, olenemata formaadist ja tiimist. Arhiveeritud etendused on vaikimisi peidus. Muuta saab neid oma tiimi formaadi alt.',
+        ? t('admin.performances.leadEditable')
+        : t('admin.performances.leadReadOnly'),
 );
 
 // Saying nothing has been entered while the checkbox beside it counts out the
 // archived nights would read as a fault, so the hidden ones answer for themselves.
 const emptyText = computed(() =>
     props.performances.length > 0
-        ? 'Kõik etendused on arhiveeritud ja peidetud.'
-        : 'Ühtegi etendust pole veel sisestatud.',
+        ? t('admin.performances.allArchived')
+        : t('admin.performances.empty'),
 );
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Etendused',
+                title: t('nav.performances'),
                 href: index(),
             },
         ],
@@ -149,11 +152,15 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Etendused" />
+    <Head :title="$t('nav.performances')" />
 
     <R10Page>
         <div class="flex flex-wrap items-start justify-between gap-4">
-            <StepHeader eyebrow="Haldus" title="Etendused" :lead="lead" />
+            <StepHeader
+                :eyebrow="$t('admin.eyebrow')"
+                :title="$t('nav.performances')"
+                :lead="lead"
+            />
 
             <R10Button
                 v-if="canEditEveryPerformance"
@@ -162,7 +169,7 @@ defineOptions({
                 @click="performanceModalOpen = true"
             >
                 <Plus class="h-4 w-4" />
-                Uus etendus
+                {{ $t('performances.new') }}
             </R10Button>
         </div>
 
@@ -172,14 +179,14 @@ defineOptions({
             :row-href="performanceHref"
             row-test-id="admin-performance-row"
             :empty-text="emptyText"
-            search-placeholder="Otsi formaati, tiimi, kohta või tehnikut…"
-            no-matches-text="Otsingule vastavaid etendusi pole."
-            error-text="Etenduste laadimine ebaõnnestus. Proovi lehte värskendada."
+            :search-placeholder="$t('admin.performances.searchPlaceholder')"
+            :no-matches-text="$t('admin.performances.noMatches')"
+            :error-text="$t('admin.performances.error')"
         >
             <template v-if="archivedCount > 0" #toolbar>
                 <R10RevealToggle
                     v-model="showArchived"
-                    label="arhiveerituid"
+                    :label="$t('performances.archivedToggle')"
                     :count="archivedCount"
                     data-test="toggle-archived-performances"
                 />
@@ -239,7 +246,7 @@ defineOptions({
                         v-if="performance.status === 'draft'"
                         tone="accent"
                         data-test="admin-performance-draft-badge"
-                        title="Ülevaatamata etendust ei pakuta tehnikaplaani koostajale."
+                        :title="$t('performances.draftHint')"
                         class="border-transparent"
                     >
                         <FileClock class="h-3.5 w-3.5" />

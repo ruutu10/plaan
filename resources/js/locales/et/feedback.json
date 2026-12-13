@@ -1,0 +1,10 @@
+{
+    "title": "Teata veast",
+    "submit": "Saada",
+    "addScreenshot": "Lisa ekraanipilt",
+    "removeScreenshot": "Eemalda ekraanipilt",
+    "name": "Sinu nimi",
+    "message": "Vea kirjeldus",
+    "messagePlaceholder": "Mis juhtus? Kuidas süsteem oleks pidanud käituma? Kuidas viga testimiseks korrata?",
+    "sent": "Edastatud tehnikatiimile"
+}

@@ -3,6 +3,7 @@ import { useHttp } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
 import R10Input from '@/components/r10/R10Input.vue';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/api/teams';
 import type { ManagedTeam, ManagedTeamFormData } from '@/types';
 
@@ -19,12 +20,12 @@ async function save(): Promise<void> {
         emit('created', data);
         open.value = false;
 
-        toast.success('Tiim loodud.');
+        toast.success(t('admin.createTeam.created'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Tiimi loomine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('admin.createTeam.failed'));
         }
     }
 }
@@ -33,9 +34,9 @@ async function save(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Uus tiim"
-        description="Loo tiim ja lisa sellele hiljem liikmeid. Tiimi omanik oled sina."
-        submit-label="Lisa tiim"
+        :title="$t('teams.create.title')"
+        :description="$t('admin.createTeam.description')"
+        :submit-label="$t('admin.createTeam.submit')"
         :processing="form.processing"
         test-id-prefix="create-team"
         @opened="form.resetAndClearErrors()"
@@ -43,9 +44,9 @@ async function save(): Promise<void> {
     >
         <R10Input
             v-model="form.name"
-            label="Nimi"
+            :label="$t('common.fields.name')"
             required
-            placeholder="Tiimi nimi"
+            :placeholder="$t('teams.fields.name')"
             :error="form.errors.name"
             error-test-id="create-team-name-error"
         />

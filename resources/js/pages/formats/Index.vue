@@ -12,6 +12,7 @@ import R10Table from '@/components/r10/R10Table.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { useResource } from '@/composables/useResource';
+import { t } from '@/lib/i18n';
 import {
     claudeLogs as reasoningLogsApi,
     index as formatsApi,
@@ -22,24 +23,24 @@ import type { Format, FormatTeamOption } from '@/types';
 const columns: ListingColumn<Format>[] = [
     {
         id: 'name',
-        label: 'Formaat',
+        label: t('formats.format'),
         sortBy: (format) => format.name,
         searchBy: (format) => [format.name, format.description],
     },
     {
         id: 'team',
-        label: 'Tiim',
+        label: t('teams.edit.eyebrow'),
         sortBy: (format) => format.teamName,
         searchBy: (format) => format.teamName,
         filterBy: (format) => format.teamName,
     },
     {
         id: 'performances',
-        label: 'Etendusi',
+        label: t('formats.index.columns.performances'),
         sortBy: (format) => format.performanceCount ?? 0,
         sortDescFirst: true,
     },
-    { label: 'Tegevused', align: 'right', srOnly: true },
+    { label: t('common.table.actions'), align: 'right', srOnly: true },
 ];
 
 const teams = ref<FormatTeamOption[]>([]);
@@ -72,7 +73,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Formaadid',
+                title: t('nav.formats'),
                 href: index(),
             },
         ],
@@ -91,14 +92,14 @@ function openReasoningLog(format: Format): void {
 </script>
 
 <template>
-    <Head title="Formaadid" />
+    <Head :title="$t('nav.formats')" />
 
     <R10Page>
         <div class="flex flex-wrap items-start justify-between gap-4">
             <StepHeader
-                eyebrow="Haldus"
-                title="Formaadid"
-                lead="Sinu tiimide formaadid. Ava formaat, et muuta selle nime, kirjeldust või omanikku."
+                :eyebrow="$t('admin.eyebrow')"
+                :title="$t('nav.formats')"
+                :lead="$t('formats.index.lead')"
             />
 
             <R10Button
@@ -107,21 +108,21 @@ function openReasoningLog(format: Format): void {
                 @click="createOpen = true"
             >
                 <Plus class="h-4 w-4" />
-                Uus formaat
+                {{ $t('formats.create.title') }}
             </R10Button>
         </div>
 
         <R10Table
             :columns="columns"
             :rows="formats"
-            search-placeholder="Otsi formaati või tiimi…"
-            no-matches-text="Otsingule vastavaid formaate pole."
+            :search-placeholder="$t('formats.index.searchPlaceholder')"
+            :no-matches-text="$t('formats.index.noMatches')"
             :row-href="(format) => edit(format.id).url"
             :load-failed="loadFailed"
             row-test-id="format-row"
             skeleton-test-id="format-skeleton-row"
-            empty-text="Ühtegi formaati pole veel sisestatud. Lisa esimene nupuga „Uus formaat“."
-            error-text="Formaatide laadimine ebaõnnestus. Proovi lehte värskendada."
+            :empty-text="$t('formats.index.empty')"
+            :error-text="$t('formats.index.error')"
         >
             <template #row="{ row: format }">
                 <td class="px-5 py-4 align-top">
@@ -150,25 +151,29 @@ function openReasoningLog(format: Format): void {
                         <button
                             v-if="format.reasoningLogCount > 0"
                             type="button"
-                            title="Vaata impordi põhjendusi"
+                            :title="$t('plankaImport.reasoningLog.open')"
                             data-test="format-reasoning-log-button"
                             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-navy hover:text-r10-navy"
                             @click="openReasoningLog(format)"
                         >
                             <Sparkles class="h-3.5 w-3.5" />
-                            <span class="sr-only">Põhjendused</span>
+                            <span class="sr-only">{{
+                                $t('plankaImport.reasoningLog.short')
+                            }}</span>
                         </button>
 
                         <button
                             v-if="format.canEdit"
                             type="button"
-                            title="Kustuta formaat"
+                            :title="$t('formats.delete.title')"
                             data-test="delete-format-button"
                             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                             @click="openDelete(format)"
                         >
                             <Trash2 class="h-3.5 w-3.5" />
-                            <span class="sr-only">Kustuta</span>
+                            <span class="sr-only">{{
+                                $t('common.actions.delete')
+                            }}</span>
                         </button>
                     </div>
                 </td>

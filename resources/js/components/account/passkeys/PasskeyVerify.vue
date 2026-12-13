@@ -51,8 +51,9 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
                     <KeyRound v-else class="h-4 w-4" />
                     {{
                         isLoading
-                            ? (props.loadingLabel ?? 'Autendin...')
-                            : (props.label ?? 'Logi sisse pääsuvõtmega')
+                            ? (props.loadingLabel ??
+                              $t('account.passkeys.verifying'))
+                            : (props.label ?? $t('account.passkeys.login'))
                     }}
                 </R10Button>
 
@@ -73,7 +74,7 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
                 class="relative flex justify-center font-r10-body text-xs font-bold tracking-[0.08em] uppercase"
             >
                 <span class="bg-white px-2 text-r10-grey-500">
-                    {{ props.separator ?? 'Või jätka e-postiga' }}
+                    {{ props.separator ?? $t('account.passkeys.orEmail') }}
                 </span>
             </div>
         </div>

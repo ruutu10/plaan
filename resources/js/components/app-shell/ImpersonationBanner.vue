@@ -23,9 +23,11 @@ const user = computed(() => page.props.auth.user);
     >
         <span class="flex items-center gap-2">
             <VenetianMask class="size-4 shrink-0" />
-            <span>
-                Oled sisse logitud kasutajana <strong>{{ user.name }}</strong>
-            </span>
+            <i18n-t keypath="nav.impersonating" tag="span">
+                <template #name>
+                    <strong>{{ user.name }}</strong>
+                </template>
+            </i18n-t>
         </span>
         <Link
             :href="stopImpersonating()"
@@ -34,7 +36,7 @@ const user = computed(() => page.props.auth.user);
             class="cursor-pointer rounded-full bg-r10-navy px-3 py-1 text-xs font-bold tracking-[0.06em] text-white uppercase transition hover:bg-r10-navy/85"
             @click="() => router.flushAll()"
         >
-            Tagasi oma kontole ({{ impersonator.name }})
+            {{ $t('nav.stopImpersonating', { name: impersonator.name }) }}
         </Link>
     </div>
 </template>

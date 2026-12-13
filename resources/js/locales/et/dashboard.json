@@ -1,0 +1,30 @@
+{
+    "upcoming": {
+        "title": "Tulevased etendused",
+        "lead": "Etendused, mis on veel ees."
+    },
+    "next": {
+        "title": "Järgmine etendus",
+        "startsAt": "Algus {time}",
+        "none": "Ühtegi etendust pole plaanis."
+    },
+    "missingPlans": {
+        "title": "Puuduvad tehnikaplaanid",
+        "window": "Arvesse lähevad ainult järgmise {days} päeva etendused."
+    },
+    "today": {
+        "title": "Tänaste etenduste tehnikaplaanid",
+        "planMissing": "Tehnikaplaan puudub",
+        "none": "Täna ei ole ühtegi etendust."
+    },
+    "mine": {
+        "title": "Minu järgmised etendused",
+        "lead": "Õhtud, kus sa esined või oled meeskonnas.",
+        "now": "Praegu",
+        "empty": "Sind ei ole ühelegi etendusele kirja pandud."
+    },
+    "latest": {
+        "title": "Viimati esitatud tehnikaplaanid",
+        "lead": "Uuemad eespool."
+    }
+}

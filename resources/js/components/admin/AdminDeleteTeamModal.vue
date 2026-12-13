@@ -19,21 +19,23 @@ const formatCount = computed(() => props.team?.formatCount ?? 0);
 <template>
     <R10ConfirmDelete
         v-model:open="open"
-        title="Kustuta tiim"
+        :title="$t('teams.delete.title')"
         :action="action"
-        success-toast="Tiim kustutatud."
+        :success-toast="$t('admin.deleteTeam.deleted')"
         test-id-prefix="team-delete"
         @deleted="emit('deleted')"
     >
         <template #description>
-            Kas kustutada tiim „{{ team?.name }}“? See kaob nimekirjast, kuid
-            jääb andmebaasi alles.
+            {{ $t('admin.deleteTeam.confirm', { team: team?.name }) }}
         </template>
 
         <template v-if="memberCount > 0 || formatCount > 0" #warning>
-            {{ memberCount }} liiget kaotavad ligipääsu ja viiakse üle mõnda
-            teise oma tiimi, kui neil see on. {{ formatCount }} formaati jäävad
-            alles, kuid ilma haldava tiimita.
+            {{
+                $t('admin.deleteTeam.warning', {
+                    members: memberCount,
+                    formats: formatCount,
+                })
+            }}
         </template>
     </R10ConfirmDelete>
 </template>

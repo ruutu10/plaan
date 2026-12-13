@@ -64,11 +64,11 @@ const dashboardUrl = computed(() => dashboard().url);
 
                     <Link
                         :href="manual()"
-                        title="Abi"
+                        :title="$t('nav.help')"
                         class="shrink-0 text-white/80 transition hover:text-r10-orange"
                     >
                         <CircleQuestionMark class="size-5" />
-                        <span class="sr-only">Abi</span>
+                        <span class="sr-only">{{ $t('nav.help') }}</span>
                     </Link>
 
                     <nav v-if="user" class="flex items-center gap-3">
@@ -76,7 +76,7 @@ const dashboardUrl = computed(() => dashboard().url);
                             :href="dashboardUrl"
                             class="font-r10-body text-xs font-bold tracking-[0.06em] text-white/80 uppercase transition hover:text-r10-orange"
                         >
-                            Töölaud
+                            {{ $t('nav.dashboard') }}
                         </Link>
                         <span
                             class="hidden max-w-[180px] truncate border-l border-white/15 pl-3 font-r10-body text-sm font-semibold text-white sm:inline"
@@ -90,7 +90,7 @@ const dashboardUrl = computed(() => dashboard().url);
                             class="cursor-pointer font-r10-body text-xs font-bold tracking-[0.06em] text-white/70 uppercase transition hover:text-r10-orange"
                             @click="() => router.flushAll()"
                         >
-                            Logi välja
+                            {{ $t('nav.logout') }}
                         </Link>
                     </nav>
 
@@ -99,7 +99,7 @@ const dashboardUrl = computed(() => dashboard().url);
                         :href="login()"
                         class="rounded-full bg-r10-orange px-5 py-2 font-r10-body text-xs font-bold tracking-[0.06em] text-r10-navy uppercase transition hover:bg-r10-orange-600"
                     >
-                        Logi sisse
+                        {{ $t('nav.login') }}
                     </Link>
                 </div>
             </div>

@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import Diamond from '@/components/r10/Diamond.vue';
 import R10Input from '@/components/r10/R10Input.vue';
 import R10Textarea from '@/components/r10/R10Textarea.vue';
+import { t } from '@/lib/i18n';
 import { discardAttachment } from '@/lib/technical-plan/attachments';
 import { isIntermission } from '@/lib/technical-plan/intermissions';
 import { collapseScenes, nextSceneId } from '@/lib/technical-plan/plan';
@@ -38,13 +39,10 @@ const scene = computed<Scene | undefined>(() =>
     plan.scenes.find((candidate) => candidate.id === props.sceneId),
 );
 
-const LIGHT_PRESETS = [
-    'kiire blackout',
-    'üldvalgus',
-    'spot valgus lava keskel',
-    'väga hämar sinine valgus',
-    'fadeout 1s',
-];
+/** One-tap light requests, appended to the scene's own text as written. */
+const LIGHT_PRESETS = (
+    ['blackout', 'general', 'centerSpot', 'dimBlue', 'fadeout'] as const
+).map((preset) => t(`technicalPlan.scene.lightPresets.${preset}`));
 
 function appendLight(text: string): void {
     const current = scene.value;
@@ -136,7 +134,7 @@ async function remove(): Promise<void> {
             />
             <button
                 type="button"
-                title="Ava/sulge"
+                :title="$t('technicalPlan.scene.toggle')"
                 class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-left text-white sm:gap-2.5"
                 @click="toggle"
             >
@@ -163,14 +161,18 @@ async function remove(): Promise<void> {
                     class="min-w-0 overflow-hidden font-r10-display text-sm font-semibold tracking-[0.03em] text-ellipsis whitespace-nowrap uppercase"
                 >
                     {{ num }}:
-                    {{ scene.name?.trim() ? scene.name : 'Nimeta stseen' }}
+                    {{
+                        scene.name?.trim()
+                            ? scene.name
+                            : $t('technicalPlan.scene.untitled')
+                    }}
                 </span>
             </button>
             <div class="ml-auto flex shrink-0 gap-2">
                 <button
                     type="button"
-                    title="Kopeeri"
-                    aria-label="Kopeeri"
+                    :title="$t('common.actions.copy')"
+                    :aria-label="$t('common.actions.copy')"
                     class="flex cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 p-1.5 text-white transition hover:border-r10-orange hover:text-r10-orange"
                     @click="duplicate"
                 >
@@ -178,8 +180,8 @@ async function remove(): Promise<void> {
                 </button>
                 <button
                     type="button"
-                    title="Kustuta"
-                    aria-label="Kustuta"
+                    :title="$t('common.actions.delete')"
+                    :aria-label="$t('common.actions.delete')"
                     :class="[
                         'flex items-center justify-center rounded-full border border-white/20 bg-white/10 p-1.5 text-white transition',
                         canRemove()
@@ -197,26 +199,27 @@ async function remove(): Promise<void> {
             <div class="flex flex-col gap-2">
                 <R10Input
                     v-model="scene.name"
-                    label="Nimi"
+                    :label="$t('common.fields.name')"
                     data-test="scene-name"
-                    placeholder="Nt 'lavale tulek' või 'järgmise mängu tutvustus'"
+                    :placeholder="$t('technicalPlan.scene.namePlaceholder')"
                 />
                 <R10Textarea
                     v-model="scene.notes"
-                    label="Kirjeldus"
+                    :label="$t('formats.fields.description')"
                     placeholder=""
                 />
                 <p class="text-xs text-r10-grey-500">
-                    Mis selles stseenis või üleminekus toimub peale heli ja
-                    valguse — nt mis stseeni alustab või lõpetab.
+                    {{ $t('technicalPlan.scene.notesHint') }}
                 </p>
             </div>
             <div class="grid grid-cols-1 gap-4">
                 <div class="flex flex-col gap-2">
                     <R10Textarea
                         v-model="scene.light"
-                        label="Valgus"
-                        placeholder="Valguse soovid, nt 'Spot lava keskele' või 'punane hämar valgus üle kogu lava'"
+                        :label="$t('technicalPlan.document.columns.light')"
+                        :placeholder="
+                            $t('technicalPlan.scene.lightPlaceholder')
+                        "
                     />
                     <div class="flex flex-wrap gap-1.5">
                         <button

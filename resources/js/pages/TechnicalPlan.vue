@@ -22,6 +22,7 @@ import StandardInfoStep from '@/components/technical-plan/wizard/steps/StandardI
 import UnsavedChangesNotice from '@/components/technical-plan/wizard/UnsavedChangesNotice.vue';
 import R10Layout from '@/layouts/R10Layout.vue';
 import { failureMessage, requestJson } from '@/lib/http';
+import { t } from '@/lib/i18n';
 import {
     clearDraft,
     draftHoldsWork,
@@ -267,7 +268,11 @@ const stepComponents = [
     NotesStep,
 ];
 
-const nextLabel = computed(() => (step.value === 5 ? 'Vaata üle' : 'Edasi'));
+const nextLabel = computed(() =>
+    step.value === 5
+        ? t('technicalPlan.wizard.toReview')
+        : t('technicalPlan.wizard.next'),
+);
 
 /**
  * Every plan names the night it is for — the performer whose evening is not on
@@ -360,8 +365,7 @@ function reset(): void {
     moveToWizardAddress();
 }
 
-const REPLACE_DRAFT_PROMPT =
-    'Selles brauseris on pooleli uus plaan, mida pole salvestatud. Kui jätkad, see kustutatakse.';
+const REPLACE_DRAFT_PROMPT = t('technicalPlan.wizard.replaceDraftPrompt');
 
 /**
  * Whether the plan on screen can be offered as the basis of a new one: it has
@@ -470,7 +474,7 @@ async function sendLoginLink(email: string): Promise<void> {
     const trimmed = email.trim();
 
     if (!trimmed) {
-        loginError.value = 'Sisesta e-post.';
+        loginError.value = t('technicalPlan.wizard.login.emailMissing');
 
         return;
     }
@@ -498,8 +502,7 @@ async function sendLoginLink(email: string): Promise<void> {
     }
 
     loginError.value =
-        (data.message as string) ??
-        'Lingi saatmine ebaõnnestus. Proovi uuesti.';
+        (data.message as string) ?? t('technicalPlan.wizard.login.sendFailed');
 }
 
 /* ---- Save / submit --------------------------------------------------- */
@@ -622,11 +625,11 @@ async function savePlan(submit: boolean, force = false): Promise<boolean> {
         );
 
         saveError.value = keyRejected
-            ? 'Seda plaani enam pole — see on vahepeal kustutatud. Sisu uue plaanina saatmiseks vajuta vasakul „Alusta otsast“.'
+            ? t('technicalPlan.wizard.planGone')
             : failureMessage(
                   status,
                   data,
-                  'Plaani salvestamine ebaõnnestus. Proovi uuesti.',
+                  t('technicalPlan.wizard.saveFailed'),
               );
 
         return false;
@@ -859,7 +862,7 @@ async function aiReview(): Promise<void> {
         aiError.value = failureMessage(
             status,
             data,
-            'AI ülevaatus ebaõnnestus. Proovi hetke pärast uuesti.',
+            t('technicalPlan.review.ai.failed'),
         );
     }
 }
@@ -926,9 +929,12 @@ watch(
 </script>
 
 <template>
-    <Head title="Etenduse tehnikaplaan" />
+    <Head :title="$t('technicalPlan.review.readOnly.title')" />
 
-    <R10Layout title="Etenduse tehnikaplaan" :no-print-header="true">
+    <R10Layout
+        :title="$t('technicalPlan.review.readOnly.title')"
+        :no-print-header="true"
+    >
         <div
             class="r10-print-sheet mx-auto flex max-w-[1160px] flex-wrap items-start gap-6 px-4 pt-6 pb-12 sm:px-6 sm:pt-9 sm:pb-16 lg:gap-[30px]"
         >
@@ -1015,15 +1021,20 @@ watch(
                             class="order-2 sm:order-none"
                             @click="goBack"
                         >
-                            Tagasi
+                            {{ $t('common.actions.back') }}
                         </R10Button>
                         <span
                             class="order-1 w-full text-center text-xs font-bold tracking-[0.1em] text-r10-grey-500 uppercase sm:order-none sm:ml-auto sm:w-auto sm:text-left"
                         >
                             <template v-if="!performanceChosen">
-                                Vali etendus, et edasi liikuda
+                                {{ $t('technicalPlan.wizard.pickPerformance') }}
                             </template>
-                            <template v-else>Samm {{ step + 1 }} / 7</template>
+                            <template v-else>{{
+                                $t('technicalPlan.wizard.stepOf', {
+                                    step: step + 1,
+                                    count: 7,
+                                })
+                            }}</template>
                         </span>
                         <R10Button
                             v-if="step < 6"

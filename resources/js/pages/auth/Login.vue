@@ -11,6 +11,7 @@ import R10Notice from '@/components/r10/R10Notice.vue';
 import TeamInvitationAlert from '@/components/teams/TeamInvitationAlert.vue';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
+import { t } from '@/lib/i18n';
 import { register } from '@/routes';
 import { redirect as authentikRedirect } from '@/routes/auth/authentik';
 import { magicLink, store } from '@/routes/login';
@@ -19,8 +20,8 @@ import type { TeamInvitationContext } from '@/types';
 
 defineOptions({
     layout: {
-        title: 'Logi sisse',
-        description: 'Vali, kuidas soovid ennast tuvastada',
+        title: t('auth.login.title'),
+        description: t('auth.login.description'),
     },
 });
 
@@ -86,7 +87,7 @@ function submitOnEnter(event: KeyboardEvent): void {
 </script>
 
 <template>
-    <Head title="Logi sisse" />
+    <Head :title="$t('auth.login.title')" />
 
     <R10Notice v-if="status" tone="success" class="mb-4">
         {{ status }}
@@ -111,7 +112,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                 data-test="authentik-login-link"
             >
                 <LogIn class="h-4 w-4" />
-                Jätka R10 kontoga (Planka)
+                {{ $t('auth.login.sso') }}
             </R10Button>
         </template>
     </PasskeyVerify>
@@ -128,12 +129,12 @@ function submitOnEnter(event: KeyboardEvent): void {
                 v-model="email"
                 type="email"
                 name="email"
-                label="E-post"
+                :label="$t('common.fields.email')"
                 required
                 autofocus
                 :tabindex="1"
                 autocomplete="email"
-                placeholder="nimi@näide.ee"
+                :placeholder="$t('common.fields.emailPlaceholder')"
                 :error="errors.email ?? linkForm.errors.email"
                 @keydown.enter="submitOnEnter"
             />
@@ -156,7 +157,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                 >
                     <Spinner v-if="linkForm.processing" />
                     <Mail v-else class="h-4 w-4" />
-                    Saada sisselogimislink
+                    {{ $t('auth.login.sendLink') }}
                 </R10Button>
 
                 <R10Button
@@ -169,11 +170,11 @@ function submitOnEnter(event: KeyboardEvent): void {
                     @click="enterPassword"
                 >
                     <Lock class="h-4 w-4" />
-                    Sisesta parool
+                    {{ $t('auth.login.enterPassword') }}
                 </R10Button>
 
                 <p class="mt-1 text-center text-xs text-r10-grey-500">
-                    Sisselogimislink saadetakse e-postiga ja kehtib 30 minutit.
+                    {{ $t('auth.login.linkNote') }}
                 </p>
             </div>
 
@@ -184,11 +185,11 @@ function submitOnEnter(event: KeyboardEvent): void {
                         id="password"
                         ref="passwordField"
                         name="password"
-                        label="Parool"
+                        :label="$t('common.fields.password')"
                         required
                         :tabindex="2"
                         autocomplete="current-password"
-                        placeholder="Parool"
+                        :placeholder="$t('common.fields.password')"
                         :error="errors.password"
                     />
                     <TextLink
@@ -197,7 +198,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                         class="text-sm"
                         :tabindex="5"
                     >
-                        Unustasid parooli?
+                        {{ $t('auth.forgotPassword.title') }}
                     </TextLink>
                 </div>
 
@@ -207,7 +208,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                         class="flex items-center space-x-3 text-sm text-r10-grey-700"
                     >
                         <Checkbox id="remember" name="remember" :tabindex="3" />
-                        <span>Jäta mind meelde</span>
+                        <span>{{ $t('auth.login.remember') }}</span>
                     </label>
                 </div>
 
@@ -220,7 +221,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                     data-test="login-button"
                 >
                     <Spinner v-if="processing" />
-                    Logi sisse
+                    {{ $t('auth.login.title') }}
                 </R10Button>
 
                 <button
@@ -230,13 +231,13 @@ function submitOnEnter(event: KeyboardEvent): void {
                     data-test="back-to-login-methods"
                     @click="enteringPassword = false"
                 >
-                    Vali muu sisselogimisviis
+                    {{ $t('auth.login.otherMethod') }}
                 </button>
             </template>
         </div>
 
         <div class="text-center text-sm text-r10-grey-500">
-            Pole veel kontot?
+            {{ $t('auth.login.noAccount') }}
             <TextLink
                 :href="
                     register({
@@ -248,7 +249,7 @@ function submitOnEnter(event: KeyboardEvent): void {
                 :tabindex="5"
                 data-test="register-link"
             >
-                Registreeru
+                {{ $t('auth.register.pageTitle') }}
             </TextLink>
         </div>
     </Form>

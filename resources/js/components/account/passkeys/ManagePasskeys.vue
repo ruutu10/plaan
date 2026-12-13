@@ -33,8 +33,8 @@ const handleRegisterSuccess = () => {
     <div v-if="canManagePasskeys" class="space-y-6">
         <Heading
             variant="small"
-            title="Pääsuvõtmed"
-            description="Halda oma pääsuvõtmeid paroolivabaks sisselogimiseks"
+            :title="$t('account.passkeys.title')"
+            :description="$t('account.passkeys.description')"
         />
 
         <div class="overflow-hidden rounded-lg border border-border">
@@ -53,7 +53,7 @@ const handleRegisterSuccess = () => {
                 >
                     <KeyRound class="h-7 w-7 text-muted-foreground" />
                 </div>
-                <p class="font-medium">Pääsuvõtmeid pole veel</p>
+                <p class="font-medium">{{ $t('account.passkeys.empty') }}</p>
             </div>
         </div>
 

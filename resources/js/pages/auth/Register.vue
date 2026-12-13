@@ -6,6 +6,7 @@ import R10Button from '@/components/r10/R10Button.vue';
 import R10Input from '@/components/r10/R10Input.vue';
 import TeamInvitationAlert from '@/components/teams/TeamInvitationAlert.vue';
 import { Spinner } from '@/components/ui/spinner';
+import { t } from '@/lib/i18n';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 import type { TeamInvitationContext } from '@/types';
@@ -17,14 +18,14 @@ defineProps<{
 
 defineOptions({
     layout: {
-        title: 'Loo konto',
-        description: 'Sisesta oma andmed, et konto luua',
+        title: t('auth.register.title'),
+        description: t('auth.register.description'),
     },
 });
 </script>
 
 <template>
-    <Head title="Registreeru" />
+    <Head :title="$t('auth.register.pageTitle')" />
 
     <TeamInvitationAlert
         v-if="teamInvitation"
@@ -44,12 +45,12 @@ defineOptions({
                 id="name"
                 type="text"
                 name="name"
-                label="Nimi"
+                :label="$t('common.fields.name')"
                 required
                 autofocus
                 :tabindex="1"
                 autocomplete="name"
-                placeholder="Ees- ja perekonnanimi"
+                :placeholder="$t('common.fields.fullNamePlaceholder')"
                 :error="errors.name"
             />
 
@@ -57,22 +58,22 @@ defineOptions({
                 id="email"
                 type="email"
                 name="email"
-                label="E-post"
+                :label="$t('common.fields.email')"
                 required
                 :tabindex="2"
                 autocomplete="email"
-                placeholder="nimi@näide.ee"
+                :placeholder="$t('common.fields.emailPlaceholder')"
                 :error="errors.email"
             />
 
             <PasswordInput
                 id="password"
                 name="password"
-                label="Parool"
+                :label="$t('common.fields.password')"
                 required
                 :tabindex="3"
                 autocomplete="new-password"
-                placeholder="Parool"
+                :placeholder="$t('common.fields.password')"
                 :passwordrules="passwordRules"
                 :error="errors.password"
             />
@@ -80,11 +81,11 @@ defineOptions({
             <PasswordInput
                 id="password_confirmation"
                 name="password_confirmation"
-                label="Kinnita parool"
+                :label="$t('common.fields.passwordConfirmation')"
                 required
                 :tabindex="4"
                 autocomplete="new-password"
-                placeholder="Kinnita parool"
+                :placeholder="$t('common.fields.passwordConfirmation')"
                 :passwordrules="passwordRules"
                 :error="errors.password_confirmation"
             />
@@ -98,12 +99,12 @@ defineOptions({
                 data-test="register-user-button"
             >
                 <Spinner v-if="processing" />
-                Loo konto
+                {{ $t('auth.register.title') }}
             </R10Button>
         </div>
 
         <div class="text-center text-sm text-r10-grey-500">
-            Kas sul on juba konto?
+            {{ $t('auth.register.haveAccount') }}
             <TextLink
                 :href="
                     teamInvitation
@@ -117,7 +118,7 @@ defineOptions({
                 :tabindex="6"
                 data-test="team-invitation-login-link"
             >
-                Logi sisse
+                {{ $t('auth.login.title') }}
             </TextLink>
         </div>
     </Form>

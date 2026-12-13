@@ -5,6 +5,7 @@ import type { Component } from 'vue';
 import R10Dialog from '@/components/r10/R10Dialog.vue';
 import R10Dropzone from '@/components/r10/R10Dropzone.vue';
 import RadioPills from '@/components/r10/RadioPills.vue';
+import { t } from '@/lib/i18n';
 import {
     acceptAttribute,
     extensionHint,
@@ -57,9 +58,21 @@ const SOUND_COLLECTION = 'sound';
 type Source = 'upload' | 'url' | 'reuse';
 
 const SOURCES: { value: Source; label: string; icon: Component }[] = [
-    { value: 'upload', label: 'Laadi üles', icon: Upload },
-    { value: 'url', label: 'Link', icon: Link },
-    { value: 'reuse', label: 'Vali olemasolev', icon: Music },
+    {
+        value: 'upload',
+        label: t('technicalPlan.soundDialog.sources.upload'),
+        icon: Upload,
+    },
+    {
+        value: 'url',
+        label: t('technicalPlan.soundDialog.sources.url'),
+        icon: Link,
+    },
+    {
+        value: 'reuse',
+        label: t('technicalPlan.soundDialog.sources.reuse'),
+        icon: Music,
+    },
 ];
 
 const source = ref<Source>('upload');
@@ -232,7 +245,9 @@ const ownSounds = computed(() => {
 
             rows.push({
                 file,
-                scene: scene.name.trim() || `Stseen ${index + 1}`,
+                scene:
+                    scene.name.trim() ||
+                    t('technicalPlan.scene.numbered', { num: index + 1 }),
             });
         });
     });
@@ -320,8 +335,8 @@ const rowClass =
 <template>
     <R10Dialog
         v-model:open="open"
-        title="Lisa heli"
-        description="Laadi helifail üles või lisa link (Spotify, YouTube vms), kust seda mängida."
+        :title="$t('technicalPlan.soundDialog.title')"
+        :description="$t('technicalPlan.soundDialog.description')"
     >
         <div class="flex flex-col gap-4">
             <RadioPills v-model="source" compact :options="SOURCES" />
@@ -329,8 +344,12 @@ const rowClass =
             <R10Dropzone
                 v-if="source === 'upload'"
                 compact
-                label="Vali helifail"
-                :hint="`Lubatud: ${soundExtensionHint}`"
+                :label="$t('technicalPlan.soundDialog.chooseFile')"
+                :hint="
+                    $t('technicalPlan.files.allowed', {
+                        extensions: soundExtensionHint,
+                    })
+                "
                 :accept="soundAccept"
                 @files="onFile"
             />
@@ -339,7 +358,9 @@ const rowClass =
                 <input
                     v-model="url"
                     type="url"
-                    placeholder="Link helifailile (https://…)"
+                    :placeholder="
+                        $t('technicalPlan.soundDialog.urlPlaceholder')
+                    "
                     :class="fieldClass"
                     @keydown.enter.prevent="addLink"
                 />
@@ -355,25 +376,23 @@ const rowClass =
                         ]"
                         @click="addLink"
                     >
-                        Salvesta
+                        {{ $t('common.actions.save') }}
                     </button>
                 </div>
             </template>
 
             <template v-else>
                 <p v-if="loadingOthers" class="text-sm text-r10-grey-500">
-                    Otsin varem lisatud helisid…
+                    {{ $t('technicalPlan.soundDialog.searching') }}
                 </p>
                 <p
                     v-else-if="allAlreadyOnScene"
                     class="text-sm text-r10-grey-500"
                 >
-                    Kõik su üleslaaditud helifailid on juba selles stseenis.
-                    Laadi uus üles või lisa link.
+                    {{ $t('technicalPlan.soundDialog.allOnScene') }}
                 </p>
                 <p v-else-if="!hasReusable" class="text-sm text-r10-grey-500">
-                    Sul pole veel ühtegi üleslaaditud helifaili. Laadi esimene
-                    üles või lisa link.
+                    {{ $t('technicalPlan.soundDialog.none') }}
                 </p>
 
                 <div
@@ -384,7 +403,7 @@ const rowClass =
                         <div
                             class="font-r10-body text-[11px] font-bold tracking-[0.16em] text-r10-grey-500 uppercase"
                         >
-                            Sellel plaanil
+                            {{ $t('technicalPlan.soundDialog.onThisPlan') }}
                         </div>
                         <button
                             v-for="row in ownSounds"
@@ -416,7 +435,7 @@ const rowClass =
                         <div
                             class="font-r10-body text-[11px] font-bold tracking-[0.16em] text-r10-grey-500 uppercase"
                         >
-                            Sinu teistelt plaanidelt
+                            {{ $t('technicalPlan.soundDialog.fromOtherPlans') }}
                         </div>
                         <button
                             v-for="sound in offeredOtherSounds"

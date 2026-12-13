@@ -9,9 +9,9 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Abi" />
+    <Head :title="$t('nav.help')" />
 
-    <R10Layout title="Abi">
+    <R10Layout :title="$t('nav.help')">
         <main class="mx-auto max-w-[860px] px-4 pt-10 pb-16 sm:px-6">
             <article
                 class="markdown rounded-[22px] border border-r10-grey-200 bg-white px-5 py-8 shadow-[0_6px_18px_rgba(10,14,23,0.1)] sm:px-10 sm:py-12"

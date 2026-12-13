@@ -1,0 +1,63 @@
+{
+    "appearance": {
+        "light": "Hele",
+        "dark": "Tume",
+        "system": "Süsteemne"
+    },
+    "delete": {
+        "title": "Kustuta konto",
+        "description": "Kustuta oma konto ja kõik selle andmed",
+        "warningTitle": "Hoiatus",
+        "warning": "Ole ettevaatlik, seda toimingut ei saa tagasi võtta.",
+        "confirmTitle": "Kas soovid kindlasti oma konto kustutada?",
+        "confirmDescription": "Koos kontoga kustutatakse jäädavalt kõik selle andmed. Kinnitamiseks sisesta oma parool."
+    },
+    "passkeys": {
+        "title": "Pääsuvõtmed",
+        "description": "Halda oma pääsuvõtmeid paroolivabaks sisselogimiseks",
+        "empty": "Pääsuvõtmeid pole veel",
+        "added": "Lisatud {when}",
+        "lastUsed": "Viimati kasutatud {when}",
+        "remove": "Eemalda pääsuvõti",
+        "removing": "Eemaldan...",
+        "removeConfirm": "Kas soovid kindlasti eemaldada pääsuvõtme „{name}“? Sa ei saa seda enam sisselogimiseks kasutada.",
+        "unsupported": "Pääsuvõtmed ei ole selles brauseris toetatud.",
+        "add": "Lisa pääsuvõti",
+        "nameLabel": "Pääsuvõtme nimi",
+        "nameHint": "Nimi aitab sul seda pääsuvõtit hiljem ära tunda.",
+        "namePlaceholder": "nt MacBook Pro, iPhone",
+        "register": "Registreeri pääsuvõti",
+        "registering": "Registreerin...",
+        "login": "Logi sisse pääsuvõtmega",
+        "verifying": "Autendin...",
+        "orEmail": "Või jätka e-postiga"
+    },
+    "twoFactor": {
+        "title": "Kaheastmeline autentimine",
+        "setupKeyFailed": "Seadistusvõtme laadimine ebaõnnestus.",
+        "recoveryCodesFailed": "Taastekoodide laadimine ebaõnnestus.",
+        "description": "Halda oma kaheastmelise autentimise seadeid",
+        "disabledIntro": "Kui 2FA on sees, küsitakse sisselogimisel ka turvakoodi sinu telefoni autentimisrakendusest.",
+        "enabledIntro": "Sisselogimisel küsitakse sinult juhuslikku turvakoodi, mille leiad oma telefoni TOTP-autentimisrakendusest.",
+        "continueSetup": "Jätka seadistamist",
+        "enable": "Luba 2FA",
+        "disable": "Keela 2FA",
+        "setup": {
+            "title": "Luba kaheastmeline autentimine",
+            "description": "Lõpetamiseks skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.",
+            "enabledTitle": "Kaheastmeline autentimine on lubatud",
+            "enabledDescription": "Skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.",
+            "verifyTitle": "Kinnita autentimiskood",
+            "verifyDescription": "Sisesta 6-kohaline kood oma autentimisrakendusest",
+            "manual": "või sisesta kood käsitsi"
+        }
+    },
+    "recoveryCodes": {
+        "title": "2FA taastekoodid",
+        "description": "Taastekoodid võimaldavad taastada ligipääsu, kui kaotad oma 2FA seadme. Hoia neid turvalises paroolihaldusrakenduses.",
+        "show": "Näita taastekoode",
+        "hide": "Peida taastekoode",
+        "regenerate": "Genereeri koodid uuesti",
+        "usage": "Iga koodi saab kasutada ühe korra. Uute koodide saamiseks klõpsa ülal nupul {button}."
+    }
+}

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import R10Textarea from '@/components/r10/R10Textarea.vue';
 import RadioPills from '@/components/r10/RadioPills.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
+import { t } from '@/lib/i18n';
 import { soundErrors, stepEyebrow } from '@/lib/technical-plan/plan';
 import { usePlan, useShowValidation } from '@/lib/technical-plan/planKey';
 
@@ -12,17 +13,19 @@ const showValidation = useShowValidation();
 const errors = computed(() => soundErrors(plan.sound));
 
 const yesNo = [
-    { value: 'no' as const, label: 'Ei' },
-    { value: 'yes' as const, label: 'Jah' },
+    { value: 'no' as const, label: t('common.no') },
+    { value: 'yes' as const, label: t('common.yes') },
 ];
 </script>
 
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            :eyebrow="stepEyebrow(3, 'Heliplaan', plan.meta)"
-            title="Heliplaan"
-            lead="Mikrofonid ja instrumenti mängiv muusik."
+            :eyebrow="
+                stepEyebrow(3, $t('technicalPlan.sound.title'), plan.meta)
+            "
+            :title="$t('technicalPlan.sound.title')"
+            :lead="$t('technicalPlan.sound.lead')"
         />
 
         <div class="flex flex-col gap-[26px]">
@@ -30,11 +33,10 @@ const yesNo = [
                 <div
                     class="mb-2.5 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                 >
-                    Kas kasutad mikrofone?
+                    {{ $t('technicalPlan.sound.mics.question') }}
                 </div>
                 <p class="-mt-1 mb-2.5 text-xs text-r10-grey-500">
-                    Kui jah — kogus, paigutus ja kas töötav mikrofon või
-                    rekvisiit.
+                    {{ $t('technicalPlan.sound.mics.description') }}
                 </p>
                 <RadioPills
                     v-model="plan.sound.micsMode"
@@ -46,8 +48,10 @@ const yesNo = [
                         v-model="plan.sound.micsDetail"
                         data-test="sound-mics-detail"
                         :error="showValidation ? errors.micsDetail : ''"
-                        hint="NB! Juhtmeta käsimikrofon on saadaval ainult üks."
-                        placeholder="Nt 2 käsimikrofoni, üks kummaski lava servas"
+                        :hint="$t('technicalPlan.sound.mics.hint')"
+                        :placeholder="
+                            $t('technicalPlan.sound.mics.placeholder')
+                        "
                         min-height="80px"
                     />
                 </div>
@@ -57,11 +61,10 @@ const yesNo = [
                 <div
                     class="mb-2.5 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                 >
-                    Kasutad oma muusikut?
+                    {{ $t('technicalPlan.sound.musician.question') }}
                 </div>
                 <p class="-mt-1 mb-2.5 text-xs text-r10-grey-500">
-                    Instrument, PA vs akustiline, voolu- ja kaablivajadus, kes
-                    toob.
+                    {{ $t('technicalPlan.sound.musician.description') }}
                 </p>
                 <RadioPills
                     v-model="plan.sound.musicianMode"
@@ -72,8 +75,10 @@ const yesNo = [
                     <R10Textarea
                         v-model="plan.sound.musicianDetail"
                         :error="showValidation ? errors.musicianDetail : ''"
-                        hint="Lisa ka muusiku paigutus laval."
-                        placeholder="Nt kitarr, palun ühendada helisüsteemi, muusik istub toolil lava aknapoolses ääres"
+                        :hint="$t('technicalPlan.sound.musician.hint')"
+                        :placeholder="
+                            $t('technicalPlan.sound.musician.placeholder')
+                        "
                         min-height="80px"
                     />
                 </div>

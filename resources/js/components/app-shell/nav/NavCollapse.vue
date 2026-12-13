@@ -9,12 +9,13 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
+import { t } from '@/lib/i18n';
 
 const { isMobile, state, toggleSidebar } = useSidebar();
 
 const isCollapsed = computed(() => state.value === 'collapsed');
 const label = computed(() =>
-    isCollapsed.value ? 'Laienda paneel' : 'Peida paneel',
+    isCollapsed.value ? t('nav.expandPanel') : t('nav.collapsePanel'),
 );
 </script>
 

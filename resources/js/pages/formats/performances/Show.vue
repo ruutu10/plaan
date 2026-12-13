@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/tooltip';
 import { useResource } from '@/composables/useResource';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import {
     acceptsNewPlan,
     isStillToCome,
@@ -149,11 +150,11 @@ function nameTheTrail(performance: Performance): void {
     setLayoutProps<{ breadcrumbs: BreadcrumbItem[] }>({
         breadcrumbs: can.value.openFormat
             ? [
-                  { title: 'Formaadid', href: index() },
+                  { title: t('nav.formats'), href: index() },
                   { title: performance.formatName, href: edit(props.formatId) },
                   self,
               ]
-            : [{ title: 'Töölaud', href: dashboard() }, self],
+            : [{ title: t('nav.dashboard'), href: dashboard() }, self],
     });
 }
 
@@ -178,11 +179,9 @@ async function refreshFromPlanka(): Promise<void> {
             plankaImportApi([props.formatId, props.performanceId]),
         );
 
-        toast.success(
-            'Planka import käivitatud. Muudatused ilmuvad mõne minuti pärast.',
-        );
+        toast.success(t('performances.show.reimportStarted'));
     } catch {
-        toast.error('Planka impordi käivitamine ebaõnnestus. Proovi uuesti.');
+        toast.error(t('performances.show.reimportFailed'));
     }
 }
 
@@ -199,25 +198,37 @@ async function regeneratePlotSummary(): Promise<void> {
             plotSummaryApi([props.formatId, props.performanceId]),
         );
 
-        toast.success(
-            'Sisukokkuvõte tellitud. See ilmub mõne minuti pärast, kui subtiitrid on olemas.',
-        );
+        toast.success(t('performances.show.summaryRequested'));
     } catch {
-        toast.error('Sisukokkuvõtte tellimine ebaõnnestus. Proovi uuesti.');
+        toast.error(t('performances.show.summaryRequestFailed'));
     }
 }
 </script>
 
 <template>
-    <Head :title="performance?.title ?? performance?.formatName ?? 'Etendus'" />
+    <Head
+        :title="
+            performance?.title ??
+            performance?.formatName ??
+            $t('performances.performance')
+        "
+    />
 
     <R10Page>
         <StepHeader
-            eyebrow="Haldus"
-            :title="performance?.title ?? performance?.formatName ?? 'Etendus'"
+            :eyebrow="$t('admin.eyebrow')"
+            :title="
+                performance?.title ??
+                performance?.formatName ??
+                $t('performances.performance')
+            "
             :lead="
                 performance
-                    ? `${performance.formatName} — ${formatLocalDate(performance.startsAt)} kell ${formatLocalTime(performance.startsAt)}`
+                    ? $t('performances.show.lead', {
+                          format: performance.formatName,
+                          date: formatLocalDate(performance.startsAt),
+                          time: formatLocalTime(performance.startsAt),
+                      })
                     : undefined
             "
         />
@@ -226,7 +237,7 @@ async function regeneratePlotSummary(): Promise<void> {
             v-if="loadFailed"
             class="rounded-xl border-2 border-r10-grey-200 bg-white p-5 text-[15px] text-r10-orange-700 md:p-7"
         >
-            Etenduse laadimine ebaõnnestus. Proovi lehte värskendada.
+            {{ $t('performances.show.loadFailed') }}
         </p>
 
         <!-- Nothing has arrived yet: stand-ins the shape of the details block. -->
@@ -252,7 +263,7 @@ async function regeneratePlotSummary(): Promise<void> {
             <dl class="grid grid-cols-2 gap-4 sm:grid-cols-3">
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Kuupäev
+                        {{ $t('performances.fields.date') }}
                     </dt>
                     <dd class="text-r10-ink">
                         {{ formatLocalDate(performance.startsAt) }}
@@ -260,7 +271,7 @@ async function regeneratePlotSummary(): Promise<void> {
                 </div>
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Algusaeg
+                        {{ $t('performances.fields.time') }}
                     </dt>
                     <dd class="text-r10-ink">
                         {{ formatLocalTime(performance.startsAt) }}
@@ -268,12 +279,14 @@ async function regeneratePlotSummary(): Promise<void> {
                 </div>
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Kestus
+                        {{ $t('formats.edit.columns.duration') }}
                     </dt>
                     <dd class="text-r10-ink">
                         {{
                             performance.duration
-                                ? `${performance.duration} min`
+                                ? $t('common.minutes', {
+                                      minutes: performance.duration,
+                                  })
                                 : '—'
                         }}
                     </dd>
@@ -281,9 +294,9 @@ async function regeneratePlotSummary(): Promise<void> {
                 <div>
                     <dt
                         class="text-xs font-bold text-r10-grey-500 uppercase"
-                        title="Loetud Planka kaardilt — seda ei saa siin muuta, ainult uus import uuendab seda."
+                        :title="$t('performances.fields.locationHint')"
                     >
-                        Asukoht
+                        {{ $t('performances.fields.location') }}
                     </dt>
                     <dd class="text-r10-ink" data-test="performance-location">
                         {{ performance.location ?? '—' }}
@@ -291,7 +304,7 @@ async function regeneratePlotSummary(): Promise<void> {
                 </div>
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Esineja tiim
+                        {{ $t('performances.fields.team') }}
                     </dt>
                     <dd class="text-r10-ink">
                         {{ performance.teamName ?? '—' }}
@@ -299,7 +312,7 @@ async function regeneratePlotSummary(): Promise<void> {
                 </div>
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Olek
+                        {{ $t('admin.performances.columns.status') }}
                     </dt>
                     <dd>
                         <R10Pill
@@ -325,7 +338,7 @@ async function regeneratePlotSummary(): Promise<void> {
                      one is. -->
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Salvestus
+                        {{ $t('performances.fields.recording') }}
                     </dt>
                     <dd class="flex flex-col gap-1 text-r10-ink">
                         <a
@@ -337,7 +350,7 @@ async function regeneratePlotSummary(): Promise<void> {
                             class="inline-flex w-fit items-center gap-1.5 font-medium text-r10-navy underline underline-offset-2 hover:text-r10-orange-700"
                         >
                             <ExternalLink class="h-3.5 w-3.5" />
-                            Vaata Jellyfinis
+                            {{ $t('performances.show.watchInJellyfin') }}
                         </a>
                         <RecordingDownloadLinkButton
                             v-if="performance.recording?.canCreateDownloadLink"
@@ -357,8 +370,13 @@ async function regeneratePlotSummary(): Promise<void> {
                             {{ performance.recording.file.name }} ·
                             {{ performance.recording.file.sizeLabel }}
                             <template v-if="performance.recording.file.addedOn">
-                                · lisatud
-                                {{ performance.recording.file.addedOn }}
+                                ·
+                                {{
+                                    $t('performances.show.fileAdded', {
+                                        date: performance.recording.file
+                                            .addedOn,
+                                    })
+                                }}
                             </template>
                         </span>
                         <span
@@ -372,7 +390,7 @@ async function regeneratePlotSummary(): Promise<void> {
                 </div>
                 <div>
                     <dt class="text-xs font-bold text-r10-grey-500 uppercase">
-                        Planka kaart
+                        {{ $t('plankaImport.card.short') }}
                     </dt>
                     <dd class="text-r10-ink">
                         <a
@@ -384,7 +402,7 @@ async function regeneratePlotSummary(): Promise<void> {
                             class="inline-flex w-fit items-center gap-1.5 font-medium text-r10-navy underline underline-offset-2 hover:text-r10-orange-700"
                         >
                             <ExternalLink class="h-3.5 w-3.5" />
-                            Ava Plankas
+                            {{ $t('plankaImport.card.openShort') }}
                         </a>
                         <span v-else>—</span>
                     </dd>
@@ -401,7 +419,7 @@ async function regeneratePlotSummary(): Promise<void> {
                 data-test="performance-plot-summary"
             >
                 <div class="text-xs font-bold text-r10-grey-500 uppercase">
-                    Sisukokkuvõte
+                    {{ $t('performances.plotSummary.title') }}
                 </div>
                 <p
                     v-if="performance.recording.plotSummary"
@@ -412,8 +430,8 @@ async function regeneratePlotSummary(): Promise<void> {
                 <p v-else class="mt-1 text-[13px] text-r10-grey-500">
                     {{
                         performance.recording.plotSummaryState === 'abandoned'
-                            ? 'Kokkuvõtet ei õnnestunud salvestuse subtiitritest koostada.'
-                            : 'Kirjutatakse automaatselt, kui salvestuse subtiitrid on valmis.'
+                            ? $t('performances.plotSummary.abandoned')
+                            : $t('performances.plotSummary.pending')
                     }}
                 </p>
                 <div
@@ -440,8 +458,7 @@ async function regeneratePlotSummary(): Promise<void> {
                     data-test="performance-plot-summary-disclaimer"
                 >
                     <Sparkles class="mt-px h-3.5 w-3.5 shrink-0" />
-                    Kokkuvõte ja sildid on koostatud tehisaru abil salvestuse
-                    automaatsetest subtiitritest ning võivad sisaldada vigu.
+                    {{ $t('performances.plotSummary.disclaimer') }}
                 </p>
                 <!-- The crew's alone; the server says who. -->
                 <R10Button
@@ -454,7 +471,7 @@ async function regeneratePlotSummary(): Promise<void> {
                     @click="regeneratePlotSummary"
                 >
                     <Sparkles class="h-3.5 w-3.5" />
-                    Uus kokkuvõte
+                    {{ $t('performances.plotSummary.regenerate') }}
                 </R10Button>
             </div>
 
@@ -476,9 +493,13 @@ async function regeneratePlotSummary(): Promise<void> {
                 <R10BackLink
                     v-if="can.openFormat"
                     :href="edit(formatId)"
-                    label="Formaadi juurde"
+                    :label="$t('performances.show.backToFormat')"
                 />
-                <R10BackLink v-else :href="dashboard()" label="Töölauale" />
+                <R10BackLink
+                    v-else
+                    :href="dashboard()"
+                    :label="$t('performances.show.backToDashboard')"
+                />
 
                 <div class="flex flex-wrap items-center gap-2">
                     <R10Button
@@ -489,7 +510,7 @@ async function regeneratePlotSummary(): Promise<void> {
                         @click="openReasoningLog"
                     >
                         <Sparkles class="h-3.5 w-3.5" />
-                        Põhjendused
+                        {{ $t('plankaImport.reasoningLog.short') }}
                     </R10Button>
 
                     <!--
@@ -506,7 +527,7 @@ async function regeneratePlotSummary(): Promise<void> {
                         @click="reminderModalOpen = true"
                     >
                         <Mail class="h-3.5 w-3.5" />
-                        Meeldetuletus
+                        {{ $t('performances.reminder.button') }}
                     </R10Button>
 
                     <!--
@@ -548,14 +569,13 @@ async function regeneratePlotSummary(): Promise<void> {
                                                     reimport.processing,
                                             }"
                                         />
-                                        Impordi
+                                        {{ $t('performances.show.reimport') }}
                                     </R10Button>
                                 </span>
                             </TooltipTrigger>
                             <TooltipContent class="max-w-xs">
                                 <p>
-                                    Etendusel pole Planka kaarti. Importimiseks
-                                    lisa kaardi ID etenduse muutmise vaates.
+                                    {{ $t('performances.show.reimportNoCard') }}
                                 </p>
                             </TooltipContent>
                         </Tooltip>
@@ -569,7 +589,7 @@ async function regeneratePlotSummary(): Promise<void> {
                         @click="editModalOpen = true"
                     >
                         <Pencil class="h-3.5 w-3.5" />
-                        Muuda
+                        {{ $t('common.actions.edit') }}
                     </R10Button>
 
                     <R10Button
@@ -580,7 +600,7 @@ async function regeneratePlotSummary(): Promise<void> {
                         @click="deleteModalOpen = true"
                     >
                         <Trash2 class="h-3.5 w-3.5" />
-                        Kustuta
+                        {{ $t('common.actions.delete') }}
                     </R10Button>
                 </div>
             </div>
@@ -589,8 +609,8 @@ async function regeneratePlotSummary(): Promise<void> {
         <!-- The page's own error above already says the load failed. -->
         <section v-if="!loadFailed" class="mt-9">
             <R10SectionHeader
-                title="Tehnikaplaanid"
-                lead="Selle etenduse jaoks esitatud plaanid."
+                :title="$t('performances.show.plans.title')"
+                :lead="$t('performances.show.plans.lead')"
                 class="mb-4"
             >
                 <!--
@@ -636,14 +656,15 @@ async function regeneratePlotSummary(): Promise<void> {
                                         data-test="new-technical-plan-button"
                                     >
                                         <Plus class="h-3.5 w-3.5" />
-                                        Uus tehnikaplaan
+                                        {{ $t('performances.show.plans.new') }}
                                     </R10Button>
                                 </span>
                             </TooltipTrigger>
                             <TooltipContent class="max-w-xs">
                                 <p>
-                                    Etendus on ülevaatamata. Tehnikaplaani
-                                    lisamiseks muuda olekuks „Tulevane“.
+                                    {{
+                                        $t('performances.show.plans.draftHint')
+                                    }}
                                 </p>
                             </TooltipContent>
                         </Tooltip>
@@ -653,7 +674,7 @@ async function regeneratePlotSummary(): Promise<void> {
 
             <TechnicalPlanTable
                 :rows="technicalPlans"
-                empty-text="Selle etenduse jaoks pole veel ühtegi plaani esitatud."
+                :empty-text="$t('performances.show.plans.empty')"
             />
         </section>
 
