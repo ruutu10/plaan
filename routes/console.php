@@ -59,6 +59,15 @@ Schedule::command('performances:archive')
     ->weekly()
     ->description('Archive performances whose night has been played');
 
+// Daily: a draft a week past its night with nobody having confirmed it is not
+// going to be confirmed now. The hour is irrelevant against a week's cutoff.
+// The command soft-deletes on purpose — the Planka import would register a
+// hard-deleted draft again off the same card the next morning.
+Schedule::command('performances:prune-drafts')
+    ->daily()
+    ->withoutOverlapping()
+    ->description('Delete draft performances left unconfirmed a week past their date');
+
 // Weekly: it walks the whole library and only ever finds the episodes nobody
 // has described yet, so most runs have little or nothing to do
 Schedule::command('performances:summarise-backfill')
