@@ -112,6 +112,19 @@ class PerformanceTechnicianReminderTest extends TestCase
         Notification::assertNothingSent();
     }
 
+    public function test_an_archived_performance_with_a_future_date_is_not_chased(): void
+    {
+        Notification::fake();
+
+        Performance::factory()->archived()->for(Format::factory())->create([
+            'date' => now()->add('6 days')->subMinute(),
+        ]);
+
+        $this->artisan('performances:remind-missing-technicians')->assertSuccessful();
+
+        Notification::assertNothingSent();
+    }
+
     public function test_a_performance_already_being_played_is_not_chased(): void
     {
         Notification::fake();

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Enums\PerformanceStaffRole;
+use App\Enums\PerformanceStatus;
 use App\Models\Performance;
 use App\Notifications\TechnicianMissing;
 use Illuminate\Console\Attributes\Description;
@@ -93,8 +94,12 @@ class RemindAboutMissingTechnicians extends Command
 
     /**
      * The performances currently missing a technician: still to be played,
-     * vouched for, near enough for the configured lead time, and without a
-     * {@see PerformanceStaffRole::Technician} among their staff.
+     * standing as upcoming, near enough for the configured lead time, and
+     * without a {@see PerformanceStaffRole::Technician} among their staff.
+     *
+     * Upcoming rather than {@see Performance::vouchedFor()}: an archived
+     * performance has been put away, and a date in the future — set by hand
+     * or moved after archiving — does not make it a night to staff.
      *
      * @return Collection<int, Performance>
      */
@@ -104,7 +109,7 @@ class RemindAboutMissingTechnicians extends Command
         $leadDays = max(1, (int) config('performance.technician_reminders.lead_days', 7));
 
         return Performance::query()
-            ->vouchedFor()
+            ->where('status', PerformanceStatus::Upcoming)
             ->where('date', '>', $now)
             ->where('date', '<=', $now->copy()->addDays($leadDays))
             ->whereDoesntHave(
