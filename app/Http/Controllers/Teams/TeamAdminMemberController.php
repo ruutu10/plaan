@@ -76,7 +76,7 @@ class TeamAdminMemberController extends Controller
             ->where('user_id', $user->id)
             ->firstOrFail();
 
-        abort_if($membership->role === TeamRole::Owner, SymfonyResponse::HTTP_FORBIDDEN, __('Tiimi omaniku rolli ei saa muuta.'));
+        abort_if($membership->role === TeamRole::Owner, SymfonyResponse::HTTP_FORBIDDEN, __('teams.owner_role_locked'));
 
         $previousRole = $membership->role;
         $newRole = TeamRole::from($request->validated('role'));
@@ -102,7 +102,7 @@ class TeamAdminMemberController extends Controller
     {
         Gate::authorize('removeMember', $team);
 
-        abort_if($team->owner()?->is($user) ?? false, SymfonyResponse::HTTP_FORBIDDEN, __('Tiimi omanikku ei saa eemaldada.'));
+        abort_if($team->owner()?->is($user) ?? false, SymfonyResponse::HTTP_FORBIDDEN, __('teams.owner_not_removable'));
 
         $team->memberships()
             ->where('user_id', $user->id)

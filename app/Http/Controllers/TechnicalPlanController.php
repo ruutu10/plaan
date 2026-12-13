@@ -238,7 +238,7 @@ class TechnicalPlanController extends Controller
             $this->changeStatus($plan, TechnicalPlanStatus::Received, $request->user(), 'overview page');
         } elseif ($plan->status !== TechnicalPlanStatus::Received) {
             return response()->json([
-                'message' => 'Kinnitada saab ainult esitatud plaani.',
+                'message' => __('plans.confirm_not_submitted'),
                 'status' => $plan->status->value,
             ], HttpResponse::HTTP_CONFLICT);
         }
@@ -479,7 +479,7 @@ class TechnicalPlanController extends Controller
             ]);
 
             return response()->json([
-                'message' => 'See plaan on arhiveeritud ja seda ei saa enam muuta.',
+                'message' => __('plans.archived'),
                 'archived' => true,
             ], HttpResponse::HTTP_CONFLICT);
         }
@@ -605,7 +605,7 @@ class TechnicalPlanController extends Controller
             ]);
 
             return response()->json([
-                'message' => 'AI ülevaatus pole seadistatud.',
+                'message' => __('plans.ai_review.not_configured'),
             ], 422);
         }
 
@@ -621,12 +621,12 @@ class TechnicalPlanController extends Controller
             ]);
 
             return response()->json([
-                'message' => 'AI ülevaatus ebaõnnestus. Proovi hetke pärast uuesti.',
+                'message' => __('plans.ai_review.failed'),
             ], 422);
         }
 
         return response()->json([
-            'review' => $review ?: 'Tagasisidet ei saadud. Proovi uuesti.',
+            'review' => $review ?: __('plans.ai_review.empty'),
         ]);
     }
 

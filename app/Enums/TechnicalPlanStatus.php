@@ -18,12 +18,7 @@ enum TechnicalPlanStatus: string
      */
     public function label(): string
     {
-        return match ($this) {
-            self::Draft => 'Mustand',
-            self::Submitted => 'Esitatud',
-            self::Received => 'Tehniku kinnitatud',
-            self::Archived => 'Arhiveeritud',
-        };
+        return __('enums.technical_plan_status.'.$this->value);
     }
 
     /**

@@ -2,23 +2,23 @@
 @php($width = 560)
 @extends('emails.layout')
 
-@section('title', 'Sinu sisselogimislink')
+@section('title', __('emails.magic_login.title'))
 
-@section('preheader', 'Sinu sisselogimislink tehnikaplaani keskkonda.')
+@section('preheader', __('emails.magic_login.preheader'))
 
 @section('content')
     <h1 style="margin:0 0 16px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:26px; line-height:1.15; font-weight:700; letter-spacing:0.01em; text-transform:uppercase; color:#0c0f16;">
-        Tehnikaplaani esitamine
+        {{ __('emails.magic_login.heading') }}
     </h1>
 
     <p style="margin:0 0 12px 0; font-size:16px; line-height:1.6; color:#3d4557;">
-        Tere{{ ! empty($name) ? ', '.$name : '' }}!
+        {{ ! empty($name) ? __('emails.greeting_named', ['name' => $name]) : __('emails.greeting') }}
     </p>
     <p style="margin:0 0 12px 0; font-size:16px; line-height:1.6; color:#3d4557;">
-        Said selle kirja, sest küsisid linki Ruutu10 tehnikaplaanide keskkonda Plaan sisselogimiseks.
+        {{ __('emails.magic_login.why') }}
     </p>
     <p style="margin:0 0 28px 0; font-size:16px; line-height:1.6; color:#3d4557;">
-        Vajuta allolevat nuppu ja jätka tehnikaplaani koostamist.
+        {{ __('emails.magic_login.instructions') }}
     </p>
 
     {{-- Bulletproof CTA button --}}
@@ -28,17 +28,17 @@
                 <a href="{{ $url }}"
                    target="_blank"
                    style="display:inline-block; padding:15px 34px; font-family:'Roboto','Helvetica Neue',Arial,sans-serif; font-size:15px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#11234f; text-decoration:none; border-radius:999px;">
-                    Logi sisse
+                    {{ __('notifications.log_in') }}
                 </a>
             </td>
         </tr>
     </table>
 
     <p style="margin:0 0 6px 0; font-size:13px; line-height:1.6; color:#6b7386;">
-        Link kehtib <strong style="color:#3d4557;">30 minutit</strong>. Pärast plaani esitamist jääd mõneks ajaks sisselogituks.
+        {!! __('emails.magic_login.validity', ['duration' => '<strong style="color:#3d4557;">'.e(__('emails.magic_login.duration')).'</strong>']) !!}
     </p>
     <p style="margin:0; font-size:13px; line-height:1.6; color:#6b7386;">
-        Kui sa seda linki ei tellinud, võid selle kirja eirata.
+        {{ __('emails.magic_login.not_requested') }}
     </p>
 
     {{-- Divider --}}
@@ -50,7 +50,7 @@
 
     {{-- Fallback URL --}}
     <p style="margin:22px 0 6px 0; font-size:12px; line-height:1.5; color:#6b7386;">
-        Kui nupp ei tööta, kopeeri see aadress brauserisse:
+        {{ __('emails.button_fallback') }}
     </p>
     <p style="margin:0; font-size:12px; line-height:1.5; word-break:break-all;">
         <a href="{{ $url }}" target="_blank" style="color:#e85f30; text-decoration:underline;">{{ $url }}</a>

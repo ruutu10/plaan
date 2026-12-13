@@ -34,8 +34,8 @@ class MagicLoginController extends Controller
             // they are signed in.
             'token' => ['nullable', 'string'],
         ], [
-            'email.required' => 'Sisesta e-posti aadress.',
-            'email.email' => 'Sisesta kehtiv e-posti aadress.',
+            'email.required' => __('login.email_required'),
+            'email.email' => __('login.email_invalid'),
         ]);
 
         $fromLoginPage = $request->routeIs('login.magic-link');
@@ -65,7 +65,7 @@ class MagicLoginController extends Controller
         if ($fromLoginPage) {
             return back()->with(
                 'status',
-                "Saatsime sisselogimislingi aadressile {$user->email}. Link kehtib 30 minutit.",
+                __('login.link_sent', ['email' => $user->email]),
             );
         }
 

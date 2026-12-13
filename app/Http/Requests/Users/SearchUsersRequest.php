@@ -58,8 +58,8 @@ class SearchUsersRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'q.required' => __('Sisesta otsingusõna.'),
-            'q.min' => __('Sisesta vähemalt :min tähemärki.'),
+            'q.required' => __('users.search.required'),
+            'q.min' => __('users.search.min'),
         ];
     }
 }

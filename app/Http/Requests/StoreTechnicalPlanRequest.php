@@ -41,7 +41,7 @@ class StoreTechnicalPlanRequest extends FormRequest
     protected function failedValidation(Validator $validator): void
     {
         throw new HttpResponseException(response()->json([
-            'message' => 'Plaanis on vigu. Paranda märgitud väljad.',
+            'message' => __('plans.validation.failed'),
             'errors' => $validator->errors(),
         ], 422));
     }
@@ -150,15 +150,15 @@ class StoreTechnicalPlanRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'meta.performanceId.required' => 'Vali etendus, mille kohta plaan käib.',
-            'meta.performanceId.exists' => 'Valitud etendust ei leitud. Vali etendus uuesti.',
-            'sound.micsDetail.required_if' => 'Kirjelda mikrofonide kogust ja paigutust laval.',
-            'sound.musicianDetail.required_if' => 'Kirjelda instrumenti ja muusiku paigutust laval.',
-            'scenes.*.sounds.*.url.url' => 'Heli link peab olema täielik http:// või https:// aadress.',
-            'scenes.*.intermission.min' => 'Vaheaeg peab kestma vähemalt ühe minuti.',
-            'scenes.*.intermission.max' => 'Vaheaeg saab kesta kuni '.self::MAX_INTERMISSION_MINUTES.' minutit.',
-            'scenes.*.actMinutes.min' => 'Etenduse osa peab kestma vähemalt ühe minuti.',
-            'scenes.*.actMinutes.max' => 'Etenduse osa saab kesta kuni '.self::MAX_ACT_MINUTES.' minutit.',
+            'meta.performanceId.required' => __('plans.validation.performance_required'),
+            'meta.performanceId.exists' => __('plans.validation.performance_missing'),
+            'sound.micsDetail.required_if' => __('plans.validation.mics_detail'),
+            'sound.musicianDetail.required_if' => __('plans.validation.musician_detail'),
+            'scenes.*.sounds.*.url.url' => __('plans.validation.sound_url'),
+            'scenes.*.intermission.min' => __('plans.validation.intermission_min'),
+            'scenes.*.intermission.max' => __('plans.validation.intermission_max', ['max' => self::MAX_INTERMISSION_MINUTES]),
+            'scenes.*.actMinutes.min' => __('plans.validation.act_min'),
+            'scenes.*.actMinutes.max' => __('plans.validation.act_max', ['max' => self::MAX_ACT_MINUTES]),
         ];
     }
 
@@ -185,7 +185,7 @@ class StoreTechnicalPlanRequest extends FormRequest
                 );
 
                 if ($scenes !== [] && count($intervals) === count($scenes)) {
-                    $validator->errors()->add('scenes', 'Plaanis peab olema vähemalt üks stseen.');
+                    $validator->errors()->add('scenes', __('plans.validation.scene_required'));
                 }
 
                 foreach ($scenes as $index => $scene) {
@@ -197,8 +197,8 @@ class StoreTechnicalPlanRequest extends FormRequest
                             $validator->errors()->add(
                                 "scenes.{$index}.sounds.{$position}",
                                 $hasUrl
-                                    ? 'Helil saab olla kas link või üleslaaditud fail, mitte mõlemad.'
-                                    : 'Igal helil peab olema kas link või üleslaaditud fail.',
+                                    ? __('plans.validation.sound_both')
+                                    : __('plans.validation.sound_neither'),
                             );
                         }
                     }

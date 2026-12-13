@@ -76,7 +76,7 @@ class AuthentikController extends Controller
     {
         if (! $silent) {
             return redirect()->route('login')->withErrors([
-                'email' => 'Authentikuga sisselogimine ebaõnnestus.',
+                'email' => __('login.authentik_failed'),
             ]);
         }
 

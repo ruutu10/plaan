@@ -51,9 +51,9 @@ class CreateUserRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Sisesta e-posti aadress.',
-            'email.email' => 'Sisesta kehtiv e-posti aadress.',
-            'email.unique' => 'Selle aadressiga konto on juba olemas.',
+            'email.required' => __('login.email_required'),
+            'email.email' => __('login.email_invalid'),
+            'email.unique' => __('users.email_taken'),
         ];
     }
 }

@@ -12,9 +12,9 @@
 @endphp
 @extends('emails.layout')
 
-@section('title', 'Uus kommentaar tehnikaplaanile')
+@section('title', __('emails.commented.title'))
 
-@section('preheader', $formatName.' · '.$authorName.' kommenteeris tehnikaplaani.')
+@section('preheader', __('emails.commented.preheader', ['format' => $formatName, 'author' => $authorName]))
 
 @section('content')
     <h1 style="margin:0 0 16px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:24px; line-height:1.15; font-weight:700; letter-spacing:0.01em; text-transform:uppercase; color:#0c0f16;">
@@ -23,13 +23,13 @@
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
         @if ($fromTechnicalTeam)
-            Tehnikatiim kommenteeris sinu tehnikaplaani.
+            {{ __('emails.commented.by_technical_team') }}
         @else
-            Tehnikaplaanile lisati kommentaar.
+            {{ __('emails.commented.added') }}
         @endif
     </p>
 
-    <div style="{{ $sectionTitle }}">{{ $authorName }} kirjutas</div>
+    <div style="{{ $sectionTitle }}">{{ __('emails.commented.wrote', ['author' => $authorName]) }}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f2f4f7; border-radius:14px;">
         <tr>
             <td style="padding:18px 22px; font-size:15px; line-height:1.6; color:#3d4557; white-space:pre-wrap;">{{ $body }}</td>
@@ -42,7 +42,7 @@
                 <a href="{{ $publicUrl }}"
                    target="_blank"
                    style="display:inline-block; padding:14px 30px; border-radius:999px; background-color:#e85f30; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; text-decoration:none;">
-                    Vasta plaani lehel
+                    {{ __('emails.commented.reply') }}
                 </a>
             </td>
         </tr>
@@ -50,8 +50,8 @@
 
     <x-emails.performance-details :details="$details">
         <tr>
-            <td style="{{ $labelCell }}">Kommenteeris</td>
-            <td style="{{ $cell }}">{{ $authorName }}@if ($fromTechnicalTeam) (tehnikatiim)@endif</td>
+            <td style="{{ $labelCell }}">{{ __('emails.commented.commenter') }}</td>
+            <td style="{{ $cell }}">{{ $authorName }}@if ($fromTechnicalTeam) {{ __('emails.commented.technical_team_suffix') }}@endif</td>
         </tr>
     </x-emails.performance-details>
 

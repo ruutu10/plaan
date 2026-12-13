@@ -12,9 +12,9 @@
 @endphp
 @extends('emails.layout')
 
-@section('title', 'Tehnikaplaan on esitamata')
+@section('title', __('emails.plan_missing.title'))
 
-@section('preheader', $formatName.' · tehnikaplaan on veel esitamata.')
+@section('preheader', __('emails.plan_missing.preheader', ['format' => $formatName]))
 
 @section('content')
     <h1 style="margin:0 0 16px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:24px; line-height:1.15; font-weight:700; letter-spacing:0.01em; text-transform:uppercase; color:#0c0f16;">
@@ -22,13 +22,14 @@
     </h1>
 
     <p style="margin:0 0 12px 0; font-size:16px; line-height:1.6;">
-        Hei, {{ $recipientName }}!
+        {{ __('emails.plan_missing.greeting', ['name' => $recipientName]) }}
     </p>
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-        Sinu etendus toimub <strong style="color:#0c0f16;">{{ $startsAt->format('d.m.Y') }}</strong>
-        kell <strong style="color:#0c0f16;">{{ $startsAt->format('H:i') }}</strong> — kuid tehnikaplaan on veel esitamata.
-        Ilma plaanita ei tea tehnik, millist valgust, heli ja erivahendeid etendus laval vajab.
+        {!! __('emails.plan_missing.body', [
+            'date' => '<strong style="color:#0c0f16;">'.e($startsAt->format('d.m.Y')).'</strong>',
+            'time' => '<strong style="color:#0c0f16;">'.e($startsAt->format('H:i')).'</strong>',
+        ]) !!}
     </p>
 
     {{-- The one thing this mail is for. --}}
@@ -38,10 +39,10 @@
                 <a href="{{ $planUrl }}"
                    target="_blank"
                    style="display:inline-block; padding:14px 30px; border-radius:999px; background-color:#e85f30; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; text-decoration:none;">
-                    Täida tehnikaplaan
+                    {{ __('emails.plan_missing.action') }}
                 </a>
                 <p style="margin:14px 0 0 0; font-size:12px; line-height:1.6; color:#6b7386;">
-                    Link logib sind sisse ja avab plaani esitamiseks õige etenduse.
+                    {{ __('emails.plan_missing.action_hint') }}
                 </p>
             </td>
         </tr>

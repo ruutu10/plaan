@@ -1351,7 +1351,7 @@ class TechnicalPlanTest extends TestCase
 
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
-        $this->assertStringContainsString(PlanDocument::NO_TECHNICIAN, $html);
+        $this->assertStringContainsString(PlanDocument::noTechnician(), $html);
     }
 
     /**

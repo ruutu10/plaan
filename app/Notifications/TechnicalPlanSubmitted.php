@@ -68,7 +68,7 @@ class TechnicalPlanSubmitted extends Notification implements AboutRecord, Should
         $contactEmail = $this->plan->user?->email;
 
         $mail = (new MailMessage)
-            ->subject('Tehnikaplaan · '.$this->planLabel())
+            ->subject(__('notifications.technical_plan_submitted.subject', ['plan' => $this->planLabel()]))
             ->view('emails.technical-plan-submitted', [
                 // The document the wizard's review page and the printout show,
                 // rendered by the same rules — see App\Http\Resources\PlanDocument.

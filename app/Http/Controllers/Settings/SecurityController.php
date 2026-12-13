@@ -70,7 +70,7 @@ class SecurityController extends Controller
         // for Fortify's controller — see App\Listeners\LogAccountSecurityChange.
         PasswordUpdatedViaController::dispatch($request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Password updated.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('account.toasts.password_updated')]);
 
         return back();
     }

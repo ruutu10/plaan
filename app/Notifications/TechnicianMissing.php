@@ -65,8 +65,6 @@ class TechnicianMissing extends Notification implements ShouldQueue
     {
         $count = $this->performances->count();
 
-        return $count === 1
-            ? 'Tehnik puudu · 1 etendus'
-            : sprintf('Tehnik puudu · %d etendust', $count);
+        return trans_choice('notifications.technician_missing.subject', $count, ['count' => $count]);
     }
 }

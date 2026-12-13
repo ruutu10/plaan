@@ -30,7 +30,7 @@ class JellyfinItemUrl implements ValidationRule
         }
 
         if (JellyfinClient::itemIdFromUrl($value) === null) {
-            $fail(__('Jellyfini link pole korrektne. Kopeeri video aadress Jellyfini veebiliidesest.'));
+            $fail(__('performances.validation.jellyfin_url'));
         }
     }
 }

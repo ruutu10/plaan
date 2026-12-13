@@ -62,16 +62,7 @@ enum PerformanceStaffRole: string
      */
     public function label(): string
     {
-        return match ($this) {
-            self::Performer => 'Esineja',
-            self::Host => 'Õhtujuht',
-            self::Technician => 'Heli- ja valgusmeister',
-            self::VideoOperator => 'Operaator/videoprodutsent',
-            self::Photographer => 'Fotograaf',
-            self::TicketSeller => 'Piletimüüja',
-            self::Bar => 'Baar',
-            self::Other => 'Muu',
-        };
+        return __('enums.performance_staff_role.'.$this->value);
     }
 
     /**

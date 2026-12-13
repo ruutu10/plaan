@@ -140,7 +140,7 @@ class TechnicalPlan extends JsonResource
      */
     public static function intermissionLabel(int $minutes): string
     {
-        return 'Vaheaeg — '.$minutes.' min';
+        return __('plans.document.intermission', ['minutes' => $minutes]);
     }
 
     /**
@@ -237,8 +237,8 @@ class TechnicalPlan extends JsonResource
     public static function actLabel(int $num, ?int $minutes): string
     {
         return $minutes === null
-            ? $num.'. vaatus'
-            : $num.'. vaatus — '.$minutes.' min';
+            ? __('plans.document.act', ['num' => $num])
+            : __('plans.document.act_with_minutes', ['num' => $num, 'minutes' => $minutes]);
     }
 
     /**

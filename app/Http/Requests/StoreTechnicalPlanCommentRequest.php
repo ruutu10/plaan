@@ -28,8 +28,8 @@ class StoreTechnicalPlanCommentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.required' => 'Kommentaar ei saa olla tühi.',
-            'body.max' => 'Kommentaar võib olla kuni '.TechnicalPlanComment::MAX_LENGTH.' tähemärki pikk.',
+            'body.required' => __('plans.comments.body_required'),
+            'body.max' => __('plans.comments.body_max', ['max' => TechnicalPlanComment::MAX_LENGTH]),
         ];
     }
 }

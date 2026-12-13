@@ -110,7 +110,7 @@ class PerformanceDetailsMailTest extends TestCase
             ->render();
 
         $this->assertInOrder($html, ['Formaat', 'Esineja', 'Tehnik', 'Kuupäev', 'Algus', 'Kestus', '—']);
-        $this->assertStringContainsString(PlanDocument::NO_TECHNICIAN, $html);
+        $this->assertStringContainsString(PlanDocument::noTechnician(), $html);
         $this->assertStringNotContainsString('Asukoht', $html);
     }
 
@@ -125,7 +125,7 @@ class PerformanceDetailsMailTest extends TestCase
         $html = (new TechnicalPlanReceived($this->plan->fresh(), User::factory()->create()))->toMail($this->author)->render();
 
         $this->assertInOrder($html, ['Formaat', $this->plan->token, 'Esineja']);
-        $this->assertStringContainsString(PlanDocument::NO_TECHNICIAN, $html);
+        $this->assertStringContainsString(PlanDocument::noTechnician(), $html);
     }
 
     /**

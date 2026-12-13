@@ -40,7 +40,7 @@ class TeamController extends Controller
     {
         $team = $createTeam->handle($request->user(), $request->validated('name'));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Team created.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.created')]);
 
         return to_route('teams.edit', ['team' => $team->slug]);
     }
@@ -112,7 +112,7 @@ class TeamController extends Controller
             return $team;
         });
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Team updated.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.updated')]);
 
         return to_route('teams.edit', ['team' => $team->slug]);
     }
@@ -171,7 +171,7 @@ class TeamController extends Controller
             'moved_to_team_id' => $home?->id,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('You left the team ":name"', ['name' => $team->name])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.left', ['name' => $team->name])]);
 
         return to_route('teams.index');
     }
@@ -195,7 +195,7 @@ class TeamController extends Controller
         // already been cleared and cannot be picked as the team to move into.
         $user->relocateFrom($team);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Team deleted.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.deleted')]);
 
         return to_route('teams.index');
     }

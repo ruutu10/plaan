@@ -74,11 +74,11 @@ class StorePerformanceStaffRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'user_id.required' => __('Vali kasutaja.'),
-            'user_id.exists' => __('Sellist kasutajat ei ole.'),
-            'user_id.unique' => __('See kasutaja on selles rollis juba meeskonnas.'),
-            'role.required' => __('Vali roll.'),
-            'role.enum' => __('Sellist rolli ei ole.'),
+            'user_id.required' => __('performances.staff.user_required'),
+            'user_id.exists' => __('performances.staff.user_missing'),
+            'user_id.unique' => __('performances.staff.already_on_staff'),
+            'role.required' => __('performances.staff.role_required'),
+            'role.enum' => __('performances.staff.role_missing'),
         ];
     }
 }

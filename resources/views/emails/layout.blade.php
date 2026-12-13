@@ -35,7 +35,7 @@
                                  width="180"
                                  style="display:block; width:180px; max-width:60%; height:auto; border:0;">
                             <div style="margin-top:18px; font-family:'Roboto','Helvetica Neue',Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#ff7f50;">
-                                Etenduse tehnikaplaan
+                                {{ __('emails.layout.eyebrow') }}
                             </div>
                         </td>
                     </tr>
@@ -56,7 +56,7 @@
                     <tr>
                         <td style="padding:20px 40px 30px 40px; background-color:#f7f8fa; font-family:'Roboto','Helvetica Neue',Arial,sans-serif; text-align:center;">
                             <p style="margin:0; font-size:11px; line-height:1.6; letter-spacing:0.02em; color:#6b7386;">
-                                {{ date('Y') }} Ruutu10 tehnikud | {{ config('technical_plan.tech_email') }}
+                                {{ __('emails.layout.footer', ['year' => date('Y'), 'email' => config('technical_plan.tech_email')]) }}
                             </p>
                         </td>
                     </tr>

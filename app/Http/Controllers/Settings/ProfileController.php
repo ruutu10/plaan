@@ -57,7 +57,7 @@ class ProfileController extends Controller
                 'changed' => $changed,
             ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Profile updated.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('account.toasts.profile_updated')]);
 
         return to_route('profile.edit');
     }

@@ -66,7 +66,7 @@ class AttachmentController extends Controller
             ]);
 
             return response()->json([
-                'message' => 'Faili üleslaadimine ebaõnnestus.',
+                'message' => __('attachments.upload_failed'),
                 'errors' => $validator->errors(),
             ], 422);
         }

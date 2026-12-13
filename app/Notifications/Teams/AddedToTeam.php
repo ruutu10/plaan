@@ -47,13 +47,13 @@ class AddedToTeam extends Notification implements AboutRecord, ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject(__("You've been added to :teamName", ['teamName' => $this->team->name]))
-            ->line(__('Plaan is the technical planning system of the Ruutu10 improv theatre, where performing troupes describe the light and sound needs of their shows, and the technical team gathers those plans and runs the night by them.'))
-            ->line(__(':adderName added you to the :teamName team.', [
-                'adderName' => $this->addedBy->name,
-                'teamName' => $this->team->name,
+            ->subject(__('notifications.added_to_team.subject', ['team' => $this->team->name]))
+            ->line(__('notifications.about_plaan'))
+            ->line(__('notifications.added_to_team.added', [
+                'adder' => $this->addedBy->name,
+                'team' => $this->team->name,
             ]))
-            ->line(__('Log in with the button below to verify your account and get started.'))
-            ->action(__('Log in'), $this->loginUrl);
+            ->line(__('notifications.added_to_team.log_in'))
+            ->action(__('notifications.log_in'), $this->loginUrl);
     }
 }

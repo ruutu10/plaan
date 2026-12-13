@@ -31,7 +31,7 @@ class TechnicalPlanSummary extends JsonResource
 
         return [
             'token' => $plan->token,
-            'title' => trim(($format?->name ?: 'Nimeta plaan').($performer ? ' — '.$performer : '')),
+            'title' => trim(($format?->name ?: __('plans.untitled')).($performer ? ' — '.$performer : '')),
             'sub' => collect([
                 $plan->performance?->startsAt()->format('d.m.Y'),
                 $plan->submitted_at
