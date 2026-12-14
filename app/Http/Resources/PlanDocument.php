@@ -164,7 +164,7 @@ class PlanDocument extends JsonResource
         $text = trim((string) $note);
 
         return __($mode === 'yes' ? 'plans.document.yes' : 'plans.document.no')
-            .($text !== '' ? ' — '.$text : '');
+            .($text !== '' ? '. '.$text : '');
     }
 
     public static function duration(mixed $minutes): string

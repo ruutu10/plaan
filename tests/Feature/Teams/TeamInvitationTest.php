@@ -57,8 +57,7 @@ class TeamInvitationTest extends TestCase
         $mail = (new TeamInvitationNotification($invitation, 'https://plaan.test/magic-link/abc123'))->toMail((object) []);
 
         $this->assertSame('https://plaan.test/magic-link/abc123', $mail->actionUrl);
-        $this->assertStringContainsString('töölauale', implode(' ', $mail->introLines));
-        $this->assertStringContainsString('logi sisse', strtolower(implode(' ', $mail->introLines)));
+        $this->assertContains(__('notifications.team_invitation.respond'), $mail->introLines);
     }
 
     public function test_sending_an_invitation_mails_a_magic_link_that_signs_the_invited_address_in()
@@ -267,7 +266,7 @@ class TeamInvitationTest extends TestCase
             ->get(route('invitations.accept', $invitation));
 
         $response->assertRedirect(route('dashboard'));
-        $response->assertInertiaFlash('toast', ['type' => 'success', 'message' => 'Kutse vastu võetud.']);
+        $response->assertInertiaFlash('toast', ['type' => 'success', 'message' => __('teams.toasts.invitation_accepted')]);
 
         $this->assertTrue($invitedUser->fresh()->belongsToTeam($team));
         $this->assertNotNull($invitation->fresh()->accepted_at);

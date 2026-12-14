@@ -8,7 +8,7 @@
         "title": "Kustuta konto",
         "description": "Kustuta oma konto ja kõik selle andmed",
         "warningTitle": "Hoiatus",
-        "warning": "Ole ettevaatlik, seda toimingut ei saa tagasi võtta.",
+        "warning": "Seda toimingut ei saa tagasi võtta.",
         "confirmTitle": "Kas soovid kindlasti oma konto kustutada?",
         "confirmDescription": "Koos kontoga kustutatakse jäädavalt kõik selle andmed. Kinnitamiseks sisesta oma parool."
     },
@@ -37,8 +37,8 @@
         "setupKeyFailed": "Seadistusvõtme laadimine ebaõnnestus.",
         "recoveryCodesFailed": "Taastekoodide laadimine ebaõnnestus.",
         "description": "Halda oma kaheastmelise autentimise seadeid",
-        "disabledIntro": "Kui 2FA on sees, küsitakse sisselogimisel ka turvakoodi sinu telefoni autentimisrakendusest.",
-        "enabledIntro": "Sisselogimisel küsitakse sinult juhuslikku turvakoodi, mille leiad oma telefoni TOTP-autentimisrakendusest.",
+        "disabledIntro": "Kui kaheastmeline autentimine on sees, küsitakse sisselogimisel ka turvakoodi sinu telefoni autentimisrakendusest.",
+        "enabledIntro": "Sisselogimisel küsitakse sinult turvakoodi, mille leiad oma telefoni autentimisrakendusest.",
         "continueSetup": "Jätka seadistamist",
         "enable": "Luba 2FA",
         "disable": "Keela 2FA",
@@ -54,7 +54,7 @@
     },
     "recoveryCodes": {
         "title": "2FA taastekoodid",
-        "description": "Taastekoodid võimaldavad taastada ligipääsu, kui kaotad oma 2FA seadme. Hoia neid turvalises paroolihaldusrakenduses.",
+        "description": "Taastekoodiga pääsed kontole, kui kaotad seadme, kus on sinu autentimisrakendus. Hoia koode paroolihalduris.",
         "show": "Näita taastekoode",
         "hide": "Peida taastekoode",
         "regenerate": "Genereeri koodid uuesti",

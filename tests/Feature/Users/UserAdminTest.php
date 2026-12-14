@@ -134,10 +134,10 @@ class UserAdminTest extends TestCase
         $this->assertSame($subject->email, $row['email']);
         $this->assertTrue($row['emailVerified']);
         $this->assertSame('authentik-sso', $row['signupSource']);
-        $this->assertSame('Ruutu10 konto', $row['signupSourceLabel']);
+        $this->assertSame(SignupSource::AuthentikSso->label(), $row['signupSourceLabel']);
         // The factory's own team, plus the one attached above.
         $this->assertSame(2, $row['teamCount']);
-        $this->assertSame([['name' => 'staff', 'label' => 'Ruutu10 tiim']], $row['roles']);
+        $this->assertSame([['name' => 'staff', 'label' => __('roles.staff')]], $row['roles']);
     }
 
     public function test_the_listing_never_carries_a_secret(): void
@@ -168,7 +168,7 @@ class UserAdminTest extends TestCase
             ->assertJsonPath('data.name', 'uus.kasutaja')
             ->assertJsonPath('data.emailVerified', false)
             ->assertJsonPath('data.signupSource', 'admin-created')
-            ->assertJsonPath('data.signupSourceLabel', 'Loodud halduses');
+            ->assertJsonPath('data.signupSourceLabel', SignupSource::AdminCreated->label());
 
         $user = User::where('email', 'uus.kasutaja@naide.ee')->firstOrFail();
 
@@ -226,8 +226,8 @@ class UserAdminTest extends TestCase
         $mail = (new AccountCreated('https://example.test/logi-sisse', User::factory()->create()))
             ->toMail(User::factory()->unverified()->create());
 
-        $this->assertSame('Tere tulemast Plaani', $mail->subject);
-        $this->assertSame('Ava Plaan', $mail->actionText);
+        $this->assertSame(__('notifications.account_created.subject'), $mail->subject);
+        $this->assertSame(__('notifications.account_created.open'), $mail->actionText);
     }
 
     public function test_the_welcome_email_can_be_left_unsent(): void
@@ -280,7 +280,7 @@ class UserAdminTest extends TestCase
 
         $this->actingAs($technician)
             ->postJson(route('api.users.store'), ['email' => 'JUBA@naide.ee'])
-            ->assertJsonValidationErrors(['email' => 'Selle aadressiga konto on juba olemas.']);
+            ->assertJsonValidationErrors(['email' => __('users.email_taken')]);
 
         $this->actingAs($technician)
             ->postJson(route('api.users.store'), ['email' => 'not-an-address'])
@@ -327,11 +327,11 @@ class UserAdminTest extends TestCase
             ->assertJsonPath('data.roles.0.name', 'staff')
             // Every role in the house, alphabetically, held or not.
             ->assertJsonPath('roles.0.name', 'developer')
-            ->assertJsonPath('roles.0.label', 'Arendaja')
+            ->assertJsonPath('roles.0.label', __('roles.developer'))
             ->assertJsonPath('roles.1.name', 'staff')
-            ->assertJsonPath('roles.1.label', 'Ruutu10 tiim')
+            ->assertJsonPath('roles.1.label', __('roles.staff'))
             ->assertJsonPath('roles.2.name', 'technician')
-            ->assertJsonPath('roles.2.label', 'Tehnik')
+            ->assertJsonPath('roles.2.label', __('roles.technician'))
             ->assertJsonPath('permissions.canUpdateRoles', true);
     }
 

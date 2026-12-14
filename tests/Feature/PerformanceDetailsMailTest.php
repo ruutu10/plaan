@@ -28,7 +28,7 @@ class PerformanceDetailsMailTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const COMMON_ROWS = ['Formaat', 'Esineja', 'Tehnik', 'Kuupäev', 'Algus', 'Kestus', 'Asukoht'];
+    private const COMMON_ROWS = ['format', 'performer', 'technician', 'date', 'start', 'duration', 'location'];
 
     private Performance $performance;
 
@@ -62,9 +62,9 @@ class PerformanceDetailsMailTest extends TestCase
     public function test_every_mail_about_a_night_carries_the_same_details(): void
     {
         foreach ($this->renderedMails() as $name => $html) {
-            $this->assertInOrder($html, self::COMMON_ROWS, $name);
+            $this->assertInOrder($html, $this->rows(...self::COMMON_ROWS), $name);
 
-            foreach (['Improõhtu', 'Trupp Tähed', 'Tiit Tehnik', '01.05.2026', '19:30', '75 min', 'Väike saal'] as $value) {
+            foreach (['Improõhtu', 'Trupp Tähed', 'Tiit Tehnik', '01.05.2026', '19:30', __('plans.document.minutes', ['minutes' => 75]), 'Väike saal'] as $value) {
                 $this->assertStringContainsString($value, $html, "{$name} is missing {$value}");
             }
         }
@@ -74,9 +74,11 @@ class PerformanceDetailsMailTest extends TestCase
     {
         $mails = $this->renderedMails();
 
-        $this->assertInOrder($mails['commented'], ['Asukoht', 'Kommenteeris']);
-        $this->assertInOrder($mails['received'], ['Asukoht', 'Staatus', 'Kinnitas']);
-        $this->assertInOrder($mails['submitted'], ['Asukoht', 'Kontakt', $this->author->email, 'Lühikirjeldus']);
+        $location = __('emails.details.location');
+
+        $this->assertInOrder($mails['commented'], [$location, __('emails.commented.commenter')]);
+        $this->assertInOrder($mails['received'], [$location, __('emails.plan_received.status'), __('emails.plan_received.confirmed_by')]);
+        $this->assertInOrder($mails['submitted'], [$location, __('emails.plan_submitted.contact'), $this->author->email, __('emails.plan_submitted.description')]);
     }
 
     /**
@@ -90,7 +92,7 @@ class PerformanceDetailsMailTest extends TestCase
         $this->plan->refresh();
 
         foreach ($this->renderedMails() as $name => $html) {
-            $this->assertInOrder($html, ['Formaat', 'Improõhtu — Külalisetendus', 'Esineja'], $name);
+            $this->assertInOrder($html, [__('emails.details.format'), 'Improõhtu — Külalisetendus', __('emails.details.performer')], $name);
         }
     }
 
@@ -109,9 +111,9 @@ class PerformanceDetailsMailTest extends TestCase
             ->toMail($this->author)
             ->render();
 
-        $this->assertInOrder($html, ['Formaat', 'Esineja', 'Tehnik', 'Kuupäev', 'Algus', 'Kestus', '—']);
+        $this->assertInOrder($html, [...$this->rows('format', 'performer', 'technician', 'date', 'start', 'duration'), '—']);
         $this->assertStringContainsString(PlanDocument::noTechnician(), $html);
-        $this->assertStringNotContainsString('Asukoht', $html);
+        $this->assertStringNotContainsString(__('emails.details.location'), $html);
     }
 
     /**
@@ -124,7 +126,7 @@ class PerformanceDetailsMailTest extends TestCase
 
         $html = (new TechnicalPlanReceived($this->plan->fresh(), User::factory()->create()))->toMail($this->author)->render();
 
-        $this->assertInOrder($html, ['Formaat', $this->plan->token, 'Esineja']);
+        $this->assertInOrder($html, [__('emails.details.format'), $this->plan->token, __('emails.details.performer')]);
         $this->assertStringContainsString(PlanDocument::noTechnician(), $html);
     }
 
@@ -143,6 +145,16 @@ class PerformanceDetailsMailTest extends TestCase
             'missing' => (new TechnicalPlanMissing($this->performance, 'https://plaan.test/link'))->toMail($this->author)->render(),
             'recording' => (new PerformanceRecordingAvailable($recording))->toMail($this->author)->render(),
         ];
+    }
+
+    /**
+     * The labels of the details table's rows, as the mail prints them.
+     *
+     * @return list<string>
+     */
+    private function rows(string ...$rows): array
+    {
+        return array_map(fn (string $row): string => __("emails.details.{$row}"), $rows);
     }
 
     /**

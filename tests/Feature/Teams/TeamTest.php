@@ -253,7 +253,7 @@ class TeamTest extends TestCase
             ->delete(route('teams.leave', $team));
 
         $response->assertRedirect(route('teams.index'));
-        $response->assertInertiaFlash('toast', ['type' => 'success', 'message' => "Lahkusid tiimist „{$team->name}“."]);
+        $response->assertInertiaFlash('toast', ['type' => 'success', 'message' => __('teams.toasts.left', ['name' => $team->name])]);
 
         $this->assertFalse($member->fresh()->belongsToTeam($team));
     }

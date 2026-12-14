@@ -51,11 +51,19 @@ class LanguageFilesTest extends TestCase
 
     public function test_another_locale_still_reads_the_estonian_text(): void
     {
+        $estonian = [
+            __('notifications.team_invitation.subject', ['team' => 'Märtu10'], 'et'),
+            trans_choice('notifications.technician_missing.subject', 3, ['count' => 3], 'et'),
+            __('enums.technical_plan_status.received', locale: 'et'),
+        ];
+
         app()->setLocale('en');
 
-        $this->assertSame('Kutse liituda tiimiga Märtu10', __('notifications.team_invitation.subject', ['team' => 'Märtu10']));
-        $this->assertSame('Tehnik puudu · 3 etendust', trans_choice('notifications.technician_missing.subject', 3, ['count' => 3]));
-        $this->assertSame('Tehniku kinnitatud', TechnicalPlanStatus::Received->label());
+        $this->assertSame($estonian, [
+            __('notifications.team_invitation.subject', ['team' => 'Märtu10']),
+            trans_choice('notifications.technician_missing.subject', 3, ['count' => 3]),
+            TechnicalPlanStatus::Received->label(),
+        ]);
     }
 
     public function test_a_key_nobody_wrote_is_still_shown_as_the_key(): void
@@ -65,8 +73,10 @@ class LanguageFilesTest extends TestCase
 
     public function test_a_count_picks_the_matching_form(): void
     {
-        $this->assertSame('Tehnik puudu · 1 etendus', trans_choice('notifications.technician_missing.subject', 1, ['count' => 1]));
-        $this->assertSame('Tehnik puudu · 3 etendust', trans_choice('notifications.technician_missing.subject', 3, ['count' => 3]));
+        [$one, $many] = explode('|', Lang::get('notifications.technician_missing.subject'));
+
+        $this->assertSame(str_replace(':count', '1', $one), trans_choice('notifications.technician_missing.subject', 1, ['count' => 1]));
+        $this->assertSame(str_replace(':count', '3', $many), trans_choice('notifications.technician_missing.subject', 3, ['count' => 3]));
     }
 
     /**

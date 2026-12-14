@@ -8,9 +8,9 @@
     },
     "technicians": {
         "eyebrow": "Tehnikutele",
-        "title": "Saadetud tehnikaplaanide vaatamine",
-        "lead": "Vaata esinejate saadetud tehnikaplaane.",
-        "leadSignedOut": "Logi sisse, et näha esinejate saadetud tehnikaplaane.",
+        "title": "Esitatud tehnikaplaanide vaatamine",
+        "lead": "Vaata esinejate esitatud tehnikaplaane.",
+        "leadSignedOut": "Logi sisse, et näha esinejate esitatud tehnikaplaane.",
         "action": "Ava tehnikaplaanid"
     }
 }

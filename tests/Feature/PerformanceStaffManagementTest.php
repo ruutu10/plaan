@@ -34,7 +34,7 @@ class PerformanceStaffManagementTest extends TestCase
             ->assertJsonPath('data.id', $guest->id)
             ->assertJsonPath('data.name', 'Külaline')
             ->assertJsonPath('data.role', 'performer')
-            ->assertJsonPath('data.roleLabel', 'Esineja')
+            ->assertJsonPath('data.roleLabel', PerformanceStaffRole::Performer->label())
             ->assertJsonPath('data.manuallyAdded', true);
 
         $staffing = $performance->staffings()->sole();

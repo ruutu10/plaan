@@ -89,7 +89,7 @@ class MagicLoginTest extends TestCase
         $html = $email->getHtmlBody();
 
         $this->assertStringContainsString('https://example.test/magiclink/tok123', $html);
-        $this->assertStringContainsString('Logi sisse', $html);
+        $this->assertStringContainsString(__('notifications.log_in'), $html);
         $this->assertStringContainsString('Mari', $html);
         $this->assertStringContainsString('#11234f', $html); // navy brand colour
         $this->assertStringContainsString('#ff7f50', $html); // orange brand colour
@@ -123,7 +123,7 @@ class MagicLoginTest extends TestCase
 
         $this->travel(31)->minutes();
 
-        $this->get($url)->assertStatus(410)->assertSee('Link on aegunud');
+        $this->get($url)->assertStatus(410)->assertSee(__('errors.magic_link.expired_title'));
         $this->assertGuest();
     }
 
@@ -139,7 +139,7 @@ class MagicLoginTest extends TestCase
         $this->get($url);
         auth()->logout();
 
-        $this->get($url)->assertStatus(410)->assertSee('Link on aegunud');
+        $this->get($url)->assertStatus(410)->assertSee(__('errors.magic_link.expired_title'));
     }
 
     public function test_a_link_asked_for_from_a_shared_plan_returns_to_that_plan(): void

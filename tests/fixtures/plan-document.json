@@ -213,7 +213,7 @@
                 "durationLabel": "90 min",
                 "description": "Kahevaatuseline",
                 "techniciansLine": "Mari Tamm, Peeter Kask",
-                "micsSummary": "Jah — Kaks peamikrofoni",
+                "micsSummary": "Jah. Kaks peamikrofoni",
                 "musicianSummary": "Ei",
                 "scenes": [
                     {
@@ -238,7 +238,7 @@
                         "soundText": "Alusta kohe pärast pimendust",
                         "notes": "Eesriie jääb lahti",
                         "intermission": 0,
-                        "actLabel": "1. vaatus — 40 min"
+                        "actLabel": "1. vaatus, 40 min"
                     },
                     {
                         "num": 2,
@@ -277,7 +277,7 @@
                     },
                     {
                         "num": 0,
-                        "name": "Vaheaeg — 15 min",
+                        "name": "Vaheaeg, 15 min",
                         "light": "",
                         "sounds": [],
                         "soundText": "",
@@ -293,7 +293,7 @@
                         "soundText": "—",
                         "notes": "—",
                         "intermission": 0,
-                        "actLabel": "2. vaatus — 35 min"
+                        "actLabel": "2. vaatus, 35 min"
                     },
                     {
                         "num": 5,
@@ -340,7 +340,7 @@
                     }
                 ],
                 "smokeSummary": "Ei tohi",
-                "suggestionsLine": "Ei — Oleme plaani juba tehnikuga läbi rääkinud",
+                "suggestionsLine": "Ei. Oleme plaani juba tehnikuga läbi rääkinud",
                 "notes": "Palume varajast sissepääsu",
                 "files": [
                     {

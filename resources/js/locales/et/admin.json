@@ -32,7 +32,7 @@
         "sendWelcomeHint": "Kirjas on ühekordne link, mis kehtib kolm päeva. Ilma selleta saab kasutaja lingi ise küsida sisselogimislehelt."
     },
     "auditLog": {
-        "lead": "Maja tegevuslugu: kontode, formaatide, etenduste, tiimide ja tehnikaplaanide loomine ning olulised muudatused. Uuemad kirjed eespool.",
+        "lead": "Siin on kirjas kontode, formaatide, etenduste, tiimide ja tehnikaplaanide loomine ning olulised muudatused. Uuemad kirjed on eespool.",
         "searchPlaceholder": "Otsi viimaste kirjete seast…",
         "noMatches": "Viimaste kirjete seas pole otsingule vastavaid.",
         "empty": "Tegevuslogis pole veel ühtegi kirjet.",
@@ -56,9 +56,9 @@
             "mail_sent": "E-kiri saadetud",
             "role_granted": "Roll antud",
             "role_revoked": "Roll eemaldatud",
-            "staff_added": "Koosseisu lisatud",
-            "staff_removed": "Koosseisust eemaldatud",
-            "staff_synced": "Koosseis Plankast",
+            "staff_added": "Meeskonda lisatud",
+            "staff_removed": "Meeskonnast eemaldatud",
+            "staff_synced": "Meeskond Plankast",
             "commented": "Kommenteeritud",
             "comment_deleted": "Kommentaar kustutatud",
             "planka_reimport_requested": "Planka import",
@@ -86,7 +86,7 @@
         "searchPlaceholder": "Otsi formaati, tiimi, kohta või tehnikut…",
         "noMatches": "Otsingule vastavaid etendusi pole.",
         "error": "Etenduste laadimine ebaõnnestus. Proovi lehte värskendada.",
-        "planSent": "Saadetud",
+        "planSent": "Esitatud",
         "planMissing": "Puudu",
         "columns": {
             "startsAt": "Algus",
@@ -98,7 +98,7 @@
         }
     },
     "teams": {
-        "lead": "Maja tiimid. Ava tiim, et muuta selle nime või liikmeid.",
+        "lead": "Kõik tiimid. Ava tiim, et muuta selle nime või liikmeid.",
         "searchPlaceholder": "Otsi tiimi…",
         "noMatches": "Otsingule vastavaid tiime pole.",
         "empty": "Ühtegi tiimi pole veel loodud. Lisa esimene nupuga „Uus tiim“.",
@@ -113,7 +113,7 @@
     },
     "users": {
         "user": "Kasutaja",
-        "lead": "Kõik maja kontod. Ava konto, et muuta selle andmeid või rolle.",
+        "lead": "Kõik kontod. Ava konto, et muuta selle andmeid või rolle.",
         "editLead": "Muuda konto andmeid ja seda, milliseid rolle see kannab.",
         "searchPlaceholder": "Otsi nime, e-posti või rolli…",
         "noMatches": "Otsingule vastavaid kontosid pole.",
@@ -124,7 +124,7 @@
         "roleGranted": "Roll antud.",
         "roleRevoked": "Roll eemaldatud.",
         "namePlaceholder": "Kasutaja nimi",
-        "emailHint": "Aadressi muutmine tühistab selle kinnituse — kasutaja peab uue aadressi uuesti kinnitama.",
+        "emailHint": "Aadressi muutmine tühistab selle kinnituse. Kasutaja peab uue aadressi uuesti kinnitama.",
         "emailUnverified": "E-post kinnitamata",
         "verified": "Kinnitatud",
         "unverified": "Kinnitamata",
@@ -141,7 +141,7 @@
         },
         "roles": {
             "title": "Rollid",
-            "lead": "Roll annab õigused kogu majas. Oma konto rolle muuta ei saa — seda teeb teine tehnik.",
+            "lead": "Roll annab õigused kogu Plaanis. Oma konto rolle muuta ei saa. Seda teeb teine tehnik.",
             "grant": "Anna roll",
             "empty": "Ühtegi rolli pole loodud."
         }

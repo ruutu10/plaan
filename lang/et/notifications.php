@@ -5,7 +5,7 @@
  * rather than one of the app's own templates (those are in emails.php).
  */
 return [
-    'about_plaan' => 'Plaan on Ruutu10 improteatri tehnikaplaneerimise süsteem, kus esinevad trupid kirjeldavad oma etenduste valgus- ja helivajadused ning tehnikatiim kogub need plaanid kokku ja juhib nende järgi õhtut.',
+    'about_plaan' => 'Plaan on Ruutu10 improteatri tehnikaplaanide süsteem. Esinevad tiimid kirjeldavad seal oma etenduste valguse ja heli vajadusi. Tehnikatiim juhib nende plaanide järgi õhtut.',
     'log_in' => 'Logi sisse',
 
     'magic_login' => [

@@ -13,6 +13,6 @@
         "started": "Allalaadimine algas.",
         "failed": "Allalaadimist ei õnnestunud alustada. Proovi mõne aja pärast uuesti.",
         "unavailable": "Salvestus pole praegu saadaval.",
-        "shareWarning": "Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega."
+        "shareWarning": "Link töötab ilma sisselogimiseta. Jaga seda ainult esinejatega."
     }
 }

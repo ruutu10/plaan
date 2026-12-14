@@ -47,7 +47,7 @@ describe('printBlocks', () => {
     it('heads a part with a block of its own, before the scene that opens it', () => {
         const blocks = printBlocks(doc.scenes);
 
-        expect(blocks[0]).toEqual({ kind: 'act', label: '1. vaatus — 40 min' });
+        expect(blocks[0]).toEqual({ kind: 'act', label: '1. vaatus, 40 min' });
         expect(blocks[1].kind).toBe('scene');
     });
 

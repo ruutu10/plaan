@@ -10,7 +10,7 @@
     "reasoningLog": {
         "short": "Põhjendused",
         "open": "Vaata impordi põhjendusi",
-        "title": "AI põhjendused",
+        "title": "Tehisaru põhjendused",
         "description": "Miks Planka import selle kirje just nii lõi.",
         "loadFailed": "Põhjenduste laadimine ebaõnnestus. Proovi uuesti.",
         "emptyRecord": "Selle kirje kohta pole põhjendusi.",

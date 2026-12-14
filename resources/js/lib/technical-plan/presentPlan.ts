@@ -21,7 +21,7 @@ export { formatFileSize };
 
 /**
  * Turn a plan into the document the reader sees: the em dash for a blank field,
- * "Jah — detail", the smoke wording, file sizes, scene numbering.
+ * "Jah. detail", the smoke wording, file sizes, scene numbering.
  *
  * The mail renders the same document from `App\Http\Resources\PlanDocument`.
  * The wizard cannot reuse that one — its review page renders a plan that has
@@ -132,7 +132,7 @@ export function suggestions(mode: unknown, note: unknown): string {
 
     return (
         (mode === 'yes' ? t('common.yes') : t('common.no')) +
-        (text !== '' ? ` — ${text}` : '')
+        (text !== '' ? `. ${text}` : '')
     );
 }
 

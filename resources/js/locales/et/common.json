@@ -36,7 +36,7 @@
     "errors": {
         "generic": "Midagi läks valesti.",
         "connection": "Ühendus serveriga katkes. Kontrolli internetiühendust ja proovi uuesti.",
-        "sessionExpiredDraftKept": "Sessioon aegus. Laadi leht uuesti ja logi sisse — plaan on siin mustandina alles."
+        "sessionExpiredDraftKept": "Sessioon aegus. Laadi leht uuesti ja logi sisse. Plaan on siin mustandina alles."
     },
     "combobox": {
         "empty": "Midagi ei leitud.",

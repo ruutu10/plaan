@@ -8,23 +8,23 @@
 return [
     'untitled' => 'Nimeta plaan',
     'hidden_status' => 'Esitatud, peidetud',
-    'stale_revision' => 'Plaani on vahepeal muudetud — nüüd versioon :revision.',
+    'stale_revision' => 'Plaani on vahepeal muudetud. Uus versioon on :revision.',
     'confirm_not_submitted' => 'Kinnitada saab ainult esitatud plaani.',
     'archived' => 'See plaan on arhiveeritud ja seda ei saa enam muuta.',
 
     'document' => [
         'yes' => 'Jah',
         'no' => 'Ei',
-        'yes_with' => 'Jah — :text',
+        'yes_with' => 'Jah. :text',
         'minutes' => ':minutes min',
         'smoke_no' => 'Ei tohi',
         'smoke_minimal' => 'Jah, kuid minimaalselt',
         'revision' => 'Versioon :revision',
         'unsaved' => 'Salvestamata',
         'no_technician' => 'Tehnikut pole veel kinnitatud',
-        'intermission' => 'Vaheaeg — :minutes min',
+        'intermission' => 'Vaheaeg, :minutes min',
         'act' => ':num. vaatus',
-        'act_with_minutes' => ':num. vaatus — :minutes min',
+        'act_with_minutes' => ':num. vaatus, :minutes min',
     ],
 
     'validation' => [
@@ -49,13 +49,13 @@ return [
     ],
 
     'ai_review' => [
-        'not_configured' => 'AI ülevaatus pole seadistatud.',
-        'failed' => 'AI ülevaatus ebaõnnestus. Proovi hetke pärast uuesti.',
+        'not_configured' => 'Tehisaru ülevaatus pole seadistatud.',
+        'failed' => 'Tehisaru ülevaatus ebaõnnestus. Proovi hetke pärast uuesti.',
         'empty' => 'Tagasisidet ei saadud. Proovi uuesti.',
     ],
 
     'ai_comment' => [
         'intro' => 'Vaatasin plaani üle ja tekkisid küsimused. Palun täpsusta plaanis:',
-        'disclaimer' => 'See on automaatne kommentaar tehisarult. Tehisaru ei tea kogu etenduse konteksti ja võib eksida. Tagasiside on mõeldud enesekontrolliks, ja ei ole kohustus plaani sisu muuta.',
+        'disclaimer' => 'Selle kommentaari kirjutas tehisaru. Tehisaru ei tea kogu etenduse konteksti ja võib eksida. Tagasiside on mõeldud enesekontrolliks. Plaani ei pea selle järgi muutma.',
     ],
 ];

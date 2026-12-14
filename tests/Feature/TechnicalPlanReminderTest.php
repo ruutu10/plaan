@@ -139,7 +139,7 @@ class TechnicalPlanReminderTest extends TestCase
                 $body = (string) $mail->render();
 
                 $this->assertStringContainsString($notification->planUrl, $body);
-                $this->assertStringContainsString('Täida tehnikaplaan', $body);
+                $this->assertStringContainsString(__('emails.plan_missing.action'), $body);
                 // Nobody else's address appears on it.
                 $this->assertStringNotContainsString($members[1]->email, $body);
 
@@ -193,13 +193,13 @@ class TechnicalPlanReminderTest extends TestCase
 
         // A night in the house's own room names no venue, and the letter says
         // nothing about one rather than showing a blank row.
-        $this->assertStringNotContainsString('Asukoht', $this->reminderBodyFor($performance, $members[0]));
+        $this->assertStringNotContainsString(__('emails.details.location'), $this->reminderBodyFor($performance, $members[0]));
 
         $performance->update(['location' => 'Vaba Lava, Telliskivi']);
 
         $body = $this->reminderBodyFor($performance, $members[0]);
 
-        $this->assertStringContainsString('Asukoht', $body);
+        $this->assertStringContainsString(__('emails.details.location'), $body);
         $this->assertStringContainsString('Vaba Lava, Telliskivi', $body);
     }
 
@@ -211,7 +211,7 @@ class TechnicalPlanReminderTest extends TestCase
 
         $body = $this->reminderBodyFor($performance, $members[0]);
 
-        $this->assertStringContainsString('Hei, Mari-Liis!', $body);
+        $this->assertStringContainsString(__('emails.plan_missing.greeting', ['name' => 'Mari-Liis']), $body);
         $this->assertStringNotContainsString('Tamm', $body);
     }
 
@@ -376,7 +376,7 @@ class TechnicalPlanReminderTest extends TestCase
             // Alphabetical: Jaan, Külli, Mari, Tiit.
             ->assertJsonPath('reminderRecipients.1.id', $guest->id)
             ->assertJsonPath('reminderRecipients.1.staffedAsPerformer', true)
-            ->assertJsonPath('reminderRecipients.1.roles', ['Esineja']);
+            ->assertJsonPath('reminderRecipients.1.roles', [PerformanceStaffRole::Performer->label()]);
 
         Notification::fake();
 
@@ -402,7 +402,7 @@ class TechnicalPlanReminderTest extends TestCase
             ->assertJsonPath('reminderRecipients.0.id', $technician->id)
             // On the list, but not ticked: it is the people on stage who owe it.
             ->assertJsonPath('reminderRecipients.0.staffedAsPerformer', false)
-            ->assertJsonPath('reminderRecipients.0.roles', ['Heli- ja valgusmeister']);
+            ->assertJsonPath('reminderRecipients.0.roles', [PerformanceStaffRole::Technician->label()]);
 
         Notification::fake();
 
@@ -427,7 +427,7 @@ class TechnicalPlanReminderTest extends TestCase
             ->assertJsonPath('reminderRecipients.0.id', $members[1]->id)
             ->assertJsonPath('reminderRecipients.0.staffedAsPerformer', true)
             // The stage first, whatever order the card gave them in.
-            ->assertJsonPath('reminderRecipients.0.roles', ['Esineja', 'Heli- ja valgusmeister'])
+            ->assertJsonPath('reminderRecipients.0.roles', [PerformanceStaffRole::Performer->label(), PerformanceStaffRole::Technician->label()])
             ->assertJsonPath('reminderRecipients.1.roles', []);
     }
 

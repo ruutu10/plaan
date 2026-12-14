@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Notifications\Teams\AddedToTeam;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -434,17 +435,18 @@ class TeamAdminTest extends TestCase
         $mail = (new AddedToTeam($team, 'https://example.test/logi-sisse', $addedBy))
             ->toMail($newcomer);
 
-        $this->assertSame('Sind lisati tiimi Ruutu10 tehnikud', $mail->subject);
-        $this->assertSame('Logi sisse', $mail->actionText);
+        $this->assertSame(__('notifications.added_to_team.subject', ['team' => 'Ruutu10 tehnikud']), $mail->subject);
+        $this->assertSame(__('notifications.log_in'), $mail->actionText);
 
         // The shared notification layout wraps every line, so the greeting and
         // the fallback-URL subcopy have to come out Estonian as well.
         $rendered = (string) $mail->render();
+        $subcopy = "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:";
 
-        $this->assertStringContainsString('Ando Roots lisas sind Plaani tiimi Ruutu10 tehnikud.', $rendered);
-        $this->assertStringContainsString('Tere!', $rendered);
-        $this->assertStringContainsString('Parimat,', $rendered);
-        $this->assertStringContainsString('Kui nupp "Logi sisse" ei tööta', $rendered);
+        $this->assertStringContainsString(__('notifications.added_to_team.added', ['adder' => 'Ando Roots', 'team' => 'Ruutu10 tehnikud']), $rendered);
+        $this->assertStringContainsString(__('Hello!'), $rendered);
+        $this->assertStringContainsString(__('Regards,'), $rendered);
+        $this->assertStringContainsString(Str::before(__($subcopy, ['actionText' => __('notifications.log_in')]), "\n"), $rendered);
 
         // Every string above comes from lang/et.json, so an untranslated key
         // would fall back to the English original rather than fail outright.

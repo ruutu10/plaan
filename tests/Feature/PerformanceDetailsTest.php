@@ -98,7 +98,7 @@ class PerformanceDetailsTest extends TestCase
             ->assertJsonPath('data.staff.0.id', $host->id)
             ->assertJsonPath('data.staff.0.name', 'Arne')
             ->assertJsonPath('data.staff.0.role', 'host')
-            ->assertJsonPath('data.staff.0.roleLabel', 'Õhtujuht');
+            ->assertJsonPath('data.staff.0.roleLabel', PerformanceStaffRole::Host->label());
     }
 
     public function test_a_performance_with_no_imported_staff_reports_an_empty_list(): void

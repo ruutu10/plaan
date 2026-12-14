@@ -69,11 +69,11 @@ class TechnicalPlanWizardTest extends DuskTestCase
             // Steps are reached in any order once a night is picked; going back
             // to one already passed must not lose what was typed after it.
             $browser->click($this->step(self::STEP_INFO))
-                ->waitForText('Vaata tehnilist raiderit')
+                ->waitForText($this->uiText('technicalPlan.standardInfo.venue.rider'))
                 ->click($this->step(self::STEP_REVIEW))
                 ->waitFor('@submit-plan')
                 ->click('@submit-plan')
-                ->waitForText('Plaan on esitatud tehnikatiimile.');
+                ->waitForText($this->uiText('technicalPlan.review.submitted.title'));
         });
 
         $plan = TechnicalPlan::where('performance_id', $performance->id)->sole();

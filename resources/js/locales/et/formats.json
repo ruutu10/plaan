@@ -5,7 +5,7 @@
         "teamPlaceholder": "Vali tiim",
         "namePlaceholder": "Formaadi nimi",
         "description": "Kirjeldus",
-        "descriptionHint": "Kuidas formaat on üles ehitatud (mitte turundustekst), nt: Küsime publikult inspiratsiooni ja mängime pool tundi editideta monostseeni.",
+        "descriptionHint": "Kirjelda, kuidas formaat on üles ehitatud. Turundusteksti siia ei ole vaja. Näiteks: Küsime publikult inspiratsiooni ja mängime pool tundi editideta monostseeni.",
         "planMandatory": "Tehnikaplaan on kohustuslik",
         "planMandatoryHint": "Eemalda linnuke, kui formaat tehnikat ei vaja (nt õppelava või jämm). Siis ei saadeta puuduva plaani meeldetuletusi, kuid plaani saab soovi korral ikka esitada."
     },

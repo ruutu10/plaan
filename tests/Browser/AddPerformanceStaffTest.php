@@ -34,7 +34,7 @@ class AddPerformanceStaffTest extends DuskTestCase
                 ->assertInputValue('@add-staff-user-search', 'Kristjan Tamm-Saarepuu')
                 ->click('@add-staff-role-'.PerformanceStaffRole::Host->value)
                 ->click('@add-staff-submit')
-                ->waitForText('Meeskonnaliige lisatud.');
+                ->waitForText($this->uiText('performances.staff.add.added'));
         });
 
         $this->assertDatabaseHas('performance_staff', [

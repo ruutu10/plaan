@@ -13,7 +13,7 @@
         "date": "Kuupäev",
         "time": "Algusaeg",
         "location": "Asukoht",
-        "locationHint": "Loetud Planka kaardilt — seda ei saa siin muuta, ainult uus import uuendab seda.",
+        "locationHint": "Loetud Planka kaardilt. Seda uuendab ainult uus Planka import.",
         "team": "Esineja tiim",
         "recording": "Salvestus"
     },
@@ -22,14 +22,14 @@
         "description": "Etendus on formaadi üks kuupäevaga mängukord.",
         "formatHint": "Milline formaat see etendus on.",
         "title": "Etteaste nimi",
-        "titleHint": "Täida ainult siis, kui samal õhtul astub üles mitu truppi — nt õppelaval. Muidu jääb etendus formaadi enda nime alla.",
+        "titleHint": "Täida ainult siis, kui samal õhtul astub üles mitu tiimi, nt õppelaval. Muidu jääb etendus formaadi enda nime alla.",
         "titlePlaceholder": "Nt Märtu10",
-        "teamHint": "Trupp, kes selle etteaste laval teeb. Jäta täitmata, kui esineb formaadi enda tiim.",
-        "formatsOwnTeam": "— formaadi enda tiim —",
+        "teamHint": "Tiim, kes selle etteaste laval teeb. Jäta täitmata, kui esineb formaadi enda tiim.",
+        "formatsOwnTeam": "Formaadi enda tiim",
         "timeHint": "Mis kell etendus laval algab. Sellest arvestatakse tehnikaplaani meeldetuletused.",
         "duration": "Kestus (min)",
         "durationHint": "Etenduse eeldatav pikkus minutites",
-        "plotSummaryHint": "Kirjutatakse automaatselt salvestuse subtiitritest. Paranda vajadusel — muudatus läheb ka Jellyfini kirjeldusse.",
+        "plotSummaryHint": "Kirjutatakse automaatselt salvestuse subtiitritest. Paranda vajadusel. Muudatus läheb ka Jellyfini kirjeldusse.",
         "statusHint": "Ülevaatamata etendust (nt värskelt imporditut) ei saa tehnikaplaanis valida. Mängitud etendused arhiveerib süsteem iga nädal ise.",
         "saved": "Etendus salvestatud.",
         "added": "Etendus lisatud."
@@ -42,7 +42,7 @@
         "plansForce": "Sellele etendusele on esitatud {count} tehnikaplaani. Koos etendusega kustutatakse jäädavalt ka need."
     },
     "show": {
-        "lead": "{format} — {date} kell {time}",
+        "lead": "{format}, {date} kell {time}",
         "loadFailed": "Etenduse laadimine ebaõnnestus. Proovi lehte värskendada.",
         "watchInJellyfin": "Vaata Jellyfinis",
         "fileAdded": "lisatud {date}",
@@ -71,7 +71,7 @@
     },
     "jellyfin": {
         "label": "Jellyfini salvestuse link",
-        "hint": "Kleebi video aadress Jellyfini veebiliidesest. Etenduse andmed — esinejad, kuupäev, asukoht — uuendatakse Jellyfinis automaatselt.",
+        "hint": "Kleebi video aadress Jellyfini veebiliidesest. Plaan uuendab Jellyfinis etenduse esinejad, kuupäeva ja asukoha.",
         "placeholder": "Nt https://jellyfin.r10.ee/web/#/details?id=...",
         "open": "Ava salvestus Jellyfinis",
         "syncFailed": "Jellyfini uuendamine ebaõnnestus.",
@@ -84,7 +84,7 @@
         "failed": "Allalaadimislingi loomine ebaõnnestus.",
         "copied": "Allalaadimislink kopeeritud.",
         "copyManually": "Link on loodud. Kopeeri see allolevast väljast.",
-        "note": "Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega.",
+        "note": "Link töötab ilma sisselogimiseta. Jaga seda ainult esinejatega.",
         "validUntil": "Kehtib kuni {date}.",
         "validFor": "Kehtib {days} päeva."
     },
