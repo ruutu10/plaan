@@ -16,15 +16,17 @@ const action = computed(() =>
 <template>
     <R10ConfirmVisit
         v-model:open="open"
-        title="Lahku tiimist"
-        confirm-label="Lahku"
+        :title="$t('teams.leave.title')"
+        :confirm-label="$t('common.actions.leave')"
         :action="action"
         test-id="leave-team-confirm"
     >
         <template #description>
-            Kas soovid kindlasti lahkuda tiimist
-            <strong>{{ team?.name }}</strong
-            >? Tiimi formaadid ja plaanid jäävad alles.
+            <i18n-t keypath="teams.leave.confirm" tag="span">
+                <template #team>
+                    <strong>{{ team?.name }}</strong>
+                </template>
+            </i18n-t>
         </template>
     </R10ConfirmVisit>
 </template>

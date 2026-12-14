@@ -57,7 +57,7 @@ class RecordingDownloadStreamer
                 'magic_link_id' => $link->magicLinkId(),
             ]);
 
-            return $this->unavailable(404, 'Selle etenduse salvestust pole enam saadaval.');
+            return $this->unavailable(404, __('recordings.gone'));
         }
 
         $slot = $this->acquireSlot();
@@ -68,7 +68,7 @@ class RecordingDownloadStreamer
                 'magic_link_id' => $link->magicLinkId(),
             ]);
 
-            return $this->unavailable(503, 'Praegu laaditakse salvestusi alla liiga palju korraga. Proovi mõne minuti pärast uuesti.')
+            return $this->unavailable(503, __('recordings.busy'))
                 ->header('Retry-After', '120');
         }
 
@@ -241,7 +241,7 @@ class RecordingDownloadStreamer
             'error' => $reason,
         ]);
 
-        return $this->unavailable(502, 'Salvestust ei õnnestunud meediakogust kätte saada. Proovi hiljem uuesti.');
+        return $this->unavailable(502, __('recordings.library_failed'));
     }
 
     private function unavailable(int $status, string $message): Response

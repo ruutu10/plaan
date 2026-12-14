@@ -86,7 +86,7 @@ class PerformancePlankaReimportTest extends TestCase
         $this->actingAs($this->technician())
             ->postJson($this->reimportUrl($performance))
             ->assertUnprocessable()
-            ->assertJsonPath('message', 'Etendusel pole Planka kaardi ID-d, mille järgi importida.');
+            ->assertJsonPath('message', __('performances.planka.no_card'));
 
         Event::assertNotDispatched(PlankaReimportRequested::class);
     }

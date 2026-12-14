@@ -53,7 +53,7 @@ class TechnicalPlanCommented extends Notification implements AboutRecord, Should
         $performance = $plan->performance;
 
         return (new MailMessage)
-            ->subject('Uus kommentaar tehnikaplaanile · '.$this->planLabel())
+            ->subject(__('notifications.technical_plan_commented.subject', ['plan' => $this->planLabel()]))
             ->view('emails.technical-plan-commented', [
                 'formatName' => $performance?->displayName() ?? $plan->token,
                 'details' => PerformanceDetails::make($performance)->withFallbackName($plan->token)->resolve(),

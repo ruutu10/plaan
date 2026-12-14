@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/vue';
 import type { App } from 'vue';
+import { t } from '@/lib/i18n';
 
 const dsn = import.meta.env.VITE_SENTRY_DSN;
 
@@ -46,20 +47,19 @@ export function initializeSentry(): void {
                 autoInject: false,
                 colorScheme: 'system',
                 showBranding: false,
-                triggerLabel: 'Teata veast',
-                formTitle: 'Teata veast',
-                submitButtonLabel: 'Saada',
-                cancelButtonLabel: 'Sulge',
-                confirmButtonLabel: 'Kinnita',
-                addScreenshotButtonLabel: 'Lisa ekraanipilt',
-                removeScreenshotButtonLabel: 'Eemalda ekraanipilt',
-                nameLabel: 'Sinu nimi',
+                triggerLabel: t('feedback.title'),
+                formTitle: t('feedback.title'),
+                submitButtonLabel: t('feedback.submit'),
+                cancelButtonLabel: t('common.actions.close'),
+                confirmButtonLabel: t('common.actions.confirm'),
+                addScreenshotButtonLabel: t('feedback.addScreenshot'),
+                removeScreenshotButtonLabel: t('feedback.removeScreenshot'),
+                nameLabel: t('feedback.name'),
                 namePlaceholder: '',
-                messageLabel: 'Vea kirjeldus',
-                messagePlaceholder:
-                    'Mis juhtus? Kuidas süsteem oleks pidanud käituma? Kuidas viga testimiseks korrata?',
+                messageLabel: t('feedback.message'),
+                messagePlaceholder: t('feedback.messagePlaceholder'),
                 showEmail: false,
-                successMessageText: 'Edastatud tehnikatiimile',
+                successMessageText: t('feedback.sent'),
             }),
         ],
         tracesSampleRate: sampleRate(

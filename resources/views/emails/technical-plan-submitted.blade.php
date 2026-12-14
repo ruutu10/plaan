@@ -15,9 +15,9 @@
 @endphp
 @extends('emails.layout')
 
-@section('title', 'Esitatud tehnikaplaan')
+@section('title', __('emails.plan_submitted.title'))
 
-@section('preheader', $doc['formatName'].' · tehnikaplaan on esitatud.')
+@section('preheader', __('emails.plan_submitted.preheader', ['format' => $doc['formatName']]))
 
 @section('content')
     <h1 style="margin:0 0 16px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:24px; line-height:1.15; font-weight:700; letter-spacing:0.01em; text-transform:uppercase; color:#0c0f16;">
@@ -26,14 +26,11 @@
 
     @if ($isAuthor)
         <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-            Sinu tehnikaplaan on tehnikatiimile esitatud. Allpool on plaan tervikuna —
-            hoia see kiri alles. Kui midagi vajab muutmist, ava plaan lingi kaudu, tee
-            parandused ja esita uuesti.
+            {{ __('emails.plan_submitted.to_author') }}
         </p>
     @else
         <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-            Esineja esitas uue tehnikaplaani. Allpool on plaani ülevaade — veebis saad plaani muuta ja vaadata stseene tehniku vaates.
-            Kui midagi on puudu, küsi esinejalt plaani „Ülevaade“ sammus kommentaariga.
+            {{ __('emails.plan_submitted.to_team') }}
         </p>
     @endif
 
@@ -42,13 +39,13 @@
         <tr>
             <td style="padding:18px 22px;">
                 <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#11234f;">
-                    Plaani link
+                    {{ __('emails.plan_submitted.link') }}
                 </div>
                 <p style="margin:8px 0 0 0; font-size:13px; line-height:1.6; word-break:break-all;">
                     <a href="{{ $publicUrl }}" target="_blank" style="{{ $link }}">{{ $publicUrl }}</a>
                 </p>
                 <p style="margin:8px 0 0 0; font-size:12px; line-height:1.6; color:#6b7386;">
-                    Plaani võti: <strong style="color:#3d4557;">{{ $doc['token'] }}</strong>
+                    {{ __('emails.plan_submitted.token') }} <strong style="color:#3d4557;">{{ $doc['token'] }}</strong>
                 </p>
             </td>
         </tr>
@@ -56,35 +53,35 @@
 
     <x-emails.performance-details :details="$details">
         <tr>
-            <td style="{{ $labelCell }}">Kontakt</td>
+            <td style="{{ $labelCell }}">{{ __('emails.plan_submitted.contact') }}</td>
             <td style="{{ $cell }}">{{ $doc['contact'] }}</td>
         </tr>
         <tr>
-            <td style="{{ $labelCell }}">Lühikirjeldus</td>
+            <td style="{{ $labelCell }}">{{ __('emails.plan_submitted.description') }}</td>
             <td style="{{ $cell }} white-space:pre-line;">{{ $doc['description'] }}</td>
         </tr>
     </x-emails.performance-details>
 
-    <div style="{{ $sectionTitle }}">Heliplaan</div>
+    <div style="{{ $sectionTitle }}">{{ __('emails.plan_submitted.sound_plan') }}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         <tr>
-            <td style="{{ $labelCell }}">Mikrofonid</td>
+            <td style="{{ $labelCell }}">{{ __('emails.plan_submitted.mics') }}</td>
             <td style="{{ $cell }} white-space:pre-line;">{{ $doc['micsSummary'] }}</td>
         </tr>
         <tr>
-            <td style="{{ $labelCell }}">Oma muusik</td>
+            <td style="{{ $labelCell }}">{{ __('emails.plan_submitted.musician') }}</td>
             <td style="{{ $cell }} white-space:pre-line;">{{ $doc['musicianSummary'] }}</td>
         </tr>
     </table>
 
-    <div style="{{ $sectionTitle }}">Stseenid</div>
+    <div style="{{ $sectionTitle }}">{{ __('emails.plan_submitted.scenes') }}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         <tr>
-            <th style="{{ $headCell }} text-align:center;">Nr</th>
-            <th style="{{ $headCell }}">Nimi</th>
-            <th style="{{ $headCell }}">Kirjeldus</th>
-            <th style="{{ $headCell }}">Valgus</th>
-            <th style="{{ $headCell }}">Heli</th>
+            <th style="{{ $headCell }} text-align:center;">{{ __('emails.plan_submitted.columns.number') }}</th>
+            <th style="{{ $headCell }}">{{ __('emails.plan_submitted.columns.name') }}</th>
+            <th style="{{ $headCell }}">{{ __('emails.plan_submitted.columns.notes') }}</th>
+            <th style="{{ $headCell }}">{{ __('emails.plan_submitted.columns.light') }}</th>
+            <th style="{{ $headCell }}">{{ __('emails.plan_submitted.columns.sound') }}</th>
         </tr>
         @foreach ($doc['scenes'] as $scene)
             @if ($scene['actLabel'])
@@ -130,7 +127,7 @@
         @endforeach
     </table>
 
-    <div style="{{ $sectionTitle }}">Erivahendid &amp; load</div>
+    <div style="{{ $sectionTitle }}">{{ __('emails.plan_submitted.equipment') }}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         @foreach ($doc['equipmentItems'] as $item)
             <tr>
@@ -139,16 +136,16 @@
             </tr>
         @endforeach
         <tr>
-            <td style="{{ $labelCell }}">Suitsuefektid</td>
+            <td style="{{ $labelCell }}">{{ __('emails.plan_submitted.smoke') }}</td>
             <td style="{{ $cell }}">{{ $doc['smokeSummary'] }}</td>
         </tr>
         <tr>
-            <td style="{{ $labelCell }}">Tehniku pakkumised</td>
+            <td style="{{ $labelCell }}">{{ __('emails.plan_submitted.suggestions') }}</td>
             <td style="{{ $cell }} white-space:pre-line;">{{ $doc['suggestionsLine'] }}</td>
         </tr>
     </table>
 
-    <div style="{{ $sectionTitle }}">Lisainfo</div>
+    <div style="{{ $sectionTitle }}">{{ __('emails.plan_submitted.notes') }}</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         <tr>
             <td style="{{ $cell }} white-space:pre-line;">{{ $doc['notes'] }}</td>
@@ -157,7 +154,7 @@
 
     @if ($doc['files'])
         <p style="margin:14px 0 6px 0; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#11234f;">
-            Manused
+            {{ __('emails.plan_submitted.attachments') }}
         </p>
         @foreach ($doc['files'] as $file)
             <p style="margin:0 0 5px 0; font-size:13px; line-height:1.5; word-break:break-all;">
@@ -173,7 +170,7 @@
              a mail must not change anything by being opened, since mail
              scanners follow every link they find. --}}
         <p style="margin:32px 0 14px 0; font-size:14px; line-height:1.6; text-align:center;">
-            Kui plaan on läbi vaadatud ja sobib, kinnita see — esineja saab selle kohta teate.
+            {{ __('emails.plan_submitted.confirm_hint') }}
         </p>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
             <tr>
@@ -181,7 +178,7 @@
                     <a href="{{ $publicUrl }}"
                        target="_blank"
                        style="display:inline-block; padding:15px 34px; font-family:'Roboto','Helvetica Neue',Arial,sans-serif; font-size:15px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#11234f; text-decoration:none; border-radius:999px;">
-                        Kinnita plaan
+                        {{ __('emails.plan_submitted.confirm') }}
                     </a>
                 </td>
             </tr>

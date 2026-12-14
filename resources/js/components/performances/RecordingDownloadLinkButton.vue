@@ -5,6 +5,7 @@ import { ref } from 'vue';
 import { toast } from 'vue-sonner';
 import { store as createDownloadLink } from '@/actions/App/Http/Controllers/PerformanceRecordingController';
 import { formatLocalDate } from '@/lib/date';
+import { t } from '@/lib/i18n';
 
 /**
  * Makes a fresh link that downloads a night's video with no login, and copies
@@ -43,7 +44,7 @@ async function createAndCopy(): Promise<void> {
     try {
         link = await request.submit(createDownloadLink(props.performanceId));
     } catch {
-        toast.error('Allalaadimislingi loomine ebaõnnestus.');
+        toast.error(t('performances.downloadLink.failed'));
 
         return;
     }
@@ -51,9 +52,9 @@ async function createAndCopy(): Promise<void> {
     created.value = link;
 
     if (await copyToClipboard(link.url)) {
-        toast.success('Allalaadimislink kopeeritud.');
+        toast.success(t('performances.downloadLink.copied'));
     } else {
-        toast.info('Link on loodud. Kopeeri see allolevast väljast.');
+        toast.info(t('performances.downloadLink.copyManually'));
     }
 }
 
@@ -72,13 +73,13 @@ function selectAll(event: FocusEvent): void {
             @click="createAndCopy"
         >
             <Link2 class="h-3.5 w-3.5" />
-            Kopeeri allalaadimislink
+            {{ $t('performances.downloadLink.copy') }}
         </button>
         <input
             v-if="created"
             :value="created.url"
             readonly
-            aria-label="Allalaadimislink"
+            :aria-label="$t('performances.downloadLink.label')"
             data-test="recording-download-link-url"
             class="w-full max-w-md rounded border border-r10-grey-200 bg-white px-2 py-1 text-[13px] text-r10-ink"
             @focus="selectAll"
@@ -87,11 +88,16 @@ function selectAll(event: FocusEvent): void {
             class="text-[13px] text-r10-grey-500"
             data-test="recording-download-link-note"
         >
-            Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega.
-            <template v-if="created?.expiresAt">
-                Kehtib kuni {{ formatLocalDate(created.expiresAt) }}.
-            </template>
-            <template v-else>Kehtib {{ lifetimeDays }} päeva.</template>
+            {{ $t('performances.downloadLink.note') }}
+            {{
+                created?.expiresAt
+                    ? $t('performances.downloadLink.validUntil', {
+                          date: formatLocalDate(created.expiresAt),
+                      })
+                    : $t('performances.downloadLink.validFor', {
+                          days: lifetimeDays,
+                      })
+            }}
         </span>
     </div>
 </template>

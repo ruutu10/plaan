@@ -6,6 +6,7 @@ import { toast } from 'vue-sonner';
 import R10ChoiceRow from '@/components/r10/R10ChoiceRow.vue';
 import R10Combobox from '@/components/r10/R10Combobox.vue';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/api/formats/performances/staff';
 import { search as searchUsers } from '@/routes/api/users';
 import type {
@@ -64,8 +65,8 @@ const searchIsLongEnough = computed(
 
 const emptyText = computed(() =>
     searchIsLongEnough.value
-        ? 'Sellise nimega kasutajat ei leitud.'
-        : `Sisesta vähemalt ${MIN_SEARCH_LENGTH} tähemärki.`,
+        ? t('performances.staff.add.noMatches')
+        : t('performances.staff.add.tooShort', { count: MIN_SEARCH_LENGTH }),
 );
 
 watchDebounced(
@@ -122,12 +123,12 @@ async function save(): Promise<void> {
         emit('added');
         open.value = false;
 
-        toast.success('Meeskonnaliige lisatud.');
+        toast.success(t('performances.staff.add.added'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Lisamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('performances.staff.add.failed'));
         }
     }
 }
@@ -136,9 +137,9 @@ async function save(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Lisa meeskonda"
-        description="Lisatud inimene saab etenduse kohta samad teavitused ja ligipääsu nagu Planka kaardilt imporditud meeskond. Planka import käsitsi lisatuid ei muuda."
-        submit-label="Lisa"
+        :title="$t('performances.staff.add.title')"
+        :description="$t('performances.staff.add.description')"
+        :submit-label="$t('performances.staff.add.submit')"
         :processing="form.processing"
         test-id-prefix="add-staff"
         @opened="reset"
@@ -147,9 +148,9 @@ async function save(): Promise<void> {
         <R10Combobox
             v-model="chosenUser"
             v-model:search-term="searchTerm"
-            label="Kasutaja"
+            :label="$t('admin.users.user')"
             required
-            placeholder="Otsi nime järgi"
+            :placeholder="$t('performances.staff.add.searchPlaceholder')"
             :options="matches"
             :loading="searcher.processing"
             :empty-text="emptyText"
@@ -167,7 +168,7 @@ async function save(): Promise<void> {
             <legend
                 class="mb-1.5 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
             >
-                Roll
+                {{ $t('common.fields.role') }}
                 <span class="text-r10-orange">*</span>
             </legend>
 

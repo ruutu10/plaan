@@ -80,9 +80,9 @@ class TechnicalPlanMissing extends Notification implements AboutRecord, ShouldQu
      */
     private function subject(): string
     {
-        return 'Tehnikaplaan puudu · '
-            .$this->performance->format->name
-            .' · '
-            .$this->performance->startsAt()->format('d.m.Y');
+        return __('notifications.technical_plan_missing.subject', [
+            'format' => $this->performance->format->name,
+            'date' => $this->performance->startsAt()->format('d.m.Y'),
+        ]);
     }
 }

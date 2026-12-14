@@ -28,6 +28,7 @@ import { instantSortValue } from '@/composables/useListingTable';
 import { useResource } from '@/composables/useResource';
 import { useTrailingCrumb } from '@/composables/useTrailingCrumb';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import {
     performanceStatusLabel,
     performanceStatusRank,
@@ -87,7 +88,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Formaadid',
+                title: t('nav.formats'),
                 href: index(),
             },
         ],
@@ -95,7 +96,7 @@ defineOptions({
 });
 
 const nameTheTrail = useTrailingCrumb(
-    { title: 'Formaadid', href: index() },
+    { title: t('nav.formats'), href: index() },
     edit(props.formatId),
 );
 
@@ -143,12 +144,12 @@ function performanceTeamName(performance: Performance): string | null {
 const performanceColumns: ListingColumn<Performance>[] = [
     {
         id: 'startsAt',
-        label: 'Algus',
+        label: t('admin.performances.columns.startsAt'),
         sortBy: (performance) => instantSortValue(performance.startsAt),
     },
     {
         id: 'act',
-        label: 'Etteaste',
+        label: t('admin.performances.columns.act'),
         sortBy: (performance) =>
             performance.title ?? performanceTeamName(performance),
         searchBy: (performance) => [
@@ -160,30 +161,30 @@ const performanceColumns: ListingColumn<Performance>[] = [
     },
     {
         id: 'duration',
-        label: 'Kestus',
+        label: t('formats.edit.columns.duration'),
         class: 'hidden lg:table-cell',
         sortBy: (performance) => performance.duration ?? undefined,
     },
     {
         id: 'status',
-        label: 'Olek',
+        label: t('admin.performances.columns.status'),
         sortBy: (performance) => performanceStatusRank(performance.status),
         filterBy: (performance) => performanceStatusLabel(performance.status),
     },
     {
         id: 'staff',
-        label: 'Meeskonnas',
+        label: t('formats.edit.columns.staff'),
         sortBy: (performance) => performance.staffCount ?? 0,
         sortDescFirst: true,
     },
     {
         id: 'plans',
-        label: 'Tehnikaplaane',
+        label: t('formats.edit.columns.plans'),
         class: 'hidden lg:table-cell',
         sortBy: (performance) => performance.technicalPlanCount ?? 0,
         sortDescFirst: true,
     },
-    { label: 'Tegevused', align: 'right', srOnly: true },
+    { label: t('common.table.actions'), align: 'right', srOnly: true },
 ];
 
 function openAddPerformance(): void {
@@ -211,32 +212,32 @@ async function save(): Promise<void> {
 
         nameTheTrail(data.name);
 
-        toast.success('Formaat salvestatud.');
+        toast.success(t('formats.edit.saved'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Salvestamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('common.toasts.saveFailed'));
         }
     }
 }
 </script>
 
 <template>
-    <Head :title="format?.name ?? 'Formaat'" />
+    <Head :title="format?.name ?? $t('formats.format')" />
 
     <R10Page>
         <StepHeader
-            eyebrow="Haldus"
-            :title="format?.name ?? 'Formaat'"
-            lead="Muuda formaadi andmeid. Muudatused kehtivad kõigile selle formaadi etendustele."
+            :eyebrow="$t('admin.eyebrow')"
+            :title="format?.name ?? $t('formats.format')"
+            :lead="$t('formats.edit.lead')"
         />
 
         <p
             v-if="loadFailed"
             class="max-w-2xl rounded-xl border-2 border-r10-grey-200 bg-white p-5 text-[15px] text-r10-orange-700 md:p-7"
         >
-            Formaadi laadimine ebaõnnestus. Proovi lehte värskendada.
+            {{ $t('formats.edit.loadFailed') }}
         </p>
 
         <!-- Nothing has arrived yet: stand-ins the shape of the three fields. -->
@@ -270,8 +271,7 @@ async function save(): Promise<void> {
                 data-test="format-read-only-notice"
                 class="rounded-lg border-2 border-r10-grey-200 bg-r10-grey-100 px-4 py-3 text-[13px] text-r10-grey-700"
             >
-                See formaat kuulub teisele tiimile. Sa saad muuta ainult oma
-                tiimi etteastet allpool.
+                {{ $t('formats.edit.readOnly') }}
             </p>
 
             <FormatFormFields
@@ -301,15 +301,15 @@ async function save(): Promise<void> {
                     :disabled="form.processing"
                     data-test="format-save-button"
                 >
-                    Salvesta
+                    {{ $t('common.actions.save') }}
                 </R10Button>
             </div>
         </form>
 
         <section class="mt-9">
             <R10SectionHeader
-                title="Etendused"
-                lead="Selle formaadi kuupäevad. Iga kuupäeva külge käib eraldi tehnikaplaan."
+                :title="$t('nav.performances')"
+                :lead="$t('formats.edit.performances.lead')"
                 class="mb-4"
             >
                 <template #action>
@@ -320,7 +320,7 @@ async function save(): Promise<void> {
                         @click="openAddPerformance"
                     >
                         <Plus class="h-4 w-4" />
-                        Lisa etendus
+                        {{ $t('performances.add') }}
                     </R10Button>
                 </template>
             </R10SectionHeader>
@@ -328,8 +328,10 @@ async function save(): Promise<void> {
             <R10Table
                 :columns="performanceColumns"
                 :rows="performances"
-                search-placeholder="Otsi etteastet, tiimi või kohta…"
-                no-matches-text="Otsingule vastavaid etendusi pole."
+                :search-placeholder="
+                    $t('formats.edit.performances.searchPlaceholder')
+                "
+                :no-matches-text="$t('admin.performances.noMatches')"
                 :row-href="
                     (performance) =>
                         performancePage([formatId, performance.id]).url
@@ -339,8 +341,8 @@ async function save(): Promise<void> {
                 :skeleton-widths="['w-24', 'w-12']"
                 row-test-id="performance-row"
                 skeleton-test-id="performance-skeleton-row"
-                empty-text="Sellel formaadil pole veel ühtegi etendust."
-                error-text="Etenduste laadimine ebaõnnestus. Proovi lehte värskendada."
+                :empty-text="$t('formats.edit.performances.empty')"
+                :error-text="$t('admin.performances.error')"
             >
                 <template #row="{ row: performance }">
                     <td
@@ -379,7 +381,9 @@ async function save(): Promise<void> {
                     >
                         {{
                             performance.duration
-                                ? `${performance.duration} min`
+                                ? $t('common.minutes', {
+                                      minutes: performance.duration,
+                                  })
                                 : '—'
                         }}
                     </td>
@@ -388,7 +392,7 @@ async function save(): Promise<void> {
                             v-if="performance.status === 'draft'"
                             tone="accent"
                             data-test="performance-draft-badge"
-                            title="Ülevaatamata etendust ei pakuta tehnikaplaani koostajale."
+                            :title="$t('performances.draftHint')"
                             class="border-transparent"
                         >
                             <FileClock class="h-3.5 w-3.5" />
@@ -418,12 +422,14 @@ async function save(): Promise<void> {
                                 :href="performance.plankaCardUrl"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                title="Ava kaart Plankas"
+                                :title="$t('plankaImport.card.open')"
                                 data-test="performance-planka-card-link"
                                 class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-navy hover:text-r10-navy"
                             >
                                 <ExternalLink class="h-3.5 w-3.5" />
-                                <span class="sr-only">Planka kaart</span>
+                                <span class="sr-only">{{
+                                    $t('plankaImport.card.short')
+                                }}</span>
                             </a>
 
                             <!-- Only shown to a user the server told there is
@@ -431,24 +437,28 @@ async function save(): Promise<void> {
                             <button
                                 v-if="performance.reasoningLogCount > 0"
                                 type="button"
-                                title="Vaata impordi põhjendusi"
+                                :title="$t('plankaImport.reasoningLog.open')"
                                 data-test="performance-reasoning-log-button"
                                 class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-navy hover:text-r10-navy"
                                 @click="openReasoningLog(performance)"
                             >
                                 <Sparkles class="h-3.5 w-3.5" />
-                                <span class="sr-only">Põhjendused</span>
+                                <span class="sr-only">{{
+                                    $t('plankaImport.reasoningLog.short')
+                                }}</span>
                             </button>
 
                             <button
                                 type="button"
-                                title="Kustuta etendus"
+                                :title="$t('performances.delete.title')"
                                 data-test="delete-performance-button"
                                 class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                                 @click="openDeletePerformance(performance)"
                             >
                                 <Trash2 class="h-3.5 w-3.5" />
-                                <span class="sr-only">Kustuta</span>
+                                <span class="sr-only">{{
+                                    $t('common.actions.delete')
+                                }}</span>
                             </button>
                         </div>
                     </td>

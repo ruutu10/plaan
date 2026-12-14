@@ -32,11 +32,13 @@ class MailActivityLogTest extends TestCase
 
         $this->assertNull($activity->causer);
         $this->assertSame('MagicLoginLink', $activity->getProperty('notification'));
-        $this->assertSame('Sinu sisselogimislink · Tehnikaplaan', $activity->getProperty('subject'));
+        $subject = __('notifications.magic_login.subject');
+
+        $this->assertSame($subject, $activity->getProperty('subject'));
         $this->assertSame(['mari@example.com'], $activity->getProperty('to'));
         $this->assertSame([], $activity->getProperty('bcc'));
         $this->assertSame(
-            'E-mail "Sinu sisselogimislink · Tehnikaplaan" sent to mari@example.com',
+            "E-mail \"{$subject}\" sent to mari@example.com",
             $activity->description,
         );
     }

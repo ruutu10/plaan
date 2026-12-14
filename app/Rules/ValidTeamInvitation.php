@@ -30,13 +30,13 @@ class ValidTeamInvitation implements ValidationRule
         }
 
         if ($value->isAccepted()) {
-            $this->refuse($fail, 'already_accepted', $value, __('This invitation has already been accepted.'));
+            $this->refuse($fail, 'already_accepted', $value, __('teams.invitation.already_accepted'));
 
             return;
         }
 
         if ($value->isExpired()) {
-            $this->refuse($fail, 'expired', $value, __('This invitation has expired.'));
+            $this->refuse($fail, 'expired', $value, __('teams.invitation.expired'));
 
             return;
         }
@@ -64,6 +64,6 @@ class ValidTeamInvitation implements ValidationRule
             'user_id' => $this->user?->id,
         ]);
 
-        $fail($message ?? __('This invitation was sent to a different email address.'));
+        $fail($message ?? __('teams.invitation.wrong_recipient'));
     }
 }

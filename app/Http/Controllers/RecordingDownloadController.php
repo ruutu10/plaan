@@ -40,20 +40,20 @@ class RecordingDownloadController extends Controller
 
         if ($magicLink === null) {
             return MagicLink::getMagicLinkByToken($token) === null
-                ? RecordingDownloadStartResponse::refused(404, 'Seda linki pole olemas.')
-                : RecordingDownloadStartResponse::refused(410, 'See link ei kehti enam. Küsi uus link inimeselt, kes selle sulle saatis.');
+                ? RecordingDownloadStartResponse::refused(404, __('recordings.link_missing'))
+                : RecordingDownloadStartResponse::refused(410, __('recordings.link_expired'));
         }
 
         $link = $magicLink->action;
 
         if (! $link instanceof DownloadPerformanceRecording) {
-            return RecordingDownloadStartResponse::refused(404, 'Seda linki pole olemas.');
+            return RecordingDownloadStartResponse::refused(404, __('recordings.link_missing'));
         }
 
         $recording = Performance::find($link->performanceId)?->recording;
 
         if ($recording?->item_id === null || ! JellyfinClient::isConfigured()) {
-            return RecordingDownloadStartResponse::refused(404, 'Selle etenduse salvestust pole enam saadaval.');
+            return RecordingDownloadStartResponse::refused(404, __('recordings.gone'));
         }
 
         $expiresAt = CarbonImmutable::now()->addHours(self::SIGNED_URL_HOURS);
@@ -78,7 +78,7 @@ class RecordingDownloadController extends Controller
         if (! $request->hasValidSignature()) {
             return $this->invalid(
                 expired: true,
-                message: 'Selle allalaadimise aadress on aegunud. Ava uuesti link, mille said, ja alusta allalaadimist sealt.',
+                message: __('recordings.address_expired'),
             );
         }
 

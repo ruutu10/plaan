@@ -146,8 +146,8 @@ class PerformanceRecordingDownloadTest extends TestCase
 
         $this->travel(31)->days();
 
-        $this->get($url)->assertStatus(410)->assertSee('Link on aegunud');
-        $this->postJson($url.'/download')->assertStatus(410)->assertJsonPath('message', fn (string $message): bool => str_contains($message, 'ei kehti enam'));
+        $this->get($url)->assertStatus(410)->assertSee(__('errors.magic_link.expired_title'));
+        $this->postJson($url.'/download')->assertStatus(410)->assertJsonPath('message', __('recordings.link_expired'));
 
         Http::assertNothingSent();
     }
@@ -171,7 +171,7 @@ class PerformanceRecordingDownloadTest extends TestCase
     {
         $this->get('/magiclink/'.Str::uuid().'%3A'.Str::random(64))
             ->assertNotFound()
-            ->assertSee('Linki ei leitud');
+            ->assertSee(__('errors.magic_link.missing_title'));
     }
 
     public function test_a_link_with_a_wrong_secret_is_not_found(): void
@@ -210,7 +210,7 @@ class PerformanceRecordingDownloadTest extends TestCase
             ->component('recordings/Download')
             ->where('available', false)
             ->where('file', null));
-        $this->postJson($url.'/download')->assertNotFound()->assertJsonPath('message', 'Selle etenduse salvestust pole enam saadaval.');
+        $this->postJson($url.'/download')->assertNotFound()->assertJsonPath('message', __('recordings.gone'));
     }
 
     public function test_a_recording_gone_after_the_button_was_pressed_says_so(): void
@@ -220,7 +220,7 @@ class PerformanceRecordingDownloadTest extends TestCase
 
         $recording->delete();
 
-        $this->get($url)->assertNotFound()->assertSee('pole enam saadaval');
+        $this->get($url)->assertNotFound()->assertSee(__('recordings.gone'));
     }
 
     // --- The download page ---------------------------------------------------
@@ -375,14 +375,14 @@ class PerformanceRecordingDownloadTest extends TestCase
 
         MagicLink::query()->delete();
 
-        $this->get($download)->assertNotFound()->assertSee('Linki ei leitud');
+        $this->get($download)->assertNotFound()->assertSee(__('errors.magic_link.missing_title'));
     }
 
     public function test_the_button_needs_a_whole_link(): void
     {
         $this->postJson('/magiclink/'.Str::uuid().'%3A'.Str::random(64).'/download')
             ->assertNotFound()
-            ->assertJsonPath('message', 'Seda linki pole olemas.');
+            ->assertJsonPath('message', __('recordings.link_missing'));
     }
 
     public function test_resuming_a_download_does_not_count_against_the_link_limit(): void

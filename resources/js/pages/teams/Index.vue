@@ -8,6 +8,7 @@ import R10Table from '@/components/r10/R10Table.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import CreateTeamModal from '@/components/teams/CreateTeamModal.vue';
 import LeaveTeamModal from '@/components/teams/LeaveTeamModal.vue';
+import { t } from '@/lib/i18n';
 import { edit, index } from '@/routes/teams';
 import type { Team } from '@/types';
 
@@ -29,7 +30,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Tiimid',
+                title: t('nav.teams'),
                 href: index(),
             },
         ],
@@ -38,14 +39,14 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Tiimid" />
+    <Head :title="$t('nav.teams')" />
 
     <R10Page>
         <div class="flex flex-wrap items-start justify-between gap-4">
             <StepHeader
-                eyebrow="Tiimid"
-                title="Minu tiimid"
-                lead="Tiimid, kuhu sa kuulud. Ava tiim, et näha selle liikmeid."
+                :eyebrow="$t('nav.teams')"
+                :title="$t('teams.index.title')"
+                :lead="$t('teams.index.lead')"
             />
 
             <R10Button
@@ -53,7 +54,7 @@ defineOptions({
                 @click="createTeamDialogOpen = true"
             >
                 <Plus class="h-4 w-4" />
-                Uus tiim
+                {{ $t('teams.create.title') }}
             </R10Button>
         </div>
 
@@ -61,14 +62,18 @@ defineOptions({
 
         <R10Table
             :columns="[
-                { label: 'Tiim' },
-                { label: 'Roll' },
-                { label: 'Tegevused', align: 'right', srOnly: true },
+                { label: $t('teams.edit.eyebrow') },
+                { label: $t('common.fields.role') },
+                {
+                    label: $t('common.table.actions'),
+                    align: 'right',
+                    srOnly: true,
+                },
             ]"
             :rows="teams"
             row-test-id="team-row"
-            empty-text="Sa ei kuulu veel ühtegi tiimi."
-            error-text="Tiimide laadimine ebaõnnestus. Proovi lehte värskendada."
+            :empty-text="$t('teams.index.empty')"
+            :error-text="$t('teams.index.error')"
         >
             <template #row="{ row: team }">
                 <td class="px-5 py-4 align-top">
@@ -94,7 +99,11 @@ defineOptions({
                             "
                             class="px-4 py-2"
                         >
-                            {{ team.role === 'member' ? 'Vaata' : 'Muuda' }}
+                            {{
+                                team.role === 'member'
+                                    ? $t('common.actions.view')
+                                    : $t('common.actions.edit')
+                            }}
                             <Eye
                                 v-if="team.role === 'member'"
                                 class="h-3.5 w-3.5"
@@ -105,13 +114,15 @@ defineOptions({
                         <button
                             v-if="canLeaveTeam(team)"
                             type="button"
-                            title="Lahku tiimist"
+                            :title="$t('teams.leave.title')"
                             data-test="team-leave-button"
                             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                             @click="openLeaveTeamDialog(team)"
                         >
                             <LogOut class="h-3.5 w-3.5" />
-                            <span class="sr-only">Lahku</span>
+                            <span class="sr-only">{{
+                                $t('common.actions.leave')
+                            }}</span>
                         </button>
                     </div>
                 </td>

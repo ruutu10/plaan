@@ -9,7 +9,7 @@ withDefaults(defineProps<{ size?: 'sm' | 'md' }>(), { size: 'sm' });
 <template>
     <span
         draggable="true"
-        title="Lohista ümberjärjestamiseks"
+        :title="$t('technicalPlan.scene.dragToReorder')"
         class="flex shrink-0 cursor-grab"
     >
         <svg

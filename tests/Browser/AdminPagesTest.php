@@ -15,28 +15,30 @@ use Tests\DuskTestCase;
 class AdminPagesTest extends DuskTestCase
 {
     /**
-     * The admin sidebar, top to bottom.
+     * The admin sidebar, top to bottom: each page's route and the interface
+     * text key of its title.
      *
      * @return array<string, array{0: string, 1: string}>
      */
     public static function adminPages(): array
     {
         return [
-            'dashboard' => ['dashboard', 'Töölaud'],
-            'formats' => ['formats.index', 'Formaadid'],
-            'submitted plans' => ['technical-plans.index', 'Tehnikaplaanid'],
-            'performances' => ['admin.performances.index', 'Etendused'],
-            'teams' => ['admin.teams.index', 'Tiimid'],
-            'users' => ['admin.users.index', 'Kasutajad'],
-            'audit log' => ['admin.audit-log.index', 'Tegevuslogi'],
+            'dashboard' => ['dashboard', 'nav.dashboard'],
+            'formats' => ['formats.index', 'nav.formats'],
+            'submitted plans' => ['technical-plans.index', 'technicalPlan.index.title'],
+            'performances' => ['admin.performances.index', 'nav.performances'],
+            'teams' => ['admin.teams.index', 'nav.teams'],
+            'users' => ['admin.users.index', 'nav.users'],
+            'audit log' => ['admin.audit-log.index', 'nav.auditLog'],
         ];
     }
 
     #[DataProvider('adminPages')]
-    public function test_an_admin_page_renders_without_script_errors(string $routeName, string $title): void
+    public function test_an_admin_page_renders_without_script_errors(string $routeName, string $titleKey): void
     {
         // Technician opens the house-wide screens, developer the account ones.
         $admin = User::factory()->create()->assignRole(['technician', 'developer']);
+        $title = $this->uiText($titleKey);
 
         $this->browse(function (Browser $browser) use ($admin, $routeName, $title) {
             $browser->loginAs($admin)

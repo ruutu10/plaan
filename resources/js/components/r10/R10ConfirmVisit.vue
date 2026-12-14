@@ -46,7 +46,7 @@ function confirm(): void {
 
         <template #actions>
             <R10Button variant="outline" @click="open = false">
-                {{ cancelLabel ?? 'Loobu' }}
+                {{ cancelLabel ?? $t('common.actions.cancel') }}
             </R10Button>
 
             <R10Button

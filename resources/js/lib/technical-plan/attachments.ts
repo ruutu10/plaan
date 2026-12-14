@@ -1,4 +1,5 @@
 import { jsonHeaders } from '@/lib/http';
+import { t } from '@/lib/i18n';
 import type {
     PlanFile,
     ReusableSound,
@@ -43,11 +44,13 @@ export function validationError(
     extensions: string[],
 ): string | null {
     if (file.size > config.maxFileSize) {
-        return `Fail on liiga suur (max ${formatFileSize(config.maxFileSize)}).`;
+        return t('technicalPlan.files.tooLarge', {
+            max: formatFileSize(config.maxFileSize),
+        });
     }
 
     if (!extensions.includes(extensionOf(file.name))) {
-        return 'Seda failitüüpi ei lubata.';
+        return t('technicalPlan.files.typeNotAllowed');
     }
 
     return null;
@@ -89,14 +92,13 @@ export async function uploadAttachment(
         const data = await response.json().catch(() => ({}));
 
         if (response.status === 401) {
-            return failed(
-                'Sessioon on aegunud. Logi uuesti sisse ja proovi uuesti.',
-            );
+            return failed(t('technicalPlan.files.sessionExpired'));
         }
 
         if (!response.ok) {
             return failed(
-                (data.message as string) ?? 'Üleslaadimine ebaõnnestus.',
+                (data.message as string) ??
+                    t('technicalPlan.files.uploadFailed'),
             );
         }
 
@@ -109,7 +111,7 @@ export async function uploadAttachment(
             status: 'ready',
         };
     } catch {
-        return failed('Üleslaadimine ebaõnnestus.');
+        return failed(t('technicalPlan.files.uploadFailed'));
     }
 }
 
@@ -136,14 +138,13 @@ export async function reuseSound(sound: ReusableSound): Promise<PlanFile> {
         const data = await response.json().catch(() => ({}));
 
         if (response.status === 401) {
-            return failed(
-                'Sessioon on aegunud. Logi uuesti sisse ja proovi uuesti.',
-            );
+            return failed(t('technicalPlan.files.sessionExpired'));
         }
 
         if (!response.ok) {
             return failed(
-                (data.message as string) ?? 'Heli lisamine ebaõnnestus.',
+                (data.message as string) ??
+                    t('technicalPlan.files.reuseFailed'),
             );
         }
 
@@ -156,7 +157,7 @@ export async function reuseSound(sound: ReusableSound): Promise<PlanFile> {
             status: 'ready',
         };
     } catch {
-        return failed('Heli lisamine ebaõnnestus.');
+        return failed(t('technicalPlan.files.reuseFailed'));
     }
 }
 

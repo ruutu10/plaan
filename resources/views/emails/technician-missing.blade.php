@@ -14,25 +14,24 @@
 @endphp
 @extends('emails.layout')
 
-@section('title', 'Tehnik puudu')
+@section('title', __('emails.technician_missing.title'))
 
-@section('preheader', 'Etendused, millele ei ole veel tehnikut määratud.')
+@section('preheader', __('emails.technician_missing.preheader'))
 
 @section('content')
     <h1 style="margin:0 0 16px 0; font-family:'Futura','Century Gothic','Roboto',Arial,sans-serif; font-size:24px; line-height:1.15; font-weight:700; letter-spacing:0.01em; text-transform:uppercase; color:#0c0f16;">
-        Tehnik puudu
+        {{ __('emails.technician_missing.title') }}
     </h1>
 
     <p style="margin:0 0 24px 0; font-size:16px; line-height:1.6;">
-        Järgnevatele etendustele ei ole veel tehnikut määratud.
-        Kui tahad mõnel neist tehnik olla, märgi end selle Planka kaardile.
+        {{ __('emails.technician_missing.body') }}
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         <tr>
-            <td style="{{ $labelCell }}">Etendus</td>
-            <td style="{{ $labelCell }}">Aeg</td>
-            <td style="{{ $labelCell }}">Planka</td>
+            <td style="{{ $labelCell }}">{{ __('emails.details.performance') }}</td>
+            <td style="{{ $labelCell }}">{{ __('emails.technician_missing.time') }}</td>
+            <td style="{{ $labelCell }}">{{ __('emails.technician_missing.planka') }}</td>
         </tr>
         @foreach ($performances as $performance)
             <tr>
@@ -42,7 +41,7 @@
                 <td style="{{ $cell }}">{{ $performance['startsAt']->format('d.m.Y H:i') }}</td>
                 <td style="{{ $cell }}">
                     @if ($performance['cardUrl'])
-                        <a href="{{ $performance['cardUrl'] }}" style="{{ $link }}">Vaata kaarti</a>
+                        <a href="{{ $performance['cardUrl'] }}" style="{{ $link }}">{{ __('emails.technician_missing.view_card') }}</a>
                     @else
                         —
                     @endif

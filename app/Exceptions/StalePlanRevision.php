@@ -18,7 +18,7 @@ class StalePlanRevision extends RuntimeException
 {
     public function __construct(public readonly TechnicalPlan $plan)
     {
-        parent::__construct("Plaani on vahepeal muudetud — nüüd versioon {$plan->revision}.");
+        parent::__construct(__('plans.stale_revision', ['revision' => $plan->revision]));
     }
 
     /**

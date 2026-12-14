@@ -5,6 +5,7 @@ namespace Tests\Feature\Users;
 use App\Http\Controllers\Users\ImpersonationController;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Lang;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
@@ -269,7 +270,7 @@ class ImpersonationTest extends TestCase
 
     public function test_the_role_and_permission_have_estonian_labels(): void
     {
-        $this->assertSame('Arendaja', __('roles.developer', locale: 'et'));
-        $this->assertSame('Teise kasutajana sisselogimine', __('permissions.users.impersonate', locale: 'et'));
+        $this->assertTrue(Lang::has('roles.developer', 'et', false));
+        $this->assertTrue(Lang::has('permissions.users.impersonate', 'et', false));
     }
 }

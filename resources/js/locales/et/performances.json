@@ -1,0 +1,129 @@
+{
+    "performance": "Etendus",
+    "new": "Uus etendus",
+    "add": "Lisa etendus",
+    "archivedToggle": "arhiveerituid",
+    "draftHint": "Ülevaatamata etendust ei pakuta tehnikaplaani koostajale.",
+    "status": {
+        "draft": "Ülevaatamata",
+        "upcoming": "Tulevane",
+        "archived": "Arhiveeritud"
+    },
+    "fields": {
+        "date": "Kuupäev",
+        "time": "Algusaeg",
+        "location": "Asukoht",
+        "locationHint": "Loetud Planka kaardilt. Seda uuendab ainult uus Planka import.",
+        "team": "Esineja tiim",
+        "recording": "Salvestus"
+    },
+    "form": {
+        "editTitle": "Muuda etendust",
+        "description": "Etendus on formaadi üks kuupäevaga mängukord.",
+        "formatHint": "Milline formaat see etendus on.",
+        "title": "Etteaste nimi",
+        "titleHint": "Täida ainult siis, kui samal õhtul astub üles mitu tiimi, nt õppelaval. Muidu jääb etendus formaadi enda nime alla.",
+        "titlePlaceholder": "Nt Märtu10",
+        "teamHint": "Tiim, kes selle etteaste laval teeb. Jäta täitmata, kui esineb formaadi enda tiim.",
+        "formatsOwnTeam": "Formaadi enda tiim",
+        "timeHint": "Mis kell etendus laval algab. Sellest arvestatakse tehnikaplaani meeldetuletused.",
+        "duration": "Kestus (min)",
+        "durationHint": "Etenduse eeldatav pikkus minutites",
+        "plotSummaryHint": "Kirjutatakse automaatselt salvestuse subtiitritest. Paranda vajadusel. Muudatus läheb ka Jellyfini kirjeldusse.",
+        "statusHint": "Ülevaatamata etendust (nt värskelt imporditut) ei saa tehnikaplaanis valida. Mängitud etendused arhiveerib süsteem iga nädal ise.",
+        "saved": "Etendus salvestatud.",
+        "added": "Etendus lisatud."
+    },
+    "delete": {
+        "title": "Kustuta etendus",
+        "deleted": "Etendus kustutatud.",
+        "confirm": "Kas kustutada {date} etendus? Seda ei saa tagasi võtta.",
+        "plansSoft": "Sellele etendusele on esitatud {count} tehnikaplaani. Plaanid jäävad alles, kuid etendus kaob nende juurest.",
+        "plansForce": "Sellele etendusele on esitatud {count} tehnikaplaani. Koos etendusega kustutatakse jäädavalt ka need."
+    },
+    "show": {
+        "lead": "{format}, {date} kell {time}",
+        "loadFailed": "Etenduse laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "watchInJellyfin": "Vaata Jellyfinis",
+        "fileAdded": "lisatud {date}",
+        "backToFormat": "Formaadi juurde",
+        "backToDashboard": "Töölauale",
+        "reimport": "Impordi",
+        "reimportNoCard": "Etendusel pole Planka kaarti. Importimiseks lisa kaardi ID etenduse muutmise vaates.",
+        "reimportStarted": "Planka import käivitatud. Muudatused ilmuvad mõne minuti pärast.",
+        "reimportFailed": "Planka impordi käivitamine ebaõnnestus. Proovi uuesti.",
+        "summaryRequested": "Sisukokkuvõte tellitud. See ilmub mõne minuti pärast, kui subtiitrid on olemas.",
+        "summaryRequestFailed": "Sisukokkuvõtte tellimine ebaõnnestus. Proovi uuesti.",
+        "plans": {
+            "title": "Tehnikaplaanid",
+            "lead": "Selle etenduse jaoks esitatud plaanid.",
+            "new": "Uus tehnikaplaan",
+            "draftHint": "Etendus on ülevaatamata. Tehnikaplaani lisamiseks muuda olekuks „Tulevane“.",
+            "empty": "Selle etenduse jaoks pole veel ühtegi plaani esitatud."
+        }
+    },
+    "plotSummary": {
+        "title": "Sisukokkuvõte",
+        "abandoned": "Kokkuvõtet ei õnnestunud salvestuse subtiitritest koostada.",
+        "pending": "Kirjutatakse automaatselt, kui salvestuse subtiitrid on valmis.",
+        "disclaimer": "Kokkuvõte ja sildid on koostatud tehisaru abil salvestuse automaatsetest subtiitritest ning võivad sisaldada vigu.",
+        "regenerate": "Uus kokkuvõte"
+    },
+    "jellyfin": {
+        "label": "Jellyfini salvestuse link",
+        "hint": "Kleebi video aadress Jellyfini veebiliidesest. Plaan uuendab Jellyfinis etenduse esinejad, kuupäeva ja asukoha.",
+        "placeholder": "Nt https://jellyfin.r10.ee/web/#/details?id=...",
+        "open": "Ava salvestus Jellyfinis",
+        "syncFailed": "Jellyfini uuendamine ebaõnnestus.",
+        "synced": "Andmed uuendatud Jellyfinis {when}.",
+        "queued": "Andmete uuendamine Jellyfinis on järjekorras."
+    },
+    "downloadLink": {
+        "copy": "Kopeeri allalaadimislink",
+        "label": "Allalaadimislink",
+        "failed": "Allalaadimislingi loomine ebaõnnestus.",
+        "copied": "Allalaadimislink kopeeritud.",
+        "copyManually": "Link on loodud. Kopeeri see allolevast väljast.",
+        "note": "Link töötab ilma sisselogimiseta. Jaga seda ainult esinejatega.",
+        "validUntil": "Kehtib kuni {date}.",
+        "validFor": "Kehtib {days} päeva."
+    },
+    "reminder": {
+        "button": "Meeldetuletus",
+        "title": "Saada meeldetuletus",
+        "description": "Vali, kellele saata meeldetuletus puuduva tehnikaplaani kohta. Ette on märgitud selle etenduse esinejad. Igaüks saab eraldi kirja lingiga, mis logib ta sisse ja avab plaani.",
+        "submit": "Saada",
+        "recipients": "Saajad",
+        "selectAll": "Vali kõik",
+        "selectNone": "Tühista valik",
+        "sentOne": "Meeldetuletus saadetud.",
+        "sentMany": "Meeldetuletus saadetud ({count}).",
+        "failed": "Meeldetuletuse saatmine ebaõnnestus. Proovi uuesti."
+    },
+    "staff": {
+        "title": "Meeskond",
+        "addButton": "Lisa meeskonnaliige",
+        "lead": "Kes seda etendust teevad, laval ja lava taga. Planka kaardilt imporditud meeskonda uuendab ainult uus import; käsitsi lisatud inimesi import ei muuda.",
+        "empty": "Selle etenduse meeskonda pole kedagi lisatud.",
+        "removeLabel": "Eemalda {name}",
+        "origin": {
+            "manual": "Käsitsi",
+            "planka": "Planka"
+        },
+        "add": {
+            "title": "Lisa meeskonda",
+            "description": "Lisatud inimene saab etenduse kohta samad teavitused ja ligipääsu nagu Planka kaardilt imporditud meeskond. Planka import käsitsi lisatuid ei muuda.",
+            "submit": "Lisa",
+            "searchPlaceholder": "Otsi nime järgi",
+            "noMatches": "Sellise nimega kasutajat ei leitud.",
+            "tooShort": "Sisesta vähemalt {count} tähemärki.",
+            "added": "Meeskonnaliige lisatud.",
+            "failed": "Lisamine ebaõnnestus. Proovi uuesti."
+        },
+        "remove": {
+            "title": "Eemalda meeskonnast",
+            "removed": "Meeskonnaliige eemaldatud.",
+            "confirm": "Kas eemaldada {name} rollist „{role}“?"
+        }
+    }
+}

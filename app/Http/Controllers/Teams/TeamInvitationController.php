@@ -44,7 +44,7 @@ class TeamInvitationController extends Controller
             'expires_at' => $invitation->expires_at?->toIso8601String(),
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Kutse saadetud.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.invitation_sent')]);
 
         return to_route('teams.edit', ['team' => $team->slug]);
     }
@@ -66,7 +66,7 @@ class TeamInvitationController extends Controller
             'user_id' => $request->user()->id,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Invitation cancelled.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.invitation_cancelled')]);
 
         return to_route('teams.edit', ['team' => $team->slug]);
     }
@@ -101,7 +101,7 @@ class TeamInvitationController extends Controller
             ]);
         });
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Invitation accepted.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.invitation_accepted')]);
 
         return to_route('dashboard');
     }
@@ -119,7 +119,7 @@ class TeamInvitationController extends Controller
             'user_id' => $request->user()->id,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Invitation declined.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.invitation_declined')]);
 
         return to_route('dashboard');
     }

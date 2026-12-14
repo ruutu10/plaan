@@ -9,6 +9,7 @@ import {
     InputOTPGroup,
     InputOTPSlot,
 } from '@/components/ui/input-otp';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/two-factor/login';
 import type { TwoFactorConfigContent } from '@/types';
 
@@ -18,16 +19,16 @@ const code = ref<string>('');
 const authConfigContent = computed<TwoFactorConfigContent>(() => {
     if (showRecoveryInput.value) {
         return {
-            title: 'Taastekood',
-            description: 'Sisesta üks oma taastekoodidest.',
-            buttonText: 'logi sisse autentimiskoodiga',
+            title: t('auth.twoFactor.recoveryTitle'),
+            description: t('auth.twoFactor.recoveryDescription'),
+            buttonText: t('auth.twoFactor.useCode'),
         };
     }
 
     return {
-        title: 'Autentimiskood',
-        description: 'Sisesta kood oma autentimisrakendusest.',
-        buttonText: 'logi sisse taastekoodiga',
+        title: t('auth.twoFactor.codeTitle'),
+        description: t('auth.twoFactor.codeDescription'),
+        buttonText: t('auth.twoFactor.useRecovery'),
     };
 });
 
@@ -46,7 +47,7 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
 </script>
 
 <template>
-    <Head title="Kaheastmeline autentimine" />
+    <Head :title="$t('account.twoFactor.title')" />
 
     <div class="space-y-6">
         <template v-if="!showRecoveryInput">
@@ -86,10 +87,10 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                     class="w-full"
                     :disabled="processing"
                 >
-                    Jätka
+                    {{ $t('common.actions.continue') }}
                 </R10Button>
                 <div class="text-center text-sm text-r10-grey-500">
-                    <span>või sisesta selle asemel </span>
+                    <span>{{ $t('auth.twoFactor.orInstead') }} </span>
                     <button
                         type="button"
                         class="cursor-pointer font-medium text-r10-orange underline underline-offset-4 transition-colors hover:text-r10-orange-700"
@@ -111,8 +112,8 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                 <R10Input
                     name="recovery_code"
                     type="text"
-                    label="Taastekood"
-                    placeholder="Sisesta taastekood"
+                    :label="$t('auth.twoFactor.recoveryTitle')"
+                    :placeholder="$t('auth.twoFactor.recoveryPlaceholder')"
                     :autofocus="showRecoveryInput"
                     required
                     :error="errors.recovery_code"
@@ -123,11 +124,11 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                     class="w-full"
                     :disabled="processing"
                 >
-                    Jätka
+                    {{ $t('common.actions.continue') }}
                 </R10Button>
 
                 <div class="text-center text-sm text-r10-grey-500">
-                    <span>või sisesta selle asemel </span>
+                    <span>{{ $t('auth.twoFactor.orInstead') }} </span>
                     <button
                         type="button"
                         class="cursor-pointer font-medium text-r10-orange underline underline-offset-4 transition-colors hover:text-r10-orange-700"

@@ -13,6 +13,7 @@ import {
     ComboboxViewport,
 } from 'reka-ui';
 import { watch } from 'vue';
+import { t } from '@/lib/i18n';
 import type { R10ComboboxOption } from '@/types';
 
 /**
@@ -39,7 +40,11 @@ withDefaults(
         /** Shown in place of the list when there is nothing to show. */
         emptyText?: string;
     }>(),
-    { required: false, loading: false, emptyText: 'Midagi ei leitud.' },
+    {
+        required: false,
+        loading: false,
+        emptyText: t('common.combobox.empty'),
+    },
 );
 
 defineOptions({ inheritAttrs: false });
@@ -101,7 +106,7 @@ watch(model, (option) => {
                 <ComboboxTrigger
                     v-else
                     class="shrink-0 text-r10-grey-500"
-                    aria-label="Ava valikud"
+                    :aria-label="$t('common.combobox.open')"
                 >
                     <ChevronsUpDown class="h-4 w-4" />
                 </ComboboxTrigger>

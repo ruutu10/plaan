@@ -41,27 +41,26 @@ const planCount = computed(() => props.performance?.technicalPlanCount ?? 0);
 <template>
     <R10ConfirmDelete
         v-model:open="open"
-        title="Kustuta etendus"
+        :title="$t('performances.delete.title')"
         :action="action"
-        success-toast="Etendus kustutatud."
+        :success-toast="$t('performances.delete.deleted')"
         test-id-prefix="performance-delete"
         @deleted="emit('deleted')"
     >
         <template #description>
-            Kas kustutada
-            {{ formatLocalDate(performance?.startsAt) }} etendus? Seda ei saa
-            tagasi võtta.
+            {{
+                $t('performances.delete.confirm', {
+                    date: formatLocalDate(performance?.startsAt),
+                })
+            }}
         </template>
 
         <template v-if="planCount > 0" #warning>
-            <template v-if="keepDeleted">
-                Sellele etendusele on esitatud {{ planCount }} tehnikaplaani.
-                Plaanid jäävad alles, kuid etendus kaob nende juurest.
-            </template>
-            <template v-else>
-                Sellele etendusele on esitatud {{ planCount }} tehnikaplaani.
-                Koos etendusega kustutatakse jäädavalt ka need.
-            </template>
+            {{
+                keepDeleted
+                    ? $t('performances.delete.plansSoft', { count: planCount })
+                    : $t('performances.delete.plansForce', { count: planCount })
+            }}
         </template>
 
         <PlankaReimportField v-model="keepDeleted" />

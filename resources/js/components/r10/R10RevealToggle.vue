@@ -24,6 +24,6 @@ const shown = defineModel<boolean>({ required: true });
         class="flex items-center gap-2 text-sm text-r10-grey-700"
     >
         <Checkbox v-model="shown" v-bind="$attrs" />
-        <span>Näita {{ label }} ({{ count }})</span>
+        <span>{{ $t('common.table.reveal', { label, count }) }}</span>
     </label>
 </template>

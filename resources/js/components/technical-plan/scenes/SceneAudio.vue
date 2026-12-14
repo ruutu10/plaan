@@ -107,8 +107,16 @@ onBeforeUnmount(destroy);
             <button
                 type="button"
                 :disabled="!ready"
-                :title="playing ? 'Peata' : 'Mängi'"
-                :aria-label="playing ? 'Peata' : 'Mängi'"
+                :title="
+                    playing
+                        ? $t('technicalPlan.audio.pause')
+                        : $t('technicalPlan.audio.play')
+                "
+                :aria-label="
+                    playing
+                        ? $t('technicalPlan.audio.pause')
+                        : $t('technicalPlan.audio.play')
+                "
                 class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-r10-orange text-r10-navy transition hover:bg-r10-orange-600 disabled:pointer-events-none disabled:opacity-35"
                 @click="togglePlay"
             >
@@ -131,7 +139,7 @@ onBeforeUnmount(destroy);
                         class="h-2 w-2 shrink-0 rotate-45 animate-[r10spin_1s_linear_infinite] rounded-[1px] bg-r10-orange"
                     />
                     <span class="font-r10-body text-xs text-r10-navy-200">
-                        Laen helilainet…
+                        {{ $t('technicalPlan.audio.loading') }}
                     </span>
                 </div>
             </div>
@@ -149,8 +157,8 @@ onBeforeUnmount(destroy);
             <button
                 v-if="ready"
                 type="button"
-                title="Algusesse"
-                aria-label="Algusesse"
+                :title="$t('technicalPlan.audio.restart')"
+                :aria-label="$t('technicalPlan.audio.restart')"
                 class="ml-auto flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white/30 bg-transparent text-white transition hover:border-r10-orange hover:text-r10-orange sm:ml-0"
                 @click="restart"
             >
@@ -162,7 +170,7 @@ onBeforeUnmount(destroy);
             v-if="failed"
             class="mt-3 mb-0 font-r10-body text-xs leading-normal text-r10-orange"
         >
-            Heli ei õnnestunud laadida. Ava fail allolevalt lingilt.
+            {{ $t('technicalPlan.audio.failed') }}
         </p>
     </div>
 </template>

@@ -37,7 +37,7 @@ class OfflineTest extends DuskTestCase
                 ->click('@wizard-step-7')
                 ->waitFor('@ai-review')
                 ->click('@ai-review')
-                ->waitForText('AI ülevaatus pole seadistatud.');
+                ->waitForText(__('plans.ai_review.not_configured'));
         });
     }
 }

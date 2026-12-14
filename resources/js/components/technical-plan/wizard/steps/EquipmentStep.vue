@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import R10Textarea from '@/components/r10/R10Textarea.vue';
 import RadioPills from '@/components/r10/RadioPills.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
+import { t } from '@/lib/i18n';
 import { isSmokeAllowedAt, stepEyebrow, uid } from '@/lib/technical-plan/plan';
 import { usePlan, useWizardConfig } from '@/lib/technical-plan/planKey';
 
@@ -27,22 +28,24 @@ function removeEquip(index: number): void {
 }
 
 const smokeOptions = [
-    { value: 'no' as const, label: 'Ei' },
-    { value: 'yes' as const, label: 'Jah' },
+    { value: 'no' as const, label: t('common.no') },
+    { value: 'yes' as const, label: t('common.yes') },
 ];
 
 const suggestOptions = [
-    { value: 'no' as const, label: 'Ei' },
-    { value: 'yes' as const, label: 'Jah' },
+    { value: 'no' as const, label: t('common.no') },
+    { value: 'yes' as const, label: t('common.yes') },
 ];
 </script>
 
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            :eyebrow="stepEyebrow(5, 'Tehnilised erivahendid', plan.meta)"
-            title="Erivahendid"
-            lead="Valikuline — kui etendus vajab erivahendeid nagu arvuti, tahvel, suitsumasin, projektor või video."
+            :eyebrow="
+                stepEyebrow(5, $t('technicalPlan.equipment.eyebrow'), plan.meta)
+            "
+            :title="$t('technicalPlan.equipment.title')"
+            :lead="$t('technicalPlan.equipment.lead')"
         />
 
         <div class="flex flex-col gap-3.5">
@@ -55,13 +58,15 @@ const suggestOptions = [
                     <span
                         class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                     >
-                        Nimetus
+                        {{ $t('technicalPlan.equipment.name') }}
                     </span>
                     <input
                         v-model="item.name"
                         type="text"
                         data-test="equipment-name"
-                        placeholder="Nt suitsumasin"
+                        :placeholder="
+                            $t('technicalPlan.equipment.namePlaceholder')
+                        "
                         class="w-full rounded-lg border-2 border-r10-grey-200 bg-white px-3.5 py-2.5 font-r10-body text-sm text-r10-ink outline-none focus:border-r10-orange"
                     />
                 </label>
@@ -69,18 +74,20 @@ const suggestOptions = [
                     <span
                         class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                     >
-                        Kasutus / piirangud
+                        {{ $t('technicalPlan.equipment.use') }}
                     </span>
                     <input
                         v-model="item.use"
                         type="text"
-                        placeholder="Nt kerge haze lavaletuleku ajal"
+                        :placeholder="
+                            $t('technicalPlan.equipment.usePlaceholder')
+                        "
                         class="w-full rounded-lg border-2 border-r10-grey-200 bg-white px-3.5 py-2.5 font-r10-body text-sm text-r10-ink outline-none focus:border-r10-orange"
                     />
                 </label>
                 <button
                     type="button"
-                    title="Eemalda"
+                    :title="$t('common.actions.remove')"
                     class="h-10 w-10 shrink-0 cursor-pointer rounded-lg border-2 border-r10-grey-200 bg-white text-base leading-none text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                     @click="removeEquip(index)"
                 >
@@ -94,7 +101,8 @@ const suggestOptions = [
                 data-test="add-equipment"
                 @click="addEquip"
             >
-                <span class="text-lg leading-none">+</span> Lisa erivahend
+                <span class="text-lg leading-none">+</span>
+                {{ $t('technicalPlan.equipment.add') }}
             </button>
         </div>
 
@@ -105,11 +113,10 @@ const suggestOptions = [
                 <div
                     class="mb-1.5 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                 >
-                    Kas tehnik tohib kasutada suitsuefekte?
+                    {{ $t('technicalPlan.equipment.smoke.question') }}
                 </div>
                 <p class="mt-0 mb-3 text-[13px] text-r10-grey-500">
-                    NB! Improkeskuses suitsuefekte kasutada ei saa — see valik
-                    kehtib ainult väljaspool toimuvatel etendustel.
+                    {{ $t('technicalPlan.equipment.smoke.description') }}
                 </p>
                 <RadioPills
                     v-model="plan.equipment.smoke"
@@ -125,13 +132,10 @@ const suggestOptions = [
                 <div
                     class="mb-1.5 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
                 >
-                    Kas tehnik tohib teha omapoolseid stseeni mõjutavaid
-                    pakkumisi?
+                    {{ $t('technicalPlan.equipment.suggestions.question') }}
                 </div>
                 <p class="mt-0 mb-3 text-[13px] text-r10-grey-500">
-                    Nt panna taustale mängima muusika või suunata spotlight
-                    ühele näitlejale. Vali „ei“, kui tahad, et kõik läheks
-                    täpselt sinu koostatud plaani järgi.
+                    {{ $t('technicalPlan.equipment.suggestions.description') }}
                 </p>
                 <RadioPills
                     v-model="plan.equipment.suggestions"
@@ -140,8 +144,12 @@ const suggestOptions = [
                 <div class="mt-4">
                     <R10Textarea
                         v-model="plan.equipment.suggestNote"
-                        hint="Täpsustus (valikuline)"
-                        placeholder="Nt väikesed pakkumised on teretulnud…"
+                        :hint="$t('technicalPlan.equipment.suggestions.hint')"
+                        :placeholder="
+                            $t(
+                                'technicalPlan.equipment.suggestions.placeholder',
+                            )
+                        "
                         min-height="80px"
                     />
                 </div>

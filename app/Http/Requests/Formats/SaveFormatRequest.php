@@ -54,7 +54,7 @@ class SaveFormatRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'team_id.in' => __('Formaadi saab anda ainult tiimile, kuhu sa ise kuulud.'),
+            'team_id.in' => __('formats.validation.team_not_yours'),
         ];
     }
 }

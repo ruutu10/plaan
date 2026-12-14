@@ -28,6 +28,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { t } from '@/lib/i18n';
 import { dashboard, manual } from '@/routes';
 import { index as adminAuditLog } from '@/routes/admin/audit-log';
 import { index as adminPerformances } from '@/routes/admin/performances';
@@ -44,19 +45,19 @@ const dashboardUrl = computed(() => dashboard().url);
 
 const mainNavItems = computed<NavItem[]>(() => [
     {
-        title: 'Töölaud',
+        title: t('nav.dashboard'),
         href: dashboardUrl.value,
         icon: LayoutGrid,
     },
     {
-        title: 'Uus tehnikaplaan',
+        title: t('nav.newPlan'),
         href: technicalPlan().url,
         icon: ListPlus,
     },
     // Everyone manages their own groups' formats; the list is empty rather than
     // shut for a user whose groups have staged nothing yet.
     {
-        title: 'Formaadid',
+        title: t('nav.formats'),
         href: formats().url,
         icon: Theater,
     },
@@ -64,7 +65,7 @@ const mainNavItems = computed<NavItem[]>(() => [
     // house behind it, everyone else their own plans and their groups'. Nobody
     // is shut out, so nothing is hidden here.
     {
-        title: 'Saadetud plaanid',
+        title: t('nav.submittedPlans'),
         href: technicalPlans().url,
         icon: ClipboardList,
     },
@@ -76,7 +77,7 @@ const mainNavItems = computed<NavItem[]>(() => [
     ...(page.props.auth?.can?.viewAllPerformances
         ? [
               {
-                  title: 'Etendused',
+                  title: t('nav.performances'),
                   href: adminPerformances().url,
                   icon: CalendarDays,
               },
@@ -87,7 +88,7 @@ const mainNavItems = computed<NavItem[]>(() => [
     ...(page.props.auth?.can?.manageAllTeams
         ? [
               {
-                  title: 'Tiimid',
+                  title: t('nav.teams'),
                   href: adminTeams().url,
                   icon: Users,
               },
@@ -98,7 +99,7 @@ const mainNavItems = computed<NavItem[]>(() => [
     ...(page.props.auth?.can?.manageUsers
         ? [
               {
-                  title: 'Kasutajad',
+                  title: t('nav.users'),
                   href: adminUsers().url,
                   icon: UserCog,
               },
@@ -109,7 +110,7 @@ const mainNavItems = computed<NavItem[]>(() => [
     ...(page.props.auth?.can?.viewAuditLog
         ? [
               {
-                  title: 'Tegevuslogi',
+                  title: t('nav.auditLog'),
                   href: adminAuditLog().url,
                   icon: History,
               },
@@ -121,7 +122,7 @@ const mainNavItems = computed<NavItem[]>(() => [
 // read alongside the screen it explains, not instead of it.
 const footerNavItems: NavItem[] = [
     {
-        title: 'Abi',
+        title: t('nav.help'),
         href: manual().url,
         icon: CircleQuestionMark,
     },

@@ -51,7 +51,7 @@ describe('intermissionMinutes', () => {
     });
 
     it('names the interval the same way every reader shows it', () => {
-        expect(intermissionLabel(15)).toBe('Vaheaeg — 15 min');
+        expect(intermissionLabel(15)).toBe('Vaheaeg, 15 min');
     });
 });
 
@@ -124,7 +124,7 @@ describe('showParts', () => {
     });
 
     it('names each part the way every reader shows it', () => {
-        expect(actLabel(1, 40)).toBe('1. vaatus — 40 min');
+        expect(actLabel(1, 40)).toBe('1. vaatus, 40 min');
         expect(actLabel(2, null)).toBe('2. vaatus');
     });
 });

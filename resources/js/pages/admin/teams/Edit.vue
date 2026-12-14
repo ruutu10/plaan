@@ -16,6 +16,7 @@ import R10Table from '@/components/r10/R10Table.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import { useResource } from '@/composables/useResource';
 import { useTrailingCrumb } from '@/composables/useTrailingCrumb';
+import { t } from '@/lib/i18n';
 import { edit, index } from '@/routes/admin/teams';
 import { show as teamApi, update } from '@/routes/api/teams';
 import { update as updateMember } from '@/routes/api/teams/members';
@@ -56,7 +57,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Tiimid',
+                title: t('nav.teams'),
                 href: index(),
             },
         ],
@@ -64,7 +65,7 @@ defineOptions({
 });
 
 const nameTheTrail = useTrailingCrumb(
-    { title: 'Tiimid', href: index() },
+    { title: t('nav.teams'), href: index() },
     edit(props.teamId),
 );
 
@@ -109,12 +110,12 @@ async function save(): Promise<void> {
 
         nameTheTrail(data.name);
 
-        toast.success('Tiim salvestatud.');
+        toast.success(t('admin.teams.saved'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Salvestamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('common.toasts.saveFailed'));
         }
     }
 }
@@ -139,9 +140,9 @@ async function changeRole(
             row.id === data.id ? data : row,
         );
 
-        toast.success('Roll muudetud.');
+        toast.success(t('admin.teams.roleChanged'));
     } catch {
-        toast.error('Rolli muutmine ebaõnnestus. Proovi uuesti.');
+        toast.error(t('admin.teams.roleChangeFailed'));
 
         reloadTeam();
     }
@@ -166,20 +167,20 @@ function forgetMember(): void {
 </script>
 
 <template>
-    <Head :title="team?.name ?? 'Tiim'" />
+    <Head :title="team?.name ?? $t('teams.edit.eyebrow')" />
 
     <R10Page>
         <StepHeader
-            eyebrow="Haldus"
-            :title="team?.name ?? 'Tiim'"
-            lead="Muuda tiimi nime ja seda, kes tiimi kuuluvad."
+            :eyebrow="$t('admin.eyebrow')"
+            :title="team?.name ?? $t('teams.edit.eyebrow')"
+            :lead="$t('teams.edit.leadEditable')"
         />
 
         <p
             v-if="loadFailed"
             class="max-w-2xl rounded-xl border-2 border-r10-grey-200 bg-white p-5 text-[15px] text-r10-orange-700 md:p-7"
         >
-            Tiimi laadimine ebaõnnestus. Proovi lehte värskendada.
+            {{ $t('admin.teams.loadFailed') }}
         </p>
 
         <!-- Nothing has arrived yet: a stand-in the shape of the name field. -->
@@ -205,9 +206,9 @@ function forgetMember(): void {
         >
             <R10Input
                 v-model="form.name"
-                label="Nimi"
+                :label="$t('common.fields.name')"
                 required
-                placeholder="Tiimi nimi"
+                :placeholder="$t('teams.fields.name')"
                 :error="form.errors.name"
                 error-test-id="team-name-error"
             />
@@ -218,7 +219,7 @@ function forgetMember(): void {
                     :disabled="form.processing"
                     data-test="team-save-button"
                 >
-                    Salvesta
+                    {{ $t('common.actions.save') }}
                 </R10Button>
 
                 <R10BackLink :href="index()" />
@@ -227,8 +228,8 @@ function forgetMember(): void {
 
         <section class="mt-9 max-w-2xl">
             <R10SectionHeader
-                title="Liikmed"
-                lead="Tiimi kuuluvad kasutajad. Omanikku ei saa eemaldada ega tema rolli muuta."
+                :title="$t('teams.edit.members.title')"
+                :lead="$t('teams.edit.members.lead')"
                 class="mb-4"
             >
                 <template #action>
@@ -239,16 +240,20 @@ function forgetMember(): void {
                         @click="addMemberOpen = true"
                     >
                         <UserPlus class="h-4 w-4" />
-                        Lisa liige
+                        {{ $t('admin.addMember.title') }}
                     </R10Button>
                 </template>
             </R10SectionHeader>
 
             <R10Table
                 :columns="[
-                    { label: 'Nimi' },
-                    { label: 'Roll' },
-                    { label: 'Tegevused', align: 'right', srOnly: true },
+                    { label: $t('common.fields.name') },
+                    { label: $t('common.fields.role') },
+                    {
+                        label: $t('common.table.actions'),
+                        align: 'right',
+                        srOnly: true,
+                    },
                 ]"
                 :rows="memberRows"
                 :load-failed="loadFailed"
@@ -256,8 +261,8 @@ function forgetMember(): void {
                 :skeleton-widths="['w-40', 'w-16']"
                 row-test-id="team-member-row"
                 skeleton-test-id="team-member-skeleton-row"
-                empty-text="Sellel tiimil pole ühtegi liiget."
-                error-text="Tiimi laadimine ebaõnnestus. Proovi lehte värskendada."
+                :empty-text="$t('teams.edit.members.empty')"
+                :error-text="$t('admin.teams.loadFailed')"
             >
                 <template #row="{ row: member }">
                     <td class="px-5 py-4 align-top">
@@ -297,13 +302,15 @@ function forgetMember(): void {
                                 !member.isOwner && permissions.canRemoveMember
                             "
                             type="button"
-                            title="Eemalda liige"
+                            :title="$t('teams.removeMember.title')"
                             data-test="remove-member-button"
                             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                             @click="openRemoveMember(member)"
                         >
                             <X class="h-3.5 w-3.5" />
-                            <span class="sr-only">Eemalda</span>
+                            <span class="sr-only">{{
+                                $t('common.actions.remove')
+                            }}</span>
                         </button>
                     </td>
                 </template>

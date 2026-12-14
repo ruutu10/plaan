@@ -4,6 +4,7 @@ import { computed, onMounted, ref } from 'vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import PriorPlanPicker from '@/components/technical-plan/wizard/PriorPlanPicker.vue';
 import { requestJson } from '@/lib/http';
+import { t } from '@/lib/i18n';
 import { applyPlanContent, resetPlanContent } from '@/lib/technical-plan/plan';
 import { usePlan } from '@/lib/technical-plan/planKey';
 import technicalPlan from '@/routes/technical-plan';
@@ -49,7 +50,7 @@ async function loadPerformances(): Promise<void> {
             (data.placeholder as UpcomingPerformance | undefined) ?? null;
         refreshChosenPerformance();
     } else {
-        loadError.value = 'Etenduste laadimine ebaõnnestus.';
+        loadError.value = t('technicalPlan.show.loadFailed');
         performances.value = [];
         placeholder.value = null;
     }
@@ -121,8 +122,7 @@ async function applyBasis(): Promise<void> {
             applyPlanContent(plan, data);
             plan.basis.applied = true;
         } else {
-            basisError.value =
-                'Plaani sisu kopeerimine ebaõnnestus. Proovi uuesti.';
+            basisError.value = t('technicalPlan.show.basis.copyFailed');
         }
     } finally {
         applyingSource.value = false;
@@ -236,9 +236,9 @@ onMounted(loadPerformances);
 <template>
     <section class="animate-[r10fade_0.38s_ease]">
         <StepHeader
-            eyebrow="Samm 1 / 7 · Etendus"
-            title="Vali etendus"
-            lead="Vali nimekirjast eelseisev etendus."
+            :eyebrow="$t('technicalPlan.show.eyebrow')"
+            :title="$t('technicalPlan.show.title')"
+            :lead="$t('technicalPlan.show.lead')"
         />
 
         <!-- The plan this one is being started from. Its content comes in once
@@ -257,7 +257,7 @@ onMounted(loadPerformances);
             >
                 <div class="min-w-0 flex-1">
                     <span class="block font-r10-body text-sm font-bold">
-                        Juba esitatud plaani kopeerimine
+                        {{ $t('technicalPlan.show.basis.title') }}
                     </span>
                     <a
                         :href="technicalPlan.public.url(plan.basis.token)"
@@ -269,15 +269,13 @@ onMounted(loadPerformances);
                     </a>
                     <span class="mt-1 block text-[13px]">
                         <template v-if="applyingSource">
-                            Kopeerin plaani sisu…
+                            {{ $t('technicalPlan.show.basis.copying') }}
                         </template>
                         <template v-else-if="plan.basis.applied">
-                            Sisu on kopeeritud. Salvestamisel tekib valitud
-                            etendusele uus plaan; algne plaan jääb puutumata.
+                            {{ $t('technicalPlan.show.basis.copied') }}
                         </template>
                         <template v-else>
-                            Vali etendus, millele uus plaan teha — vana plaani
-                            sisu kopeeritakse sinna.
+                            {{ $t('technicalPlan.show.basis.pickPerformance') }}
                         </template>
                     </span>
                     <span
@@ -292,7 +290,7 @@ onMounted(loadPerformances);
                         class="mt-1 cursor-pointer text-[13px] font-semibold underline"
                         @click="applyBasis"
                     >
-                        Kopeeri sisu
+                        {{ $t('technicalPlan.show.basis.retry') }}
                     </button>
                 </div>
                 <button
@@ -301,7 +299,7 @@ onMounted(loadPerformances);
                     class="shrink-0 cursor-pointer py-0.5 font-r10-body text-xs font-bold tracking-[0.06em] uppercase underline disabled:cursor-not-allowed disabled:opacity-50"
                     @click="dropBasis"
                 >
-                    Alusta hoopis tühjalt lehelt
+                    {{ $t('technicalPlan.show.basis.drop') }}
                 </button>
             </div>
         </div>
@@ -323,7 +321,7 @@ onMounted(loadPerformances);
                 v-if="!performances.length"
                 class="text-[13px] text-r10-grey-500"
             >
-                Ühtegi eelseisvat etendust pole nimekirjas.
+                {{ $t('technicalPlan.show.empty') }}
             </p>
 
             <div
@@ -374,7 +372,12 @@ onMounted(loadPerformances);
                                 · {{ performance.performer }}
                             </template>
                             <template v-if="performance.duration">
-                                · {{ performance.duration }} min
+                                ·
+                                {{
+                                    $t('common.minutes', {
+                                        minutes: performance.duration,
+                                    })
+                                }}
                             </template>
                             <template v-if="performance.location">
                                 · {{ performance.location }}
@@ -388,7 +391,7 @@ onMounted(loadPerformances);
                             class="mt-1 block text-[12px] text-r10-grey-500 italic"
                             data-test="technical-plan-optional-note"
                         >
-                            Selle etenduse tehnikaplaan ei ole kohustuslik.
+                            {{ $t('technicalPlan.show.optional') }}
                         </span>
                     </span>
                 </button>
@@ -432,14 +435,12 @@ onMounted(loadPerformances);
                         <span
                             class="block font-r10-body text-sm font-semibold text-r10-ink"
                         >
-                            Etendust pole nimekirjas
+                            {{ $t('technicalPlan.show.placeholder.title') }}
                         </span>
                         <span
                             class="mt-0.5 block text-[13px] text-r10-grey-500"
                         >
-                            Plaan jõuab tehnikuni ka nii. Kirjuta etenduse nimi,
-                            kuupäev ja kellaaeg viimase sammu lisainfo lahtrisse
-                            — tehnik seob plaani hiljem õige etendusega.
+                            {{ $t('technicalPlan.show.placeholder.lead') }}
                         </span>
                     </span>
                 </button>

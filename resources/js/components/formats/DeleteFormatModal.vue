@@ -35,33 +35,31 @@ const performanceCount = computed(() => props.format?.performanceCount ?? 0);
 <template>
     <R10ConfirmDelete
         v-model:open="open"
-        title="Kustuta formaat"
+        :title="$t('formats.delete.title')"
         :action="action"
-        success-toast="Formaat kustutatud."
+        :success-toast="$t('formats.delete.deleted')"
         test-id-prefix="format-delete"
         @deleted="emit('deleted')"
     >
         <template #description>
-            Kas kustutada formaat „{{ format?.name }}“?
-            <template v-if="keepDeleted">
-                See kaob nimekirjast, kuid jääb andmebaasi alles.
-            </template>
-            <template v-else>
-                See kustutatakse andmebaasist jäädavalt.
-            </template>
+            {{ $t('formats.delete.confirm', { format: format?.name }) }}
+            {{
+                keepDeleted
+                    ? $t('formats.delete.softDeleted')
+                    : $t('formats.delete.forceDeleted')
+            }}
         </template>
 
         <template v-if="performanceCount > 0 || !keepDeleted" #warning>
-            <template v-if="keepDeleted">
-                Koos formaadiga kustutatakse ka selle
-                {{ performanceCount }} etendust. Neile esitatud tehnikaplaanid
-                jäävad alles.
-            </template>
-            <template v-else>
-                Koos formaadiga kustutatakse ka selle
-                {{ performanceCount }} etendust ja kõik neile esitatud
-                tehnikaplaanid.
-            </template>
+            {{
+                keepDeleted
+                    ? $t('formats.delete.performancesSoft', {
+                          count: performanceCount,
+                      })
+                    : $t('formats.delete.performancesForce', {
+                          count: performanceCount,
+                      })
+            }}
         </template>
 
         <PlankaReimportField v-model="keepDeleted" />

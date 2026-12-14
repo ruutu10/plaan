@@ -30,13 +30,6 @@ class PlanDocument extends JsonResource
     public static $wrap = null;
 
     /**
-     * What the plan says about a night nobody has signed on to run yet. The
-     * performer is told the answer is still coming rather than left to read an
-     * absence — mirrored by `NO_TECHNICIAN` in the wizard's own `presentPlan.ts`.
-     */
-    public const NO_TECHNICIAN = 'Tehnikut pole veel kinnitatud';
-
-    /**
      * Who to name as the plan's contact: the person who handed the plan in.
      * Not rendered from the plan's own values, so it is handed in separately —
      * the mail reads it off the plan's author, and the wizard off the
@@ -110,7 +103,7 @@ class PlanDocument extends JsonResource
     {
         $named = self::names($names);
 
-        return $named === [] ? self::NO_TECHNICIAN : implode(', ', $named);
+        return $named === [] ? self::noTechnician() : implode(', ', $named);
     }
 
     /**
@@ -140,12 +133,24 @@ class PlanDocument extends JsonResource
     public static function answer(mixed $mode, mixed $detail): string
     {
         if ($mode !== 'yes') {
-            return 'Ei';
+            return __('plans.document.no');
         }
 
         $text = trim((string) $detail);
 
-        return $text !== '' ? 'Jah — '.$text : 'Jah';
+        return $text !== ''
+            ? __('plans.document.yes_with', ['text' => $text])
+            : __('plans.document.yes');
+    }
+
+    /**
+     * What the plan says about a night nobody has signed on to run yet. The
+     * performer is told the answer is still coming rather than left to read an
+     * absence — mirrored by `NO_TECHNICIAN` in the wizard's own `presentPlan.ts`.
+     */
+    public static function noTechnician(): string
+    {
+        return __('plans.document.no_technician');
     }
 
     /**
@@ -158,20 +163,21 @@ class PlanDocument extends JsonResource
     {
         $text = trim((string) $note);
 
-        return ($mode === 'yes' ? 'Jah' : 'Ei').($text !== '' ? ' — '.$text : '');
+        return __($mode === 'yes' ? 'plans.document.yes' : 'plans.document.no')
+            .($text !== '' ? '. '.$text : '');
     }
 
     public static function duration(mixed $minutes): string
     {
-        return $minutes ? $minutes.' min' : '—';
+        return $minutes ? __('plans.document.minutes', ['minutes' => $minutes]) : '—';
     }
 
     public static function smoke(mixed $smoke): string
     {
         return match ($smoke) {
-            'no' => 'Ei tohi',
-            'yes' => 'Jah',
-            default => 'Jah, kuid minimaalselt',
+            'no' => __('plans.document.smoke_no'),
+            'yes' => __('plans.document.yes'),
+            default => __('plans.document.smoke_minimal'),
         };
     }
 
@@ -191,7 +197,9 @@ class PlanDocument extends JsonResource
      */
     public static function revisionLabel(mixed $revision): string
     {
-        return is_numeric($revision) ? 'Versioon '.(int) $revision : 'Salvestamata';
+        return is_numeric($revision)
+            ? __('plans.document.revision', ['revision' => (int) $revision])
+            : __('plans.document.unsaved');
     }
 
     /**

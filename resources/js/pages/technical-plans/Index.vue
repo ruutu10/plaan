@@ -5,6 +5,7 @@ import R10Page from '@/components/r10/R10Page.vue';
 import R10RevealToggle from '@/components/r10/R10RevealToggle.vue';
 import StepHeader from '@/components/r10/StepHeader.vue';
 import TechnicalPlanTable from '@/components/technical-plan/TechnicalPlanTable.vue';
+import { t } from '@/lib/i18n';
 import { isArchived, isDraft } from '@/lib/technical-plan/planStatus';
 import { index } from '@/routes/technical-plans';
 import type { AdminPlanRow } from '@/types/technicalPlan';
@@ -46,27 +47,27 @@ const rows = computed(() =>
 // rather than promising the whole house to somebody shown one corner of it.
 const lead = computed(() =>
     page.props.auth?.can?.viewAllTechnicalPlans
-        ? 'Kõik tehnikatiimile esitatud plaanid. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.'
-        : 'Plaanid, mille sina või sinu tiimid on esitanud. Mustandid ja arhiveeritud plaanid on vaikimisi peidus.',
+        ? t('technicalPlan.index.leadAll')
+        : t('technicalPlan.index.leadOwn'),
 );
 
 const emptyText = computed(() => {
     // Saying there is nothing here while the filters beside it count out the
     // hidden plans would read as a fault, so the hidden ones answer for themselves.
     if (props.plans.length > 0) {
-        return 'Kõik plaanid on filtritega peidetud.';
+        return t('technicalPlan.index.allHidden');
     }
 
     return page.props.auth?.can?.viewAllTechnicalPlans
-        ? 'Ühtegi tehnikaplaani pole veel esitatud.'
-        : 'Sinul ja sinu tiimidel pole veel ühtegi tehnikaplaani.';
+        ? t('technicalPlan.index.emptyAll')
+        : t('technicalPlan.index.emptyOwn');
 });
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Tehnikaplaanid',
+                title: t('technicalPlan.index.title'),
                 href: index(),
             },
         ],
@@ -75,22 +76,26 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Tehnikaplaanid" />
+    <Head :title="$t('technicalPlan.index.title')" />
 
     <R10Page>
-        <StepHeader eyebrow="Tehnika" title="Tehnikaplaanid" :lead="lead" />
+        <StepHeader
+            :eyebrow="$t('technicalPlan.index.eyebrow')"
+            :title="$t('technicalPlan.index.title')"
+            :lead="lead"
+        />
 
         <TechnicalPlanTable :rows="rows" :empty-text="emptyText" narrowable>
             <template v-if="draftCount > 0 || archivedCount > 0" #toolbar>
                 <R10RevealToggle
                     v-model="showDrafts"
-                    label="mustandeid"
+                    :label="$t('technicalPlan.index.drafts')"
                     :count="draftCount"
                     data-test="toggle-drafts"
                 />
                 <R10RevealToggle
                     v-model="showArchived"
-                    label="arhiveerituid"
+                    :label="$t('technicalPlan.index.archived')"
                     :count="archivedCount"
                     data-test="toggle-archived"
                 />

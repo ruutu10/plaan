@@ -1,0 +1,70 @@
+{
+    "fields": {
+        "name": "Tiimi nimi"
+    },
+    "index": {
+        "title": "Minu tiimid",
+        "lead": "Tiimid, kuhu sa kuulud. Ava tiim, et näha selle liikmeid.",
+        "empty": "Sa ei kuulu veel ühtegi tiimi.",
+        "error": "Tiimide laadimine ebaõnnestus. Proovi lehte värskendada."
+    },
+    "edit": {
+        "eyebrow": "Tiim",
+        "leadEditable": "Muuda tiimi nime ja seda, kes tiimi kuuluvad.",
+        "leadReadOnly": "Tiimi liikmed.",
+        "members": {
+            "title": "Liikmed",
+            "lead": "Tiimi kuuluvad kasutajad. Omanikku ei saa eemaldada ega tema rolli muuta.",
+            "empty": "Sellel tiimil pole ühtegi liiget.",
+            "error": "Liikmete laadimine ebaõnnestus. Proovi lehte värskendada."
+        },
+        "invitations": {
+            "title": "Ootel kutsed",
+            "lead": "Kutsed, mida pole veel vastu võetud.",
+            "empty": "Ootel kutseid pole.",
+            "error": "Kutsete laadimine ebaõnnestus. Proovi lehte värskendada."
+        },
+        "deleteLead": "Tiimi kustutamine on lõplik ja seda ei saa tagasi võtta."
+    },
+    "create": {
+        "title": "Uus tiim",
+        "description": "Loo tiim, millega koos formaate hallata. Tiimi omanik oled sina.",
+        "namePlaceholder": "Minu tiim",
+        "submit": "Loo tiim"
+    },
+    "delete": {
+        "title": "Kustuta tiim",
+        "confirm": "Kas kustutada tiim „{team}“?",
+        "warning": "Liikmed kaotavad tiimile ligipääsu ja viiakse üle mõnda teise oma tiimi, kui neil see on. Seda ei saa tagasi võtta.",
+        "typeName": "Kinnituseks kirjuta „{team}“"
+    },
+    "invite": {
+        "title": "Kutsu liige",
+        "description": "Kutsutu saab e-kirja lingiga, mis kehtib piiratud aja.",
+        "submit": "Saada kutse"
+    },
+    "leave": {
+        "title": "Lahku tiimist",
+        "confirm": "Kas soovid kindlasti lahkuda tiimist {team}? Tiimi formaadid ja plaanid jäävad alles."
+    },
+    "removeMember": {
+        "title": "Eemalda liige",
+        "confirm": "Kas eemaldada {name} tiimist? Konto jääb alles ja teda saab hiljem tiimi tagasi lisada."
+    },
+    "cancelInvitation": {
+        "title": "Tühista kutse",
+        "keep": "Jäta alles",
+        "confirm": "Kas tühistada kutse aadressile {email}? Link, mille saaja juba sai, lakkab kehtimast."
+    },
+    "pendingInvitations": {
+        "title": "Ootel tiimikutsed",
+        "description": "Võta vastu või lükka tagasi kutsed tiimidesse.",
+        "invitedBy": "{name} kutsus sind selle tiimiga liituma.",
+        "decline": "Lükka tagasi",
+        "accept": "Nõustu"
+    },
+    "invitationAlert": {
+        "login": "Tiimiga „{team}“ liitumiseks logi sisse.",
+        "register": "Tiimiga „{team}“ liitumiseks registreeru."
+    }
+}

@@ -78,24 +78,30 @@ function appendSound(text: string): void {
         <span
             class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
         >
-            Heli
+            {{ $t('technicalPlan.document.columns.sound') }}
         </span>
         <ul
             class="-mt-0.5 flex list-disc flex-col gap-1 pl-4 text-xs text-r10-grey-500"
         >
-            <li>
-                Iga muusikapala peab olema
-                <strong class="font-semibold">konkreetne</strong>
-                (pealkiri + esitaja) või teadlikult "juhuslik" valik (nt "vabalt
-                valitud kurb instrumentaalne klaveripala").
-            </li>
-            <li>
-                Kui alguskoht vajab täpsust, lisa juurde
-                <strong class="font-semibold">algusaeg/sisenemispunkt</strong>
-                (nt „0:10 alates“), vajadusel valjus ja
-                <strong class="font-semibold">kuidas mängida/lõpetada</strong>
-                (fade, järsk katkestus).
-            </li>
+            <i18n-t keypath="technicalPlan.scene.soundRules.specific" tag="li">
+                <template #specific>
+                    <strong class="font-semibold">{{
+                        $t('technicalPlan.scene.soundRules.specificWord')
+                    }}</strong>
+                </template>
+            </i18n-t>
+            <i18n-t keypath="technicalPlan.scene.soundRules.timing" tag="li">
+                <template #entry>
+                    <strong class="font-semibold">{{
+                        $t('technicalPlan.scene.soundRules.entryWord')
+                    }}</strong>
+                </template>
+                <template #howToPlay>
+                    <strong class="font-semibold">{{
+                        $t('technicalPlan.scene.soundRules.howToPlayWord')
+                    }}</strong>
+                </template>
+            </i18n-t>
         </ul>
 
         <!-- The cues, in the order they are played. -->
@@ -125,7 +131,7 @@ function appendSound(text: string): void {
                         v-if="sound.file"
                         class="min-w-0 flex-1"
                         :file="sound.file"
-                        open-label="Ava uues aknas"
+                        :open-label="$t('technicalPlan.scene.openInNewWindow')"
                         @remove="removeSound(position)"
                     />
                     <span
@@ -143,7 +149,7 @@ function appendSound(text: string): void {
                         </a>
                         <button
                             type="button"
-                            title="Eemalda"
+                            :title="$t('common.actions.remove')"
                             class="shrink-0 cursor-pointer border-none bg-transparent text-[15px] leading-none text-r10-grey-500 transition hover:text-r10-error"
                             @click="removeSound(position)"
                         >
@@ -166,14 +172,18 @@ function appendSound(text: string): void {
             @click="adding = true"
         >
             <Plus class="h-3.5 w-3.5" />
-            Lisa helifail
+            {{ $t('technicalPlan.scene.addSound') }}
         </button>
         <p v-else class="text-xs text-r10-grey-500">
-            Ühel stseenil saab olla kuni {{ config.maxSoundsPerScene }} heli.
+            {{
+                $t('technicalPlan.scene.maxSounds', {
+                    count: config.maxSoundsPerScene,
+                })
+            }}
         </p>
         <textarea
             v-model="scene.sound"
-            placeholder="Heli kasutuse kirjeldus, nt „alusta 10. sekundist, pane mängima siis kui esinejad tarduvad“"
+            :placeholder="$t('technicalPlan.scene.soundPlaceholder')"
             class="min-h-[56px] w-full resize-y rounded-lg border-2 border-r10-grey-200 bg-white px-3.5 py-2.5 font-r10-body text-sm leading-normal text-r10-ink outline-none focus:border-r10-orange"
         ></textarea>
         <div class="flex flex-wrap gap-1.5">

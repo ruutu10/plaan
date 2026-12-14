@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/i18n';
 import { formatFileSize } from '@/lib/technical-plan/files';
 import type { PlanFile } from '@/types/technicalPlan';
 import Diamond from './Diamond.vue';
@@ -14,7 +15,7 @@ withDefaults(
         /** The wording for the open link; a scene cue spells out where it opens. */
         openLabel?: string;
     }>(),
-    { openLabel: 'Ava' },
+    { openLabel: t('common.actions.open') },
 );
 
 defineEmits<{ remove: [] }>();
@@ -59,7 +60,7 @@ const linkClass =
                     :href="file.downloadUrl"
                     :class="linkClass"
                 >
-                    Laadi alla
+                    {{ $t('common.actions.download') }}
                 </a>
             </span>
             <span
@@ -72,7 +73,7 @@ const linkClass =
                 v-else-if="file.status === 'uploading'"
                 class="text-xs text-r10-grey-500"
             >
-                Laen üles…
+                {{ $t('common.files.uploading') }}
             </span>
         </span>
 
@@ -85,7 +86,7 @@ const linkClass =
 
         <button
             type="button"
-            title="Eemalda"
+            :title="$t('common.actions.remove')"
             class="shrink-0 cursor-pointer border-none bg-transparent text-[15px] leading-none text-r10-grey-500 transition hover:text-r10-error"
             @click="$emit('remove')"
         >

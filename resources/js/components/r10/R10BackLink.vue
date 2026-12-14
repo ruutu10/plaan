@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ArrowLeft } from '@lucide/vue';
 import R10Button from '@/components/r10/R10Button.vue';
+import { t } from '@/lib/i18n';
 import type { BreadcrumbItem } from '@/types';
 
 /** The way back out of an edit screen, to the listing it was opened from. */
 withDefaults(defineProps<{ href: BreadcrumbItem['href']; label?: string }>(), {
-    label: 'Tagasi',
+    label: t('common.actions.back'),
 });
 </script>
 

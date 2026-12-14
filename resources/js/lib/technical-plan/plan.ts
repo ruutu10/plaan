@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type {
     Plan,
     PlanBasis,
@@ -11,15 +12,17 @@ import type {
 import { storedFile } from './files';
 import { soundHasSource } from './sceneSounds';
 
-export const STEP_LABELS = [
-    'Etendus',
-    'Info',
-    'Heli',
-    'Stseenid',
-    'Erivahendid',
-    'Lisainfo',
-    'Ülevaade',
-];
+export const STEP_LABELS = (
+    [
+        'performance',
+        'info',
+        'sound',
+        'scenes',
+        'equipment',
+        'notes',
+        'review',
+    ] as const
+).map((step) => t(`technicalPlan.wizard.steps.${step}`));
 
 /**
  * The line above a wizard step's title: where the writer is in the wizard,
@@ -38,7 +41,11 @@ export function stepEyebrow(
         .filter(Boolean)
         .join(' — ');
 
-    return [`Samm ${step} / ${STEP_LABELS.length}`, night, section]
+    return [
+        t('technicalPlan.wizard.stepOf', { step, count: STEP_LABELS.length }),
+        night,
+        section,
+    ]
         .filter(Boolean)
         .join(' · ');
 }
@@ -124,11 +131,11 @@ export function soundErrors(sound: PlanSound): {
     return {
         micsDetail:
             sound.micsMode === 'yes' && !sound.micsDetail.trim()
-                ? 'Kirjelda mikrofonide kogust ja paigutust laval.'
+                ? t('technicalPlan.sound.errors.micsDetail')
                 : '',
         musicianDetail:
             sound.musicianMode === 'yes' && !sound.musicianDetail.trim()
-                ? 'Kirjelda instrumenti ja muusiku paigutust laval.'
+                ? t('technicalPlan.sound.errors.musicianDetail')
                 : '',
     };
 }
@@ -188,21 +195,21 @@ function defaultScenes(): Scene[] {
     return [
         {
             ...blankScene(`${SCENE_ID_PREFIX}1`),
-            name: 'Lavale tulek',
-            light: 'üldvalgus',
-            sound: 'Vabalt valitud energiline muusika',
-            notes: 'Õhtujuht kutsub esinejad lavale',
+            name: t('technicalPlan.defaultScenes.entrance.name'),
+            light: t('technicalPlan.scene.lightPresets.general'),
+            sound: t('technicalPlan.defaultScenes.entrance.sound'),
+            notes: t('technicalPlan.defaultScenes.entrance.notes'),
         },
         {
             ...blankScene(`${SCENE_ID_PREFIX}2`),
-            name: 'Stseenid',
-            light: 'üldvalgus',
+            name: t('technicalPlan.defaultScenes.scenes.name'),
+            light: t('technicalPlan.scene.lightPresets.general'),
         },
         {
             ...blankScene(`${SCENE_ID_PREFIX}3`),
-            name: 'Lavalt äraminek',
-            light: 'üldvalgus',
-            notes: 'Kui aeg saab otsa - kummardus, lavalt mahaminek',
+            name: t('technicalPlan.defaultScenes.exit.name'),
+            light: t('technicalPlan.scene.lightPresets.general'),
+            notes: t('technicalPlan.defaultScenes.exit.notes'),
         },
     ];
 }

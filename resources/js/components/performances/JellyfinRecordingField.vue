@@ -2,6 +2,7 @@
 import { ExternalLink } from '@lucide/vue';
 import { computed } from 'vue';
 import R10Input from '@/components/r10/R10Input.vue';
+import { t } from '@/lib/i18n';
 
 /**
  * Where the video of this night lives in the house's Jellyfin library. The crew
@@ -40,19 +41,24 @@ const url = defineModel<string>({ required: true });
  */
 const status = computed<{ text: string; failed: boolean } | null>(() => {
     if (props.syncError) {
-        return { text: 'Jellyfini uuendamine ebaõnnestus.', failed: true };
+        return { text: t('performances.jellyfin.syncFailed'), failed: true };
     }
 
     if (props.syncedAt) {
         return {
-            text: `Andmed uuendatud Jellyfinis ${new Date(props.syncedAt).toLocaleString('et-EE', { dateStyle: 'short', timeStyle: 'short' })}.`,
+            text: t('performances.jellyfin.synced', {
+                when: new Date(props.syncedAt).toLocaleString('et-EE', {
+                    dateStyle: 'short',
+                    timeStyle: 'short',
+                }),
+            }),
             failed: false,
         };
     }
 
     if (props.itemUrl) {
         return {
-            text: 'Andmete uuendamine Jellyfinis on järjekorras.',
+            text: t('performances.jellyfin.queued'),
             failed: false,
         };
     }
@@ -65,9 +71,9 @@ const status = computed<{ text: string; failed: boolean } | null>(() => {
     <div class="flex flex-col gap-1.5">
         <R10Input
             v-model="url"
-            label="Jellyfini salvestuse link"
-            hint="Kleebi video aadress Jellyfini veebiliidesest. Etenduse andmed — esinejad, kuupäev, asukoht — uuendatakse Jellyfinis automaatselt."
-            placeholder="Nt https://jellyfin.r10.ee/web/#/details?id=..."
+            :label="$t('performances.jellyfin.label')"
+            :hint="$t('performances.jellyfin.hint')"
+            :placeholder="$t('performances.jellyfin.placeholder')"
             data-test="jellyfin-link-input"
             :disabled="disabled"
             :error="error"
@@ -84,7 +90,7 @@ const status = computed<{ text: string; failed: boolean } | null>(() => {
             class="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-r10-navy underline underline-offset-2 hover:text-r10-orange-700"
         >
             <ExternalLink class="h-3.5 w-3.5" />
-            Ava salvestus Jellyfinis
+            {{ $t('performances.jellyfin.open') }}
         </a>
 
         <p

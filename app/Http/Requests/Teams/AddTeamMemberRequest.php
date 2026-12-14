@@ -60,7 +60,7 @@ class AddTeamMemberRequest extends FormRequest
                 $user = $this->member();
 
                 if ($user && $this->team()->members()->whereKey($user->id)->exists()) {
-                    $validator->errors()->add('email', __('See kasutaja on juba tiimi liige.'));
+                    $validator->errors()->add('email', __('teams.validation.already_member'));
                 }
             },
         ];

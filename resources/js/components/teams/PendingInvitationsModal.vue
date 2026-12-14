@@ -38,8 +38,8 @@ const declineInvitation = (invitation: DashboardInvitation) => {
 <template>
     <R10Dialog
         v-model:open="open"
-        title="Ootel tiimikutsed"
-        description="Võta vastu või lükka tagasi kutsed tiimidesse."
+        :title="$t('teams.pendingInvitations.title')"
+        :description="$t('teams.pendingInvitations.description')"
     >
         <!-- The marker sits on the body: `R10Dialog`'s root is renderless, so
              an attribute on the component itself would not reach the DOM. -->
@@ -57,8 +57,11 @@ const declineInvitation = (invitation: DashboardInvitation) => {
                         {{ invitation.team.name }}
                     </p>
                     <p class="text-sm text-r10-grey-500">
-                        {{ invitation.inviterName }} kutsus sind selle tiimiga
-                        liituma.
+                        {{
+                            $t('teams.pendingInvitations.invitedBy', {
+                                name: invitation.inviterName,
+                            })
+                        }}
                     </p>
                 </div>
 
@@ -70,7 +73,7 @@ const declineInvitation = (invitation: DashboardInvitation) => {
                         :disabled="processingCode === invitation.code"
                         @click="declineInvitation(invitation)"
                     >
-                        Lükka tagasi
+                        {{ $t('teams.pendingInvitations.decline') }}
                     </R10Button>
 
                     <R10Button
@@ -79,7 +82,7 @@ const declineInvitation = (invitation: DashboardInvitation) => {
                         :disabled="processingCode === invitation.code"
                         @click="acceptInvitation(invitation)"
                     >
-                        Nõustu
+                        {{ $t('teams.pendingInvitations.accept') }}
                     </R10Button>
                 </div>
             </div>

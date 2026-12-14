@@ -53,19 +53,19 @@ function change(value: boolean): void {
                     <DialogTitle
                         class="font-r10-display text-xl font-bold tracking-[0.02em] text-r10-ink uppercase"
                     >
-                        Kutsu liige
+                        {{ $t('teams.invite.title') }}
                     </DialogTitle>
                     <DialogDescription class="text-[15px] text-r10-grey-500">
-                        Kutsutu saab e-kirja lingiga, mis kehtib piiratud aja.
+                        {{ $t('teams.invite.description') }}
                     </DialogDescription>
                 </DialogHeader>
 
                 <R10Input
                     name="email"
                     type="email"
-                    label="E-post"
+                    :label="$t('common.fields.email')"
                     required
-                    placeholder="nimi@näide.ee"
+                    :placeholder="$t('common.fields.emailPlaceholder')"
                     data-test="invite-email"
                     :error="errors.email"
                 />
@@ -73,7 +73,7 @@ function change(value: boolean): void {
                 <R10Select
                     v-model="inviteRole"
                     name="role"
-                    label="Roll"
+                    :label="$t('common.fields.role')"
                     required
                     :options="roleOptions"
                     :error="errors.role"
@@ -82,7 +82,7 @@ function change(value: boolean): void {
 
                 <div class="flex items-center justify-end gap-3">
                     <R10Button variant="outline" @click="change(false)">
-                        Loobu
+                        {{ $t('common.actions.cancel') }}
                     </R10Button>
 
                     <R10Button
@@ -90,7 +90,7 @@ function change(value: boolean): void {
                         data-test="invite-submit"
                         :disabled="processing"
                     >
-                        Saada kutse
+                        {{ $t('teams.invite.submit') }}
                     </R10Button>
                 </div>
             </Form>

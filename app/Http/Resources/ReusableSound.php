@@ -50,7 +50,7 @@ class ReusableSound extends JsonResource
             // before committing a file they last used months ago.
             'url' => route('attachments.show', $media->uuid),
             'planToken' => $this->plan->token,
-            'planLabel' => trim($performance?->format?->name ?: 'Nimeta plaan'),
+            'planLabel' => trim($performance?->format?->name ?: __('plans.untitled')),
             'performanceDate' => $performance?->startsAt()->format('d.m.Y'),
         ];
     }

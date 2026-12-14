@@ -53,7 +53,7 @@ const linkClass =
                     <span
                         class="font-r10-body text-[11px] font-bold tracking-[0.18em] text-r10-orange uppercase"
                     >
-                        Ruutu10 | Tehnikaplaan
+                        {{ $t('technicalPlan.document.heading') }}
                     </span>
                 </div>
                 <div
@@ -77,7 +77,9 @@ const linkClass =
                     </span>
                 </div>
                 <div>
-                    <span class="font-bold text-r10-navy">Etendus:</span>
+                    <span class="font-bold text-r10-navy"
+                        >{{ $t('performances.performance') }}:</span
+                    >
                     {{ ' ' }}
                     <a
                         v-if="performanceUrl"
@@ -89,23 +91,31 @@ const linkClass =
                     <template v-else>{{ doc.performanceDate }}</template>
                 </div>
                 <div>
-                    <span class="font-bold text-r10-navy">Algus: </span>
+                    <span class="font-bold text-r10-navy"
+                        >{{ $t('admin.performances.columns.startsAt') }}:
+                    </span>
                     <span class="font-mono text-xs">{{ doc.startTime }}</span>
                 </div>
                 <div>
-                    <span class="font-bold text-r10-navy">Kestus: </span>
+                    <span class="font-bold text-r10-navy"
+                        >{{ $t('formats.edit.columns.duration') }}:
+                    </span>
                     <span class="font-mono text-xs">{{
                         doc.durationLabel
                     }}</span>
                 </div>
                 <div>
-                    <span class="font-bold text-r10-navy">Asukoht: </span>
+                    <span class="font-bold text-r10-navy"
+                        >{{ $t('performances.fields.location') }}:
+                    </span>
                     {{ doc.location }}
                 </div>
                 <!-- Only a saved plan has a key; it is what the wizard reopens
                      the plan by, so it belongs on the printout. -->
                 <div v-if="doc.token" class="mt-1">
-                    <span class="font-bold text-r10-navy">Plaani võti: </span>
+                    <span class="font-bold text-r10-navy"
+                        >{{ $t('technicalPlan.document.token') }}:
+                    </span>
                     <span class="font-mono text-xs break-all">{{
                         doc.token
                     }}</span>
@@ -113,23 +123,33 @@ const linkClass =
             </div>
         </div>
 
-        <div :class="sectionTitleClass">Etendus</div>
+        <div :class="sectionTitleClass">
+            {{ $t('performances.performance') }}
+        </div>
         <table class="mb-[26px] w-full border-collapse text-sm">
             <tbody>
                 <tr>
-                    <td :class="[labelCellClass, 'w-[34%]']">Esineja</td>
+                    <td :class="[labelCellClass, 'w-[34%]']">
+                        {{ $t('technicalPlan.document.performer') }}
+                    </td>
                     <td :class="cellClass">{{ doc.performer }}</td>
                 </tr>
                 <tr>
-                    <td :class="labelCellClass">Kontakt</td>
+                    <td :class="labelCellClass">
+                        {{ $t('technicalPlan.document.contact') }}
+                    </td>
                     <td :class="cellClass">{{ doc.contact }}</td>
                 </tr>
                 <tr data-test="plan-technicians">
-                    <td :class="labelCellClass">Tehnik</td>
+                    <td :class="labelCellClass">
+                        {{ $t('admin.performances.columns.technician') }}
+                    </td>
                     <td :class="cellClass">{{ doc.techniciansLine }}</td>
                 </tr>
                 <tr>
-                    <td :class="labelCellClass">Lühikirjeldus</td>
+                    <td :class="labelCellClass">
+                        {{ $t('technicalPlan.document.description') }}
+                    </td>
                     <td :class="[cellClass, 'whitespace-pre-line']">
                         {{ doc.description }}
                     </td>
@@ -137,17 +157,23 @@ const linkClass =
             </tbody>
         </table>
 
-        <div :class="sectionTitleClass">Heliplaan</div>
+        <div :class="sectionTitleClass">
+            {{ $t('technicalPlan.document.soundPlan') }}
+        </div>
         <table class="mb-[26px] w-full border-collapse text-sm">
             <tbody>
                 <tr>
-                    <td :class="[labelCellClass, 'w-[34%]']">Mikrofonid</td>
+                    <td :class="[labelCellClass, 'w-[34%]']">
+                        {{ $t('technicalPlan.document.mics') }}
+                    </td>
                     <td :class="[cellClass, 'whitespace-pre-line']">
                         {{ doc.micsSummary }}
                     </td>
                 </tr>
                 <tr>
-                    <td :class="labelCellClass">Oma muusik</td>
+                    <td :class="labelCellClass">
+                        {{ $t('technicalPlan.document.musician') }}
+                    </td>
                     <td :class="[cellClass, 'whitespace-pre-line']">
                         {{ doc.musicianSummary }}
                     </td>
@@ -161,7 +187,7 @@ const linkClass =
                 'mb-3 flex flex-wrap items-center gap-3',
             ]"
         >
-            Stseenid
+            {{ $t('technicalPlan.document.scenes') }}
             <!-- The technician's playback view is an action, not part of the
                  document, so it never reaches the printout. -->
             <slot name="scenes-action" />
@@ -174,11 +200,21 @@ const linkClass =
             <table class="w-full min-w-[560px] border-collapse text-[13px]">
                 <thead>
                     <tr>
-                        <th :class="[headCellClass, 'text-center']">Nr</th>
-                        <th :class="headCellClass">Nimi</th>
-                        <th :class="headCellClass">Kirjeldus</th>
-                        <th :class="headCellClass">Valgus</th>
-                        <th :class="headCellClass">Heli</th>
+                        <th :class="[headCellClass, 'text-center']">
+                            {{ $t('technicalPlan.document.columns.number') }}
+                        </th>
+                        <th :class="headCellClass">
+                            {{ $t('common.fields.name') }}
+                        </th>
+                        <th :class="headCellClass">
+                            {{ $t('formats.fields.description') }}
+                        </th>
+                        <th :class="headCellClass">
+                            {{ $t('technicalPlan.document.columns.light') }}
+                        </th>
+                        <th :class="headCellClass">
+                            {{ $t('technicalPlan.document.columns.sound') }}
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -300,7 +336,9 @@ const linkClass =
             </template>
         </div>
 
-        <div :class="sectionTitleClass">Erivahendid & load</div>
+        <div :class="sectionTitleClass">
+            {{ $t('technicalPlan.document.equipment') }}
+        </div>
         <table class="mb-[26px] w-full border-collapse text-sm">
             <tbody>
                 <tr v-for="(item, index) in doc.equipmentItems" :key="index">
@@ -310,11 +348,15 @@ const linkClass =
                     <td :class="cellClass">{{ item.use }}</td>
                 </tr>
                 <tr>
-                    <td :class="labelCellClass">Suitsuefektid</td>
+                    <td :class="labelCellClass">
+                        {{ $t('technicalPlan.document.smoke') }}
+                    </td>
                     <td :class="cellClass">{{ doc.smokeSummary }}</td>
                 </tr>
                 <tr>
-                    <td :class="labelCellClass">Tehniku pakkumised</td>
+                    <td :class="labelCellClass">
+                        {{ $t('technicalPlan.document.suggestions') }}
+                    </td>
                     <td :class="[cellClass, 'whitespace-pre-line']">
                         {{ doc.suggestionsLine }}
                     </td>
@@ -322,14 +364,16 @@ const linkClass =
             </tbody>
         </table>
 
-        <div :class="sectionTitleClass">Lisainfo</div>
+        <div :class="sectionTitleClass">
+            {{ $t('technicalPlan.document.notes') }}
+        </div>
         <div
             class="mb-3 rounded-lg border border-r10-grey-200 px-3.5 py-3 text-sm leading-relaxed whitespace-pre-line"
         >
             {{ doc.notes }}
         </div>
         <div v-if="doc.files.length" class="text-[13px] text-r10-grey-500">
-            Manused:
+            {{ $t('technicalPlan.document.attachments') }}:
             <span
                 v-for="(file, index) in doc.files"
                 :key="index"
@@ -344,13 +388,13 @@ const linkClass =
                         target="_blank"
                         rel="noopener noreferrer"
                         :class="linkClass"
-                        >Ava</a
+                        >{{ $t('common.actions.open') }}</a
                     >
                     <a
                         v-if="file.downloadUrl"
                         :href="file.downloadUrl"
                         :class="linkClass"
-                        >Laadi alla</a
+                        >{{ $t('common.actions.download') }}</a
                     >
                 </template>
             </span>

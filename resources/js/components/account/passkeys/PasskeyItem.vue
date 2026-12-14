@@ -43,10 +43,18 @@ const handleDelete = () => {
                     </span>
                 </div>
                 <p class="text-sm text-muted-foreground">
-                    Lisatud {{ passkey.created_at_diff }}
+                    {{
+                        $t('account.passkeys.added', {
+                            when: passkey.created_at_diff,
+                        })
+                    }}
                     <template v-if="passkey.last_used_at_diff">
                         <span class="mx-1 text-muted-foreground/50">/</span>
-                        Viimati kasutatud {{ passkey.last_used_at_diff }}
+                        {{
+                            $t('account.passkeys.lastUsed', {
+                                when: passkey.last_used_at_diff,
+                            })
+                        }}
                     </template>
                 </p>
             </div>
@@ -54,30 +62,38 @@ const handleDelete = () => {
 
         <button
             type="button"
-            title="Eemalda pääsuvõti"
+            :title="$t('account.passkeys.remove')"
             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
             @click="confirmOpen = true"
         >
             <Trash2 class="h-3.5 w-3.5" />
-            <span class="sr-only">Eemalda</span>
+            <span class="sr-only">{{ $t('common.actions.remove') }}</span>
         </button>
 
-        <R10Dialog v-model:open="confirmOpen" title="Eemalda pääsuvõti">
+        <R10Dialog
+            v-model:open="confirmOpen"
+            :title="$t('account.passkeys.remove')"
+        >
             <template #description>
-                Kas soovid kindlasti eemaldada pääsuvõtme „{{ passkey.name }}“?
-                Sa ei saa seda enam sisselogimiseks kasutada.
+                {{
+                    $t('account.passkeys.removeConfirm', { name: passkey.name })
+                }}
             </template>
 
             <template #actions>
                 <R10Button variant="outline" @click="confirmOpen = false">
-                    Loobu
+                    {{ $t('common.actions.cancel') }}
                 </R10Button>
                 <R10Button
                     variant="danger"
                     :disabled="isDeleting"
                     @click="handleDelete"
                 >
-                    {{ isDeleting ? 'Eemaldan...' : 'Eemalda pääsuvõti' }}
+                    {{
+                        isDeleting
+                            ? $t('account.passkeys.removing')
+                            : $t('account.passkeys.remove')
+                    }}
                 </R10Button>
             </template>
         </R10Dialog>

@@ -35,7 +35,7 @@ class MagicLoginLink extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Sinu sisselogimislink · Tehnikaplaan')
+            ->subject(__('notifications.magic_login.subject'))
             ->view('emails.magic-login', [
                 'url' => $this->url,
                 'name' => $notifiable->name ?? null,

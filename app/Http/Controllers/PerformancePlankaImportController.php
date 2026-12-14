@@ -35,7 +35,7 @@ class PerformancePlankaImportController extends Controller
 
         if (blank($performance->planka_card_id)) {
             return response()->json(
-                ['message' => 'Etendusel pole Planka kaardi ID-d, mille järgi importida.'],
+                ['message' => __('performances.planka.no_card')],
                 Response::HTTP_UNPROCESSABLE_ENTITY,
             );
         }

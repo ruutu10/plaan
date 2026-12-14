@@ -3,6 +3,7 @@ import type { UrlMethodPair } from '@inertiajs/core';
 import { useHttp } from '@inertiajs/vue3';
 import { TriangleAlert } from '@lucide/vue';
 import { toast } from 'vue-sonner';
+import { t } from '@/lib/i18n';
 import R10Button from './R10Button.vue';
 import R10Dialog from './R10Dialog.vue';
 
@@ -30,8 +31,8 @@ const props = withDefaults(
         testIdPrefix?: string;
     }>(),
     {
-        confirmLabel: 'Kustuta',
-        errorToast: 'Kustutamine ebaõnnestus. Proovi uuesti.',
+        confirmLabel: t('common.actions.delete'),
+        errorToast: t('common.toasts.deleteFailed'),
     },
 );
 
@@ -89,7 +90,7 @@ async function remove(): Promise<void> {
                 :data-test="testIdPrefix ? `${testIdPrefix}-cancel` : undefined"
                 @click="open = false"
             >
-                Loobu
+                {{ $t('common.actions.cancel') }}
             </R10Button>
 
             <R10Button

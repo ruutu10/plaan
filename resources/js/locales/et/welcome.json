@@ -1,0 +1,16 @@
+{
+    "performers": {
+        "eyebrow": "Esinejatele",
+        "title": "Tehnikaplaani esitamine",
+        "lead": "Kui sul on tulemas etendus Ruutu10 laval, saada meile siit oma tehnikaplaan.",
+        "why": "Nii teame juba ette, millist heli, valgust ja tehnikat sinu etendus vajab.",
+        "action": "Esita tehnikaplaan"
+    },
+    "technicians": {
+        "eyebrow": "Tehnikutele",
+        "title": "Esitatud tehnikaplaanide vaatamine",
+        "lead": "Vaata esinejate esitatud tehnikaplaane.",
+        "leadSignedOut": "Logi sisse, et näha esinejate esitatud tehnikaplaane.",
+        "action": "Ava tehnikaplaanid"
+    }
+}

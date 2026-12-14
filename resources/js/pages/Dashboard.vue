@@ -17,6 +17,7 @@ import R10Pill from '@/components/r10/R10Pill.vue';
 import R10RecordLink from '@/components/r10/R10RecordLink.vue';
 import PendingInvitationsModal from '@/components/teams/PendingInvitationsModal.vue';
 import { formatLocalDate, formatLocalTime } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { statusTone } from '@/lib/technical-plan/presentPlan';
 import { dashboard } from '@/routes';
 import type { DashboardInvitation } from '@/types';
@@ -76,7 +77,7 @@ defineOptions({
     layout: () => ({
         breadcrumbs: [
             {
-                title: 'Töölaud',
+                title: t('nav.dashboard'),
                 href: dashboard(),
             },
         ],
@@ -85,7 +86,7 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Töölaud" />
+    <Head :title="$t('nav.dashboard')" />
 
     <PendingInvitationsModal
         v-if="pendingInvitations && pendingInvitations.length > 0"
@@ -102,7 +103,7 @@ defineOptions({
                     class="flex items-center gap-2 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
                     <CalendarDays class="h-4 w-4" />
-                    Tulevased etendused
+                    {{ $t('dashboard.upcoming.title') }}
                 </div>
                 <div
                     class="mt-2 font-r10-display text-4xl font-bold text-r10-ink tabular-nums"
@@ -110,7 +111,7 @@ defineOptions({
                     {{ upcoming.performances }}
                 </div>
                 <p class="mt-3 text-sm text-r10-grey-500">
-                    Etendused, mis on veel ees.
+                    {{ $t('dashboard.upcoming.lead') }}
                 </p>
             </div>
 
@@ -122,7 +123,7 @@ defineOptions({
                     class="flex items-center gap-2 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
                     <CalendarClock class="h-4 w-4" />
-                    Järgmine etendus
+                    {{ $t('dashboard.next.title') }}
                 </div>
                 <div
                     class="mt-2 font-r10-display text-4xl font-bold text-r10-ink tabular-nums"
@@ -146,8 +147,13 @@ defineOptions({
                             {{ upcoming.next.formatName }}
                         </R10RecordLink>
                         <span class="block">
-                            Algus
-                            {{ formatLocalTime(upcoming.next.startsAt) }}
+                            {{
+                                $t('dashboard.next.startsAt', {
+                                    time: formatLocalTime(
+                                        upcoming.next.startsAt,
+                                    ),
+                                })
+                            }}
                         </span>
                         <span v-if="upcoming.next.teamName" class="block">
                             {{ upcoming.next.teamName }}
@@ -161,7 +167,9 @@ defineOptions({
                             {{ upcoming.next.location }}
                         </span>
                     </template>
-                    <template v-else> Ühtegi etendust pole plaanis. </template>
+                    <template v-else>
+                        {{ $t('dashboard.next.none') }}
+                    </template>
                 </div>
             </div>
 
@@ -173,7 +181,7 @@ defineOptions({
                     class="flex items-center gap-2 font-r10-body text-xs font-bold tracking-[0.12em] text-r10-grey-500 uppercase"
                 >
                     <FileWarning class="h-4 w-4" />
-                    Puuduvad tehnikaplaanid
+                    {{ $t('dashboard.missingPlans.title') }}
                 </div>
                 <div
                     :class="[
@@ -187,8 +195,11 @@ defineOptions({
                 </div>
 
                 <p class="mt-1 text-xs text-r10-grey-500">
-                    Arvesse lähevad ainult järgmise
-                    {{ upcoming.planExpectedWithinDays }} päeva etendused.
+                    {{
+                        $t('dashboard.missingPlans.window', {
+                            days: upcoming.planExpectedWithinDays,
+                        })
+                    }}
                 </p>
             </div>
         </div>
@@ -206,7 +217,7 @@ defineOptions({
                     class="flex items-center gap-2 font-r10-display text-lg font-bold tracking-[0.03em] text-r10-navy uppercase"
                 >
                     <Drama class="h-5 w-5" />
-                    Tänaste etenduste tehnikaplaanid
+                    {{ $t('dashboard.today.title') }}
                 </h2>
 
                 <ul v-if="today.length > 0" class="mt-6 space-y-3">
@@ -296,7 +307,7 @@ defineOptions({
                                     data-test="todays-plan-link"
                                     class="px-4 py-2"
                                 >
-                                    Ava
+                                    {{ $t('common.actions.open') }}
                                     <ExternalLink class="h-3.5 w-3.5" />
                                 </R10Button>
                             </li>
@@ -310,7 +321,7 @@ defineOptions({
                                 data-test="todays-plan-missing"
                                 class="text-sm font-bold text-r10-error"
                             >
-                                Tehnikaplaan puudub
+                                {{ $t('dashboard.today.planMissing') }}
                             </p>
                             <!-- Opens the wizard with this night already
                             chosen; left out once the wizard would no longer
@@ -324,14 +335,14 @@ defineOptions({
                                 class="px-4 py-2"
                             >
                                 <Plus class="h-3.5 w-3.5" />
-                                Esita plaan
+                                {{ $t('technicalPlan.review.submit') }}
                             </R10Button>
                         </div>
                     </li>
                 </ul>
 
                 <p v-else class="mt-6 text-sm text-r10-grey-500">
-                    Täna ei ole ühtegi etendust.
+                    {{ $t('dashboard.today.none') }}
                 </p>
             </div>
 
@@ -343,10 +354,10 @@ defineOptions({
                     class="flex items-center gap-2 font-r10-display text-lg font-bold tracking-[0.03em] text-r10-navy uppercase"
                 >
                     <UserRound class="h-5 w-5" />
-                    Minu järgmised etendused
+                    {{ $t('dashboard.mine.title') }}
                 </h2>
                 <p class="mt-1 text-sm text-r10-grey-500">
-                    Õhtud, kus sa esined või oled meeskonnas.
+                    {{ $t('dashboard.mine.lead') }}
                 </p>
 
                 <ol
@@ -367,7 +378,7 @@ defineOptions({
                             <span
                                 class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-orange uppercase"
                             >
-                                Praegu
+                                {{ $t('dashboard.mine.now') }}
                             </span>
                             <span
                                 class="h-[3px] flex-1 rounded-full bg-r10-orange"
@@ -454,7 +465,7 @@ defineOptions({
                     data-test="my-performances-empty"
                     class="mt-6 text-sm text-r10-grey-500"
                 >
-                    Sind ei ole ühelegi etendusele kirja pandud.
+                    {{ $t('dashboard.mine.empty') }}
                 </p>
             </div>
         </div>
@@ -467,9 +478,11 @@ defineOptions({
             <h2
                 class="font-r10-display text-lg font-bold tracking-[0.03em] text-r10-navy uppercase"
             >
-                Viimati esitatud tehnikaplaanid
+                {{ $t('dashboard.latest.title') }}
             </h2>
-            <p class="mt-1 text-sm text-r10-grey-500">Uuemad eespool.</p>
+            <p class="mt-1 text-sm text-r10-grey-500">
+                {{ $t('dashboard.latest.lead') }}
+            </p>
 
             <ol
                 v-if="latestPlans.length > 0"
@@ -498,7 +511,10 @@ defineOptions({
                                 class="block font-r10-display text-base font-semibold text-r10-ink"
                                 data-test="latest-plan-format-link"
                             >
-                                {{ plan.formatName ?? 'Nimeta plaan' }}
+                                {{
+                                    plan.formatName ??
+                                    $t('technicalPlan.untitled')
+                                }}
                             </R10RecordLink>
                             <!-- The act's own name is the performance's, so it
                             opens the performance rather than the format. -->
@@ -531,7 +547,7 @@ defineOptions({
                                 data-test="latest-plan-link"
                                 class="px-4 py-2"
                             >
-                                Ava
+                                {{ $t('common.actions.open') }}
                                 <ExternalLink class="h-3.5 w-3.5" />
                             </R10Button>
                         </div>
@@ -540,7 +556,7 @@ defineOptions({
             </ol>
 
             <p v-else class="mt-6 text-sm text-r10-grey-500">
-                Ühtegi tehnikaplaani pole veel esitatud.
+                {{ $t('technicalPlan.index.emptyAll') }}
             </p>
         </div>
     </R10Page>

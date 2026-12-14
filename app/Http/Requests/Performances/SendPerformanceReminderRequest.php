@@ -85,9 +85,9 @@ class SendPerformanceReminderRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'user_ids.required' => __('Vali vähemalt üks saaja.'),
-            'user_ids.min' => __('Vali vähemalt üks saaja.'),
-            'user_ids.*.in' => __('Meeldetuletust saab saata ainult etendust mängiva tiimi liikmetele ja etenduse meeskonnale.'),
+            'user_ids.required' => __('performances.reminder.recipient_required'),
+            'user_ids.min' => __('performances.reminder.recipient_required'),
+            'user_ids.*.in' => __('performances.reminder.recipient_not_allowed'),
         ];
     }
 }

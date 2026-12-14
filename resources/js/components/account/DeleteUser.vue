@@ -22,8 +22,8 @@ const open = ref(false);
     <div class="space-y-6">
         <Heading
             variant="small"
-            title="Kustuta konto"
-            description="Kustuta oma konto ja kõik selle andmed"
+            :title="$t('account.delete.title')"
+            :description="$t('account.delete.description')"
         />
 
         <div
@@ -34,9 +34,11 @@ const open = ref(false);
                     class="mt-0.5 h-5 w-5 shrink-0 text-r10-orange-700"
                 />
                 <div class="space-y-0.5">
-                    <p class="font-bold text-r10-ink">Hoiatus</p>
+                    <p class="font-bold text-r10-ink">
+                        {{ $t('account.delete.warningTitle') }}
+                    </p>
                     <p class="text-sm">
-                        Ole ettevaatlik, seda toimingut ei saa tagasi võtta.
+                        {{ $t('account.delete.warning') }}
                     </p>
                 </div>
             </div>
@@ -46,7 +48,7 @@ const open = ref(false);
                 data-test="delete-user-button"
                 @click="open = true"
             >
-                Kustuta konto
+                {{ $t('account.delete.title') }}
             </R10Button>
         </div>
 
@@ -66,13 +68,12 @@ const open = ref(false);
                         <DialogTitle
                             class="font-r10-display text-xl font-bold tracking-[0.02em] text-r10-ink uppercase"
                         >
-                            Kas soovid kindlasti oma konto kustutada?
+                            {{ $t('account.delete.confirmTitle') }}
                         </DialogTitle>
                         <DialogDescription
                             class="text-[15px] text-r10-grey-500"
                         >
-                            Koos kontoga kustutatakse jäädavalt kõik selle
-                            andmed. Kinnitamiseks sisesta oma parool.
+                            {{ $t('account.delete.confirmDescription') }}
                         </DialogDescription>
                     </DialogHeader>
 
@@ -80,8 +81,8 @@ const open = ref(false);
                         id="password"
                         name="password"
                         ref="passwordInput"
-                        label="Parool"
-                        placeholder="Parool"
+                        :label="$t('common.fields.password')"
+                        :placeholder="$t('common.fields.password')"
                         :error="errors.password"
                     />
 
@@ -96,7 +97,7 @@ const open = ref(false);
                                 }
                             "
                         >
-                            Loobu
+                            {{ $t('common.actions.cancel') }}
                         </R10Button>
 
                         <R10Button
@@ -105,7 +106,7 @@ const open = ref(false);
                             :disabled="processing"
                             data-test="confirm-delete-user-button"
                         >
-                            Kustuta konto
+                            {{ $t('account.delete.title') }}
                         </R10Button>
                     </div>
                 </Form>

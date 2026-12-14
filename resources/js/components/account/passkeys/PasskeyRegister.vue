@@ -52,11 +52,11 @@ const handleCancel = () => {
 
 <template>
     <div v-if="!isSupported" class="text-sm text-muted-foreground">
-        Pääsuvõtmed ei ole selles brauseris toetatud.
+        {{ $t('account.passkeys.unsupported') }}
     </div>
 
     <R10Button v-else-if="!showForm" variant="outline" @click="showForm = true">
-        Lisa pääsuvõti
+        {{ $t('account.passkeys.add') }}
     </R10Button>
 
     <form
@@ -67,9 +67,9 @@ const handleCancel = () => {
         <R10Input
             id="passkey-name"
             v-model="name"
-            label="Pääsuvõtme nimi"
-            hint="Nimi aitab sul seda pääsuvõtit hiljem ära tunda."
-            placeholder="nt MacBook Pro, iPhone"
+            :label="$t('account.passkeys.nameLabel')"
+            :hint="$t('account.passkeys.nameHint')"
+            :placeholder="$t('account.passkeys.namePlaceholder')"
             autofocus
         />
 
@@ -77,10 +77,14 @@ const handleCancel = () => {
 
         <div class="flex gap-2">
             <R10Button type="submit" :disabled="isLoading || !name.trim()">
-                {{ isLoading ? 'Registreerin...' : 'Registreeri pääsuvõti' }}
+                {{
+                    isLoading
+                        ? $t('account.passkeys.registering')
+                        : $t('account.passkeys.register')
+                }}
             </R10Button>
             <R10Button type="button" variant="outline" @click="handleCancel">
-                Loobu
+                {{ $t('common.actions.cancel') }}
             </R10Button>
         </div>
     </form>

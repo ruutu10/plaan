@@ -23,12 +23,6 @@ class TodaysPerformance extends JsonResource
     public static $wrap = null;
 
     /**
-     * What a plan the reader may not open is shown as: it has been handed in,
-     * and that is all this reader gets to know about it.
-     */
-    public const HIDDEN_LABEL = 'Esitatud, peidetud';
-
-    /**
      * The screens this reader may open behind the row's names. Left unlinked
      * when the caller worked none out.
      */
@@ -110,12 +104,14 @@ class TodaysPerformance extends JsonResource
     private function planEntry(TechnicalPlanModel $plan): array
     {
         if (! $this->visiblePlanIds->contains($plan->id)) {
+            // The plan has been handed in, and that is all this reader gets to
+            // know about it.
             return [
                 'visible' => false,
                 'token' => null,
                 'url' => null,
                 'status' => null,
-                'statusLabel' => self::HIDDEN_LABEL,
+                'statusLabel' => __('plans.hidden_status'),
                 'submittedBy' => null,
             ];
         }

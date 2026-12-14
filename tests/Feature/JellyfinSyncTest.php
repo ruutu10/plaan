@@ -157,9 +157,9 @@ class JellyfinSyncTest extends TestCase
 
             return ! in_array('Kati', $names, true)
                 && $byName['Mari']['Type'] === 'Actor'
-                && $byName['Mari']['Role'] === 'Esineja'
+                && $byName['Mari']['Role'] === PerformanceStaffRole::Performer->label()
                 && $byName['Jaan']['Type'] === 'Engineer'
-                && $byName['Jaan']['Role'] === 'Heli- ja valgusmeister';
+                && $byName['Jaan']['Role'] === PerformanceStaffRole::Technician->label();
         });
     }
 

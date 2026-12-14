@@ -5,12 +5,13 @@ import PasswordInput from '@/components/common/PasswordInput.vue';
 import R10Button from '@/components/r10/R10Button.vue';
 import R10Input from '@/components/r10/R10Input.vue';
 import { Spinner } from '@/components/ui/spinner';
+import { t } from '@/lib/i18n';
 import { update } from '@/routes/password';
 
 defineOptions({
     layout: {
-        title: 'Lähtesta parool',
-        description: 'Sisesta oma uus parool',
+        title: t('auth.resetPassword.title'),
+        description: t('auth.resetPassword.description'),
     },
 });
 
@@ -24,7 +25,7 @@ const inputEmail = ref(props.email);
 </script>
 
 <template>
-    <Head title="Lähtesta parool" />
+    <Head :title="$t('auth.resetPassword.title')" />
 
     <Form
         v-bind="update.form()"
@@ -37,7 +38,7 @@ const inputEmail = ref(props.email);
                 id="email"
                 type="email"
                 name="email"
-                label="E-post"
+                :label="$t('common.fields.email')"
                 autocomplete="email"
                 v-model="inputEmail"
                 readonly
@@ -47,10 +48,10 @@ const inputEmail = ref(props.email);
             <PasswordInput
                 id="password"
                 name="password"
-                label="Parool"
+                :label="$t('common.fields.password')"
                 autocomplete="new-password"
                 autofocus
-                placeholder="Parool"
+                :placeholder="$t('common.fields.password')"
                 :passwordrules="passwordRules"
                 :error="errors.password"
             />
@@ -58,9 +59,9 @@ const inputEmail = ref(props.email);
             <PasswordInput
                 id="password_confirmation"
                 name="password_confirmation"
-                label="Kinnita parool"
+                :label="$t('common.fields.passwordConfirmation')"
                 autocomplete="new-password"
-                placeholder="Kinnita parool"
+                :placeholder="$t('common.fields.passwordConfirmation')"
                 :passwordrules="passwordRules"
                 :error="errors.password_confirmation"
             />
@@ -73,7 +74,7 @@ const inputEmail = ref(props.email);
                 data-test="reset-password-button"
             >
                 <Spinner v-if="processing" />
-                Lähtesta parool
+                {{ $t('auth.resetPassword.title') }}
             </R10Button>
         </div>
     </Form>

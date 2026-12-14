@@ -2,6 +2,7 @@
 import { Head } from '@inertiajs/vue3';
 import Heading from '@/components/common/Heading.vue';
 import { Badge } from '@/components/ui/badge';
+import { t } from '@/lib/i18n';
 import { show } from '@/routes/roles';
 import type { Team } from '@/types';
 
@@ -15,7 +16,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Rollid ja õigused',
+                title: t('settings.roles.pageTitle'),
                 href: show(),
             },
         ],
@@ -24,19 +25,21 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Rollid ja õigused" />
+    <Head :title="$t('settings.roles.pageTitle')" />
 
-    <h1 class="sr-only">Rollid ja õigused</h1>
+    <h1 class="sr-only">{{ $t('settings.roles.pageTitle') }}</h1>
 
     <div class="space-y-8">
         <Heading
             variant="small"
-            title="Minu rollid ja õigused"
-            description="Vaata, millised rollid ja õigused on sinu kontoga seotud"
+            :title="$t('settings.roles.title')"
+            :description="$t('settings.roles.description')"
         />
 
         <section class="space-y-3" data-test="global-roles-section">
-            <h2 class="text-sm font-medium">Rollid</h2>
+            <h2 class="text-sm font-medium">
+                {{ $t('settings.roles.roles') }}
+            </h2>
 
             <div v-if="roles.length > 0" class="flex flex-wrap gap-2">
                 <Badge
@@ -49,12 +52,14 @@ defineOptions({
                 </Badge>
             </div>
             <p v-else class="text-sm text-muted-foreground">
-                Sul pole ühtegi rolli määratud.
+                {{ $t('settings.roles.noRoles') }}
             </p>
         </section>
 
         <section class="space-y-3" data-test="global-permissions-section">
-            <h2 class="text-sm font-medium">Õigused</h2>
+            <h2 class="text-sm font-medium">
+                {{ $t('settings.roles.permissions') }}
+            </h2>
 
             <div v-if="permissions.length > 0" class="flex flex-wrap gap-2">
                 <Badge
@@ -67,12 +72,14 @@ defineOptions({
                 </Badge>
             </div>
             <p v-else class="text-sm text-muted-foreground">
-                Sul pole ühtegi eriõigust.
+                {{ $t('settings.roles.noPermissions') }}
             </p>
         </section>
 
         <section class="space-y-3" data-test="team-roles-section">
-            <h2 class="text-sm font-medium">Rollid tiimides</h2>
+            <h2 class="text-sm font-medium">
+                {{ $t('settings.roles.teamRoles') }}
+            </h2>
 
             <ul
                 v-if="teams.length > 0"
@@ -89,7 +96,7 @@ defineOptions({
                 </li>
             </ul>
             <p v-else class="text-sm text-muted-foreground">
-                Sa ei kuulu veel ühtegi tiimi.
+                {{ $t('settings.roles.noTeams') }}
             </p>
         </section>
     </div>

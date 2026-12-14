@@ -27,9 +27,9 @@ const cardId = defineModel<string>({ required: true });
     <div class="flex flex-col gap-1.5">
         <R10Input
             v-model="cardId"
-            label="Planka kaardi ID"
-            hint="Kaart, millelt kirje imporditi. Import täidab selle ise; käsitsi lisatud kirjel võib jätta tühjaks."
-            placeholder="Nt 1234567890123456789"
+            :label="$t('plankaImport.card.idLabel')"
+            :hint="$t('plankaImport.card.idHint')"
+            :placeholder="$t('plankaImport.card.idPlaceholder')"
             data-test="planka-card-input"
             :disabled="disabled"
             :error="error"
@@ -46,7 +46,7 @@ const cardId = defineModel<string>({ required: true });
             class="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-r10-navy underline underline-offset-2 hover:text-r10-orange-700"
         >
             <ExternalLink class="h-3.5 w-3.5" />
-            Ava kaart Plankas
+            {{ $t('plankaImport.card.open') }}
         </a>
     </div>
 </template>

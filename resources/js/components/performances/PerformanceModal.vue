@@ -9,6 +9,7 @@ import R10Input from '@/components/r10/R10Input.vue';
 import R10Select from '@/components/r10/R10Select.vue';
 import R10Textarea from '@/components/r10/R10Textarea.vue';
 import { formatLocalTime, toLocalDateInputValue } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { performanceStatusOptions } from '@/lib/performanceStatus';
 import { store, update } from '@/routes/api/formats/performances';
 import type {
@@ -135,7 +136,7 @@ const statusOptions = performanceStatusOptions();
  * with.
  */
 const teamOptions = computed(() => [
-    { value: FORMAT_S_OWN_TEAM, label: '— formaadi enda tiim —' },
+    { value: FORMAT_S_OWN_TEAM, label: t('performances.form.formatsOwnTeam') },
     ...props.teams.map((team) => ({ value: team.id, label: team.name })),
 ]);
 
@@ -188,13 +189,15 @@ async function save(): Promise<void> {
         open.value = false;
 
         toast.success(
-            isEditing.value ? 'Etendus salvestatud.' : 'Etendus lisatud.',
+            isEditing.value
+                ? t('performances.form.saved')
+                : t('performances.form.added'),
         );
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Salvestamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('common.toasts.saveFailed'));
         }
     }
 }
@@ -203,9 +206,13 @@ async function save(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        :title="isEditing ? 'Muuda etendust' : 'Uus etendus'"
-        description="Etendus on formaadi üks kuupäevaga mängukord."
-        submit-label="Salvesta"
+        :title="
+            isEditing
+                ? $t('performances.form.editTitle')
+                : $t('performances.new')
+        "
+        :description="$t('performances.form.description')"
+        :submit-label="$t('common.actions.save')"
         :processing="form.processing"
         test-id-prefix="performance"
         @opened="fill"
@@ -214,8 +221,8 @@ async function save(): Promise<void> {
         <R10Select
             v-if="choosesFormat"
             v-model="form.format_id"
-            label="Formaat"
-            hint="Milline formaat see etendus on."
+            :label="$t('formats.format')"
+            :hint="$t('performances.form.formatHint')"
             required
             :options="formatOptions"
             :error="form.errors.format_id"
@@ -224,17 +231,17 @@ async function save(): Promise<void> {
 
         <R10Input
             v-model="form.title"
-            label="Etteaste nimi"
-            hint="Täida ainult siis, kui samal õhtul astub üles mitu truppi — nt õppelaval. Muidu jääb etendus formaadi enda nime alla."
-            placeholder="Nt Märtu10"
+            :label="$t('performances.form.title')"
+            :hint="$t('performances.form.titleHint')"
+            :placeholder="$t('performances.form.titlePlaceholder')"
             data-test="performance-title-input"
             :error="form.errors.title"
         />
 
         <R10Select
             v-model="form.team_id"
-            label="Esineja tiim"
-            hint="Trupp, kes selle etteaste laval teeb. Jäta täitmata, kui esineb formaadi enda tiim."
+            :label="$t('performances.fields.team')"
+            :hint="$t('performances.form.teamHint')"
             :options="teamOptions"
             :error="form.errors.team_id"
             data-test="performance-team-select"
@@ -243,7 +250,7 @@ async function save(): Promise<void> {
         <R10Input
             v-model="form.date"
             type="date"
-            label="Kuupäev"
+            :label="$t('performances.fields.date')"
             required
             :error="form.errors.date"
         />
@@ -251,8 +258,8 @@ async function save(): Promise<void> {
         <R10Input
             v-model="form.start_time"
             type="time"
-            label="Algusaeg"
-            hint="Mis kell etendus laval algab. Sellest arvestatakse tehnikaplaani meeldetuletused."
+            :label="$t('performances.fields.time')"
+            :hint="$t('performances.form.timeHint')"
             required
             :error="form.errors.start_time"
         />
@@ -260,8 +267,8 @@ async function save(): Promise<void> {
         <R10Input
             v-model="form.duration"
             type="number"
-            label="Kestus (min)"
-            hint="Etenduse eeldatav pikkus minutites"
+            :label="$t('performances.form.duration')"
+            :hint="$t('performances.form.durationHint')"
             placeholder="90"
             :error="form.errors.duration"
         />
@@ -284,16 +291,16 @@ async function save(): Promise<void> {
         <R10Textarea
             v-if="canEditPlotSummary"
             v-model="form.recording_plot_summary"
-            label="Sisukokkuvõte"
-            hint="Kirjutatakse automaatselt salvestuse subtiitritest. Paranda vajadusel — muudatus läheb ka Jellyfini kirjeldusse."
+            :label="$t('performances.plotSummary.title')"
+            :hint="$t('performances.form.plotSummaryHint')"
             :error="form.errors.recording_plot_summary"
             data-test="performance-plot-summary-input"
         />
 
         <R10Select
             v-model="form.status"
-            label="Olek"
-            hint="Ülevaatamata etendust (nt värskelt imporditut) ei saa tehnikaplaanis valida. Mängitud etendused arhiveerib süsteem iga nädal ise."
+            :label="$t('admin.performances.columns.status')"
+            :hint="$t('performances.form.statusHint')"
             :options="statusOptions"
             data-test="performance-status-select"
             :error="form.errors.status"

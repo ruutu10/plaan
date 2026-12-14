@@ -73,7 +73,7 @@ watch(open, (isOpen) => {
                         "
                         @click="open = false"
                     >
-                        Loobu
+                        {{ $t('common.actions.cancel') }}
                     </R10Button>
 
                     <R10Button

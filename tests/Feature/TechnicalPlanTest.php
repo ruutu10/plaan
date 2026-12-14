@@ -1124,7 +1124,7 @@ class TechnicalPlanTest extends TestCase
         $response = $this->postJson(route('technical-plan.lookup'));
 
         $response->assertOk();
-        $this->assertSame('Nimeta plaan', $response->json('results.0.title'));
+        $this->assertSame(__('plans.untitled'), $response->json('results.0.title'));
     }
 
     public function test_ai_review_requires_configuration(): void
@@ -1335,7 +1335,7 @@ class TechnicalPlanTest extends TestCase
 
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
-        $this->assertStringContainsString('Tehnik', $html);
+        $this->assertStringContainsString(__('emails.details.technician'), $html);
         $this->assertStringContainsString('Tiit Tehnik', $html);
     }
 
@@ -1351,7 +1351,7 @@ class TechnicalPlanTest extends TestCase
 
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
-        $this->assertStringContainsString(PlanDocument::NO_TECHNICIAN, $html);
+        $this->assertStringContainsString(PlanDocument::noTechnician(), $html);
     }
 
     /**
@@ -1367,9 +1367,11 @@ class TechnicalPlanTest extends TestCase
         $plan = TechnicalPlan::first();
         $html = (new TechnicalPlanSubmitted($plan))->toMail(new AnonymousNotifiable)->render();
 
-        $this->assertStringContainsString('Kinnita plaan', $html);
+        $confirm = __('emails.plan_submitted.confirm');
+
+        $this->assertStringContainsString($confirm, $html);
         $this->assertStringContainsString('href="'.route('technical-plan.public', $plan).'"', $html);
-        $this->assertGreaterThan(strrpos($html, 'Lisainfo'), strrpos($html, 'Kinnita plaan'));
+        $this->assertGreaterThan(strrpos($html, __('emails.plan_submitted.notes')), strrpos($html, $confirm));
     }
 
     public function test_the_authors_own_submission_mail_has_no_confirm_button(): void
@@ -1380,7 +1382,7 @@ class TechnicalPlanTest extends TestCase
 
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
-        $this->assertStringNotContainsString('Kinnita plaan', $html);
+        $this->assertStringNotContainsString(__('emails.plan_submitted.confirm'), $html);
     }
 
     public function test_an_attachment_can_be_uploaded_and_returns_a_handle(): void
@@ -2337,11 +2339,11 @@ class TechnicalPlanTest extends TestCase
 
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
-        $this->assertStringContainsString('1. vaatus — 40 min', $html);
-        $this->assertStringContainsString('Vaheaeg — 15 min', $html);
+        $this->assertStringContainsString(__('plans.document.act_with_minutes', ['num' => 1, 'minutes' => 40]), $html);
+        $this->assertStringContainsString(__('plans.document.intermission', ['minutes' => 15]), $html);
         // What is left of the ninety minutes once the break and the first part
         // are taken off — the closing part is never named, only worked out.
-        $this->assertStringContainsString('2. vaatus — 35 min', $html);
+        $this->assertStringContainsString(__('plans.document.act_with_minutes', ['num' => 2, 'minutes' => 35]), $html);
     }
 
     /**
@@ -2360,7 +2362,10 @@ class TechnicalPlanTest extends TestCase
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
         $this->assertStringNotContainsString('Märkmed', $html);
-        $this->assertSeeInOrderInHtml(['Nimi', 'Kirjeldus', 'Valgus', 'Heli'], $html);
+        $this->assertSeeInOrderInHtml(array_map(
+            fn (string $column): string => __("emails.plan_submitted.columns.{$column}"),
+            ['name', 'notes', 'light', 'sound'],
+        ), $html);
         $this->assertSeeInOrderInHtml(['Lavale tulek', 'Kõik laval', 'Soe üldvalgus', 'Fade sisse'], $html);
     }
 
@@ -2444,7 +2449,7 @@ class TechnicalPlanTest extends TestCase
 
         $html = (new TechnicalPlanSubmitted(TechnicalPlan::first()))->toMail($this->user)->render();
 
-        $this->assertStringContainsString('Vaheaeg — 15 min', $html);
+        $this->assertStringContainsString(__('plans.document.intermission', ['minutes' => 15]), $html);
         $this->assertStringContainsString('colspan="5"', $html);
     }
 
@@ -2540,7 +2545,7 @@ class TechnicalPlanTest extends TestCase
         $resolved = TechnicalPlanResource::make($plan)->resolve();
 
         $this->assertSame('no', $resolved['equipment']['smoke']);
-        $this->assertSame('Ei tohi', PlanDocument::make($resolved)->resolve()['smokeSummary']);
+        $this->assertSame(__('plans.document.smoke_no'), PlanDocument::make($resolved)->resolve()['smokeSummary']);
     }
 
     public function test_a_stored_yes_stays_yes_at_a_hall_that_takes_smoke(): void
@@ -2779,11 +2784,11 @@ class TechnicalPlanTest extends TestCase
         // printout are rendered by App\Http\Resources\PlanDocument, so the mail
         // is asserted on the presented wording rather than the stored value —
         // see tests/Feature/PlanDocumentTest.php for the rules themselves.
-        $this->assertStringContainsString('Jah — 2 käsimikrofoni', $html);
-        $this->assertStringContainsString('25 min', $html);
+        $this->assertStringContainsString(__('plans.document.yes_with', ['text' => '2 käsimikrofoni']), $html);
+        $this->assertStringContainsString(__('plans.document.minutes', ['minutes' => 25]), $html);
         // Smoke is allowed and the musician question was answered "no".
-        $this->assertStringContainsString('>Jah</td>', $html);
-        $this->assertStringContainsString('>Ei</td>', $html);
+        $this->assertStringContainsString('>'.__('plans.document.yes').'</td>', $html);
+        $this->assertStringContainsString('>'.__('plans.document.no').'</td>', $html);
     }
 
     public function test_a_new_plan_starts_at_revision_one(): void
@@ -2965,7 +2970,7 @@ class TechnicalPlanTest extends TestCase
 
         $document = PlanDocument::make(TechnicalPlanResource::make($plan)->resolve())->resolve();
 
-        $this->assertSame('Versioon 7', $document['revisionLabel']);
+        $this->assertSame(__('plans.document.revision', ['revision' => 7]), $document['revisionLabel']);
     }
 
     /**

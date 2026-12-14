@@ -3,6 +3,7 @@ import { useHttp, usePage } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
 import FormatFormFields from '@/components/formats/FormatFormFields.vue';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/api/formats';
 import type { Format, FormatFormData, FormatTeamOption } from '@/types';
 
@@ -45,12 +46,12 @@ async function save(): Promise<void> {
         emit('created', data);
         open.value = false;
 
-        toast.success('Formaat lisatud.');
+        toast.success(t('formats.create.created'));
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Formaadi lisamine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('formats.create.failed'));
         }
     }
 }
@@ -59,9 +60,9 @@ async function save(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Uus formaat"
-        description="Lisa formaat, mida saab hiljem etendustega siduda."
-        submit-label="Lisa formaat"
+        :title="$t('formats.create.title')"
+        :description="$t('formats.create.description')"
+        :submit-label="$t('formats.create.submit')"
         :processing="form.processing"
         test-id-prefix="create-format"
         @opened="reset"

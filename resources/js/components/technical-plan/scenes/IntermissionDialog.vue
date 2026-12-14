@@ -94,9 +94,9 @@ function save(): void {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Vaheaeg"
-        description="Vaheaeg jagab etenduse osadeks. Lisatud vaheaja saad lohistades õigesse kohta tõsta."
-        submit-label="Salvesta"
+        :title="$t('technicalPlan.intermission.title')"
+        :description="$t('technicalPlan.intermission.description')"
+        :submit-label="$t('common.actions.save')"
         test-id-prefix="intermission"
         @submit="save"
     >
@@ -106,7 +106,7 @@ function save(): void {
             min="1"
             :max="config.maxIntermissionMinutes"
             required
-            label="Vaheaja pikkus minutites"
+            :label="$t('technicalPlan.intermission.minutes')"
             placeholder="15"
             :error="minutesError"
             error-test-id="intermission-minutes-error"
@@ -120,13 +120,15 @@ function save(): void {
             min="1"
             :max="config.maxActMinutes"
             required
-            label="Eelneva osa pikkus minutites"
+            :label="$t('technicalPlan.intermission.act')"
             :hint="
                 showMinutes > 0
-                    ? `Kui pikk on etenduse osa, mis selle vaheajaga lõpeb? Kogu etendus kestab ${showMinutes} min; viimase osa pikkuse arvutame ise.`
-                    : 'Kui pikk on etenduse osa, mis selle vaheajaga lõpeb?'
+                    ? $t('technicalPlan.intermission.actHintWithShow', {
+                          minutes: showMinutes,
+                      })
+                    : $t('technicalPlan.intermission.actHint')
             "
-            placeholder="nt 25"
+            :placeholder="$t('technicalPlan.intermission.actPlaceholder')"
             :error="actError"
             error-test-id="intermission-act-error"
         />

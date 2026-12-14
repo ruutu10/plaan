@@ -18,16 +18,18 @@ const action = computed(() =>
 <template>
     <R10ConfirmVisit
         v-model:open="open"
-        title="Tühista kutse"
-        confirm-label="Tühista kutse"
-        cancel-label="Jäta alles"
+        :title="$t('teams.cancelInvitation.title')"
+        :confirm-label="$t('teams.cancelInvitation.title')"
+        :cancel-label="$t('teams.cancelInvitation.keep')"
         :action="action"
         test-id="cancel-invitation-confirm"
     >
         <template #description>
-            Kas tühistada kutse aadressile
-            <strong>{{ invitation?.email }}</strong
-            >? Link, mille saaja juba sai, lakkab kehtimast.
+            <i18n-t keypath="teams.cancelInvitation.confirm" tag="span">
+                <template #email>
+                    <strong>{{ invitation?.email }}</strong>
+                </template>
+            </i18n-t>
         </template>
     </R10ConfirmVisit>
 </template>

@@ -198,17 +198,17 @@ class SavePerformanceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'date.required' => __('Etenduse kuupäev on kohustuslik.'),
-            'date.date_format' => __('Etenduse kuupäev pole korrektne.'),
-            'start_time.date_format' => __('Etenduse algusaeg pole korrektne.'),
-            'duration.max' => __('Etenduse kestus saab olla kuni 1440 minutit.'),
-            'title.max' => __('Etteaste nimi saab olla kuni 255 tähemärki.'),
-            'team_id.in' => __('Vali tiim, kuhu sa ise kuulud.'),
-            'status.in' => __('Vali etenduse olek.'),
-            'recording_url.prohibited' => __('Salvestuse linki saab lisada ainult tehnik.'),
-            'recording_url.max' => __('Jellyfini link saab olla kuni 2048 tähemärki.'),
-            'recording_plot_summary.prohibited' => __('Sisukokkuvõtet saab muuta ainult tehnik.'),
-            'recording_plot_summary.max' => __('Sisukokkuvõte saab olla kuni 10000 tähemärki.'),
+            'date.required' => __('performances.validation.date_required'),
+            'date.date_format' => __('performances.validation.date_format'),
+            'start_time.date_format' => __('performances.validation.start_time_format'),
+            'duration.max' => __('performances.validation.duration_max'),
+            'title.max' => __('performances.validation.title_max'),
+            'team_id.in' => __('performances.validation.team_not_yours'),
+            'status.in' => __('performances.validation.status'),
+            'recording_url.prohibited' => __('performances.validation.recording_url_technician_only'),
+            'recording_url.max' => __('performances.validation.recording_url_max'),
+            'recording_plot_summary.prohibited' => __('performances.validation.plot_summary_technician_only'),
+            'recording_plot_summary.max' => __('performances.validation.plot_summary_max'),
         ];
     }
 }

@@ -3,6 +3,7 @@ import { useHttp } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
 import R10Input from '@/components/r10/R10Input.vue';
+import { t } from '@/lib/i18n';
 import { store } from '@/routes/api/users';
 import type { ManagedUser, NewManagedUserFormData } from '@/types';
 
@@ -24,14 +25,16 @@ async function save(): Promise<void> {
 
         toast.success(
             form.sendWelcome
-                ? `Konto loodud. Sisselogimislink saadeti aadressile ${data.email}.`
-                : 'Konto loodud. Tervituskirja ei saadetud.',
+                ? t('admin.createUser.createdWithWelcome', {
+                      email: data.email,
+                  })
+                : t('admin.createUser.createdWithoutWelcome'),
         );
     } catch {
         // A refused save leaves its field errors on the form; anything else is
         // shown as a plain failure rather than passed on as a broken promise.
         if (!form.hasErrors) {
-            toast.error('Konto loomine ebaõnnestus. Proovi uuesti.');
+            toast.error(t('admin.createUser.failed'));
         }
     }
 }
@@ -40,9 +43,9 @@ async function save(): Promise<void> {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Uus kasutaja"
-        description="Kontoks piisab e-posti aadressist. See jääb kinnitamata, kuni kasutaja esimest korda lingiga sisse logib."
-        submit-label="Loo konto"
+        :title="$t('admin.createUser.title')"
+        :description="$t('admin.createUser.description')"
+        :submit-label="$t('admin.createUser.submit')"
         :processing="form.processing"
         test-id-prefix="create-user"
         @opened="form.resetAndClearErrors()"
@@ -50,10 +53,10 @@ async function save(): Promise<void> {
     >
         <R10Input
             v-model="form.email"
-            label="E-post"
+            :label="$t('common.fields.email')"
             type="email"
             required
-            placeholder="nimi@näide.ee"
+            :placeholder="$t('common.fields.emailPlaceholder')"
             :error="form.errors.email"
             error-test-id="create-user-email-error"
         />
@@ -69,11 +72,10 @@ async function save(): Promise<void> {
             />
             <span class="flex flex-col gap-0.5">
                 <span class="text-sm font-bold text-r10-ink">
-                    Saada tervituskiri
+                    {{ $t('admin.createUser.sendWelcome') }}
                 </span>
                 <span class="text-[13px] text-r10-grey-500">
-                    Kirjas on ühekordne link, mis kehtib kolm päeva. Ilma
-                    selleta saab kasutaja lingi ise küsida sisselogimislehelt.
+                    {{ $t('admin.createUser.sendWelcomeHint') }}
                 </span>
             </span>
         </label>

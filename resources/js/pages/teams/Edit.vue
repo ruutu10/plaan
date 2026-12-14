@@ -15,6 +15,7 @@ import CancelInvitationModal from '@/components/teams/CancelInvitationModal.vue'
 import DeleteTeamModal from '@/components/teams/DeleteTeamModal.vue';
 import InviteMemberModal from '@/components/teams/InviteMemberModal.vue';
 import RemoveMemberModal from '@/components/teams/RemoveMemberModal.vue';
+import { t } from '@/lib/i18n';
 import { edit, index, update } from '@/routes/teams';
 import { update as updateMember } from '@/routes/teams/members';
 import type {
@@ -37,7 +38,7 @@ defineOptions({
     layout: (props: { team: Team }) => ({
         breadcrumbs: [
             {
-                title: 'Tiimid',
+                title: t('nav.teams'),
                 href: index(),
             },
             {
@@ -85,12 +86,12 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
 
     <R10Page>
         <StepHeader
-            eyebrow="Tiim"
+            :eyebrow="$t('teams.edit.eyebrow')"
             :title="team.name"
             :lead="
                 permissions.canUpdateTeam
-                    ? 'Muuda tiimi nime ja seda, kes tiimi kuuluvad.'
-                    : 'Tiimi liikmed.'
+                    ? $t('teams.edit.leadEditable')
+                    : $t('teams.edit.leadReadOnly')
             "
         />
 
@@ -102,7 +103,7 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
         >
             <R10Input
                 name="name"
-                label="Tiimi nimi"
+                :label="$t('teams.fields.name')"
                 required
                 :default-value="team.name"
                 data-test="team-name-input"
@@ -115,7 +116,7 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
                     data-test="team-save-button"
                     :disabled="processing"
                 >
-                    Salvesta
+                    {{ $t('common.actions.save') }}
                 </R10Button>
 
                 <R10BackLink :href="index()" />
@@ -128,8 +129,8 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
 
         <section class="mt-9 max-w-2xl">
             <R10SectionHeader
-                title="Liikmed"
-                lead="Tiimi kuuluvad kasutajad. Omanikku ei saa eemaldada ega tema rolli muuta."
+                :title="$t('teams.edit.members.title')"
+                :lead="$t('teams.edit.members.lead')"
                 class="mb-4"
             >
                 <template #action>
@@ -140,21 +141,25 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
                         @click="inviteDialogOpen = true"
                     >
                         <UserPlus class="h-4 w-4" />
-                        Kutsu liige
+                        {{ $t('teams.invite.title') }}
                     </R10Button>
                 </template>
             </R10SectionHeader>
 
             <R10Table
                 :columns="[
-                    { label: 'Nimi' },
-                    { label: 'Roll' },
-                    { label: 'Tegevused', align: 'right', srOnly: true },
+                    { label: $t('common.fields.name') },
+                    { label: $t('common.fields.role') },
+                    {
+                        label: $t('common.table.actions'),
+                        align: 'right',
+                        srOnly: true,
+                    },
                 ]"
                 :rows="members"
                 row-test-id="member-row"
-                empty-text="Sellel tiimil pole ühtegi liiget."
-                error-text="Liikmete laadimine ebaõnnestus. Proovi lehte värskendada."
+                :empty-text="$t('teams.edit.members.empty')"
+                :error-text="$t('teams.edit.members.error')"
             >
                 <template #row="{ row: member }">
                     <td class="px-5 py-4 align-top">
@@ -189,13 +194,15 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
                                 permissions.canRemoveMember
                             "
                             type="button"
-                            title="Eemalda liige"
+                            :title="$t('teams.removeMember.title')"
                             data-test="member-remove-button"
                             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                             @click="confirmRemoveMember(member)"
                         >
                             <X class="h-3.5 w-3.5" />
-                            <span class="sr-only">Eemalda</span>
+                            <span class="sr-only">{{
+                                $t('common.actions.remove')
+                            }}</span>
                         </button>
                     </td>
                 </template>
@@ -204,21 +211,25 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
 
         <section v-if="invitations.length > 0" class="mt-9 max-w-2xl">
             <R10SectionHeader
-                title="Ootel kutsed"
-                lead="Kutsed, mida pole veel vastu võetud."
+                :title="$t('teams.edit.invitations.title')"
+                :lead="$t('teams.edit.invitations.lead')"
                 class="mb-4"
             />
 
             <R10Table
                 :columns="[
-                    { label: 'E-post' },
-                    { label: 'Roll' },
-                    { label: 'Tegevused', align: 'right', srOnly: true },
+                    { label: $t('common.fields.email') },
+                    { label: $t('common.fields.role') },
+                    {
+                        label: $t('common.table.actions'),
+                        align: 'right',
+                        srOnly: true,
+                    },
                 ]"
                 :rows="invitations"
                 row-test-id="invitation-row"
-                empty-text="Ootel kutseid pole."
-                error-text="Kutsete laadimine ebaõnnestus. Proovi lehte värskendada."
+                :empty-text="$t('teams.edit.invitations.empty')"
+                :error-text="$t('teams.edit.invitations.error')"
             >
                 <template #row="{ row: invitation }">
                     <td class="px-5 py-4 align-top">
@@ -234,13 +245,15 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
                         <button
                             v-if="permissions.canCancelInvitation"
                             type="button"
-                            title="Tühista kutse"
+                            :title="$t('teams.cancelInvitation.title')"
                             data-test="invitation-cancel-button"
                             class="inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-r10-grey-200 bg-white p-2 text-r10-grey-500 transition hover:border-r10-error hover:text-r10-error"
                             @click="confirmCancelInvitation(invitation)"
                         >
                             <X class="h-3.5 w-3.5" />
-                            <span class="sr-only">Tühista</span>
+                            <span class="sr-only">{{
+                                $t('common.actions.revoke')
+                            }}</span>
                         </button>
                     </td>
                 </template>
@@ -249,8 +262,8 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
 
         <section v-if="permissions.canDeleteTeam" class="mt-9 max-w-2xl">
             <R10SectionHeader
-                title="Kustuta tiim"
-                lead="Tiimi kustutamine on lõplik ja seda ei saa tagasi võtta."
+                :title="$t('teams.delete.title')"
+                :lead="$t('teams.edit.deleteLead')"
                 class="mb-4"
             />
 
@@ -262,7 +275,7 @@ function confirmCancelInvitation(invitation: TeamInvitation): void {
                     data-test="delete-team-button"
                     @click="deleteDialogOpen = true"
                 >
-                    Kustuta tiim
+                    {{ $t('teams.delete.title') }}
                 </R10Button>
             </div>
         </section>

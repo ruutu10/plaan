@@ -3,6 +3,7 @@ import { useEventListener, useNow } from '@vueuse/core';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Diamond from '@/components/r10/Diamond.vue';
 import { formatVenueClockTime } from '@/lib/date';
+import { t } from '@/lib/i18n';
 import { hideFeedbackWidget, showFeedbackWidget } from '@/lib/sentry';
 import { formatFileSize } from '@/lib/technical-plan/files';
 import { intermissionLabel } from '@/lib/technical-plan/intermissions';
@@ -58,7 +59,10 @@ const stepLabel = computed(() => {
 
     return scene.intermission > 0
         ? intermissionLabel(scene.intermission)
-        : `Stseen ${scene.num} / ${sceneCount.value}`;
+        : t('technicalPlan.playback.step', {
+              num: scene.num,
+              count: sceneCount.value,
+          });
 });
 
 const hasPrevious = computed(() => active.value > 0);
@@ -143,7 +147,7 @@ onBeforeUnmount(() => {
 });
 
 function sceneLabel(name: string): string {
-    return name || 'Nimeta stseen';
+    return name || t('technicalPlan.scene.untitled');
 }
 
 /* ---- Wall clock ------------------------------------------------------ */
@@ -187,7 +191,7 @@ const cueLinkClass =
         class="r10-no-print fixed inset-0 z-50 flex flex-col bg-r10-navy-900 text-white"
         role="dialog"
         aria-modal="true"
-        aria-label="Tehniku vaade"
+        :aria-label="$t('technicalPlan.playback.title')"
     >
         <!-- Equal 1fr flanks keep the middle cell on the true centre line
              whatever the show name or close button measure. -->
@@ -199,12 +203,15 @@ const cueLinkClass =
                 <span
                     class="hidden shrink-0 font-r10-body text-[11px] font-bold tracking-[0.18em] text-r10-orange uppercase sm:inline"
                 >
-                    Tehniku vaade
+                    {{ $t('technicalPlan.playback.title') }}
                 </span>
                 <span
                     class="hidden min-w-0 truncate font-r10-display text-[15px] font-semibold tracking-[0.03em] text-r10-navy-200 uppercase xl:block"
                 >
-                    {{ plan.meta.formatName || 'Nimeta etendus' }}
+                    {{
+                        plan.meta.formatName ||
+                        $t('technicalPlan.untitledPerformance')
+                    }}
                 </span>
             </div>
 
@@ -237,7 +244,7 @@ const cueLinkClass =
                 class="col-start-3 shrink-0 cursor-pointer justify-self-end rounded-full border-2 border-white/30 bg-transparent px-4 py-2 font-r10-body text-xs font-bold tracking-[0.06em] text-white uppercase transition hover:border-r10-orange hover:text-r10-orange sm:px-5"
                 @click="emit('close')"
             >
-                Sulge vaade
+                {{ $t('technicalPlan.playback.close') }}
             </button>
         </header>
 
@@ -249,7 +256,8 @@ const cueLinkClass =
                 <div
                     class="shrink-0 px-5 pt-4 pb-2 font-r10-body text-[11px] font-bold tracking-[0.16em] text-r10-navy-300 uppercase"
                 >
-                    Stseenid · {{ sceneCount }}
+                    {{ $t('technicalPlan.document.scenes') }} ·
+                    {{ sceneCount }}
                 </div>
                 <div ref="navRef" class="min-h-0 flex-1 overflow-y-auto pb-4">
                     <template v-for="(scene, index) in scenes" :key="index">
@@ -328,7 +336,7 @@ const cueLinkClass =
                             clockLabelClass,
                         ]"
                     >
-                        Kell
+                        {{ $t('technicalPlan.playback.clock') }}
                     </div>
                     <time
                         :datetime="clockDateTime"
@@ -353,7 +361,7 @@ const cueLinkClass =
                                 clockLabelClass,
                             ]"
                         >
-                            Etendus
+                            {{ $t('performances.performance') }}
                         </span>
                         <span
                             :class="[
@@ -372,7 +380,7 @@ const cueLinkClass =
                             v-if="schedule.overrunning"
                             class="rounded-full bg-r10-navy px-2 py-0.5 font-r10-body text-[11px] font-bold tracking-[0.16em] text-r10-orange uppercase"
                         >
-                            Üle aja
+                            {{ $t('technicalPlan.playback.overrunning') }}
                         </span>
                     </div>
                 </div>
@@ -394,11 +402,17 @@ const cueLinkClass =
                         v-if="activeScene.intermission"
                         class="rounded-[14px] border-2 border-dashed border-r10-orange/60 bg-r10-navy px-4 py-10 text-center sm:px-5"
                     >
-                        <div :class="cueLabelClass">Vaheaeg</div>
+                        <div :class="cueLabelClass">
+                            {{ $t('technicalPlan.intermission.title') }}
+                        </div>
                         <div
                             class="mt-3 font-r10-display text-4xl leading-none font-bold tracking-[0.02em] text-white uppercase"
                         >
-                            {{ activeScene.intermission }} min
+                            {{
+                                $t('common.minutes', {
+                                    minutes: activeScene.intermission,
+                                })
+                            }}
                         </div>
                     </section>
 
@@ -406,7 +420,9 @@ const cueLinkClass =
                         <section
                             class="rounded-[14px] border border-white/15 bg-r10-navy px-4 py-4 sm:px-5"
                         >
-                            <div :class="cueLabelClass">Kirjeldus</div>
+                            <div :class="cueLabelClass">
+                                {{ $t('formats.fields.description') }}
+                            </div>
                             <div :class="cueBodyClass">
                                 <template v-if="activeScene.notes">{{
                                     activeScene.notes
@@ -418,7 +434,9 @@ const cueLinkClass =
                         <section
                             class="rounded-[14px] border border-white/15 bg-r10-navy px-4 py-4 sm:px-5"
                         >
-                            <div :class="cueLabelClass">Valgus</div>
+                            <div :class="cueLabelClass">
+                                {{ $t('technicalPlan.document.columns.light') }}
+                            </div>
                             <div :class="cueBodyClass">
                                 <template v-if="activeScene.light">{{
                                     activeScene.light
@@ -430,7 +448,9 @@ const cueLinkClass =
                         <section
                             class="rounded-[14px] border border-white/15 bg-r10-navy px-4 py-4 sm:px-5"
                         >
-                            <div :class="cueLabelClass">Heli</div>
+                            <div :class="cueLabelClass">
+                                {{ $t('technicalPlan.document.columns.sound') }}
+                            </div>
 
                             <!-- One cue per row, in the order they are played:
                                  the player where the browser can read the
@@ -502,7 +522,7 @@ const cueLinkClass =
                 class="shrink-0 cursor-pointer rounded-full border-2 border-white/30 bg-transparent px-4 py-2.5 font-r10-body text-sm font-bold tracking-[0.04em] text-white uppercase transition hover:border-r10-orange hover:text-r10-orange disabled:pointer-events-none disabled:opacity-35 sm:px-6"
                 @click="previous"
             >
-                Eelmine
+                {{ $t('technicalPlan.playback.previous') }}
             </button>
             <span
                 class="mx-auto text-center font-r10-body text-[11px] font-bold tracking-[0.1em] text-r10-navy-300 uppercase sm:text-xs"
@@ -515,7 +535,7 @@ const cueLinkClass =
                 class="shrink-0 cursor-pointer rounded-full border-none bg-r10-orange px-4 py-2.5 font-r10-body text-sm font-bold tracking-[0.04em] text-r10-navy uppercase transition hover:bg-r10-orange-600 disabled:pointer-events-none disabled:opacity-35 sm:px-6"
                 @click="next"
             >
-                Järgmine
+                {{ $t('technicalPlan.playback.next') }}
             </button>
         </footer>
     </div>

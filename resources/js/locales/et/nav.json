@@ -1,0 +1,23 @@
+{
+    "dashboard": "Töölaud",
+    "newPlan": "Uus tehnikaplaan",
+    "formats": "Formaadid",
+    "submittedPlans": "Esitatud plaanid",
+    "performances": "Etendused",
+    "teams": "Tiimid",
+    "users": "Kasutajad",
+    "auditLog": "Tegevuslogi",
+    "help": "Abi",
+    "menu": "Menüü",
+    "settings": "Seaded",
+    "login": "Logi sisse",
+    "logout": "Logi välja",
+    "expandPanel": "Laienda paneel",
+    "collapsePanel": "Peida paneel",
+    "selectTeam": "Vali tiim",
+    "newTeam": "Uus tiim",
+    "impersonating": "Oled sisse logitud kasutajana {name}",
+    "stopImpersonating": "Tagasi oma kontole ({name})",
+    "version": "versioon v{version}",
+    "environment": "{environment} keskkond"
+}

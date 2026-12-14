@@ -8,6 +8,7 @@ import R10SectionHeader from '@/components/r10/R10SectionHeader.vue';
 import R10Textarea from '@/components/r10/R10Textarea.vue';
 import { formatLocalTimestamp } from '@/lib/date';
 import { failureMessage, requestJson } from '@/lib/http';
+import { t } from '@/lib/i18n';
 import comments from '@/routes/technical-plan/comments';
 import type { PlanComment } from '@/types/technicalPlan';
 
@@ -57,7 +58,7 @@ async function load(token: string): Promise<void> {
         loadError.value = failureMessage(
             response.status,
             response.data,
-            'Kommentaare ei õnnestunud laadida.',
+            t('technicalPlan.comments.loadFailed'),
         );
 
         return;
@@ -87,7 +88,7 @@ async function send(): Promise<void> {
         postError.value = failureMessage(
             response.status,
             response.data,
-            'Kommentaari ei õnnestunud salvestada.',
+            t('technicalPlan.comments.saveFailed'),
         );
 
         return;
@@ -138,7 +139,7 @@ async function remove(): Promise<void> {
         postError.value = failureMessage(
             response.status,
             response.data,
-            'Kommentaari ei õnnestunud kustutada.',
+            t('technicalPlan.comments.deleteFailed'),
         );
 
         return;
@@ -153,12 +154,12 @@ watch(() => props.token, load, { immediate: true });
 <template>
     <section class="r10-no-print mt-[48px]" data-test="plan-comments">
         <R10SectionHeader
-            title="Kommentaarid"
-            lead="Siin saavad esineja ja tehnikatiim plaani üle täpsustada. Uuest kommentaarist saab teine pool e-kirja."
+            :title="$t('technicalPlan.comments.title')"
+            :lead="$t('technicalPlan.comments.lead')"
         />
 
         <R10Notice v-if="loading" tone="busy" class="mt-4">
-            Laen kommentaare…
+            {{ $t('technicalPlan.comments.loading') }}
         </R10Notice>
 
         <R10Notice v-else-if="loadError" class="mt-4">
@@ -190,7 +191,7 @@ watch(() => props.token, load, { immediate: true });
                             v-if="comment.fromTechnicalTeam"
                             class="rounded-full bg-r10-navy px-2.5 py-0.5 font-r10-body text-[10px] font-bold tracking-[0.08em] text-white uppercase"
                         >
-                            Tehnikatiim
+                            {{ $t('technicalPlan.comments.technicalTeam') }}
                         </span>
                         <span class="ml-auto text-xs text-r10-grey-500">
                             {{ formatLocalTimestamp(comment.createdAt) }}
@@ -201,8 +202,8 @@ watch(() => props.token, load, { immediate: true });
                         <button
                             v-if="comment.canDelete"
                             type="button"
-                            title="Kustuta kommentaar"
-                            aria-label="Kustuta kommentaar"
+                            :title="$t('technicalPlan.comments.delete')"
+                            :aria-label="$t('technicalPlan.comments.delete')"
                             class="shrink-0 cursor-pointer text-r10-grey-500 transition hover:text-r10-orange-700"
                             data-test="plan-comment-delete"
                             @click="pendingDelete = comment"
@@ -224,8 +225,8 @@ watch(() => props.token, load, { immediate: true });
             <div v-if="canComment" class="mt-5">
                 <R10Textarea
                     v-model="body"
-                    label="Lisa kommentaar"
-                    placeholder="Kirjuta, mis plaani juures täpsustamist vajab…"
+                    :label="$t('technicalPlan.comments.add')"
+                    :placeholder="$t('technicalPlan.comments.placeholder')"
                     min-height="96px"
                     :disabled="posting"
                     data-test="plan-comment-body"
@@ -240,7 +241,11 @@ watch(() => props.token, load, { immediate: true });
                         data-test="plan-comment-submit"
                         @click="send"
                     >
-                        {{ posting ? 'Saadan…' : 'Lisa kommentaar' }}
+                        {{
+                            posting
+                                ? $t('technicalPlan.comments.sending')
+                                : $t('technicalPlan.comments.add')
+                        }}
                         <Send class="h-4 w-4" aria-hidden="true" />
                     </R10Button>
                 </div>
@@ -253,7 +258,7 @@ watch(() => props.token, load, { immediate: true });
                 class="mt-5 mb-0 text-[15px] text-r10-grey-500"
                 data-test="plan-comments-locked"
             >
-                Kommenteerimiseks palun logi sisse.
+                {{ $t('technicalPlan.comments.loginToComment') }}
             </p>
 
             <R10Notice v-if="postError" class="mt-4">
@@ -265,8 +270,10 @@ watch(() => props.token, load, { immediate: true });
              it is worth one question before it goes. -->
         <R10Dialog
             v-model:open="confirmingDelete"
-            title="Kustuta kommentaar?"
-            description="Kommentaar kaob plaani lehelt jäädavalt. Juba saadetud teavitust see tagasi ei võta."
+            :title="$t('technicalPlan.comments.confirmDelete.title')"
+            :description="
+                $t('technicalPlan.comments.confirmDelete.description')
+            "
         >
             <p
                 v-if="pendingDelete"
@@ -282,7 +289,7 @@ watch(() => props.token, load, { immediate: true });
                     data-test="plan-comment-delete-cancel"
                     @click="confirmingDelete = false"
                 >
-                    Loobu
+                    {{ $t('common.actions.cancel') }}
                 </R10Button>
                 <R10Button
                     variant="danger"
@@ -290,7 +297,11 @@ watch(() => props.token, load, { immediate: true });
                     data-test="plan-comment-delete-confirm"
                     @click="remove"
                 >
-                    {{ deleting ? 'Kustutan…' : 'Kustuta' }}
+                    {{
+                        deleting
+                            ? $t('common.actions.deleting')
+                            : $t('common.actions.delete')
+                    }}
                 </R10Button>
             </template>
         </R10Dialog>

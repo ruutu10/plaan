@@ -20,13 +20,6 @@ enum SignupSource: string
      */
     public function label(): string
     {
-        return match ($this) {
-            self::AnonymousPlan => 'Tehnikaplaani vorm',
-            self::SignupForm => 'Registreerimisvorm',
-            self::AuthentikSso => 'Ruutu10 konto',
-            self::TeamMember => 'Lisatud tiimi liikmena',
-            self::CsvImport => 'Imporditud failist',
-            self::AdminCreated => 'Loodud halduses',
-        };
+        return __('enums.signup_source.'.$this->value);
     }
 }

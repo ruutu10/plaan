@@ -223,8 +223,8 @@ class RecordingAvailableNotificationTest extends TestCase
         $this->assertStringContainsString('/magiclink/', $mail->viewData['downloadUrl']);
 
         $html = (string) $mail->render();
-        $this->assertStringNotContainsString('Vaata Jellyfinis', $html);
-        $this->assertStringContainsString('Laadi alla', $html);
+        $this->assertStringNotContainsString(__('emails.recording_available.watch'), $html);
+        $this->assertStringContainsString(__('emails.recording_available.download'), $html);
     }
 
     /**
@@ -264,8 +264,8 @@ class RecordingAvailableNotificationTest extends TestCase
             ->toMail(User::factory()->create())
             ->render();
 
-        $this->assertStringContainsString('Link töötab ilma sisselogimiseta — jaga seda ainult esinejatega', $html);
-        $this->assertStringContainsString('Kehtib kuni '.now()->addDays(30)->format('d.m.Y'), $html);
+        $this->assertStringContainsString(__('emails.recording_available.share_warning'), $html);
+        $this->assertStringContainsString(__('emails.recording_available.valid_until', ['date' => now()->addDays(30)->format('d.m.Y')]), $html);
         $this->assertStringNotContainsString('logi Plaani sisse', $html);
     }
 
@@ -291,7 +291,7 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $this->assertStringContainsString('Tšikid Reas S01E04.mp4', $html);
         $this->assertStringContainsString('9.0 GB', $html);
-        $this->assertStringContainsString('lisatud 04.04.2026', $html);
+        $this->assertStringContainsString(__('emails.recording_available.added_on', ['date' => '04.04.2026']), $html);
         $this->assertStringNotContainsString('/media/', $html);
     }
 
@@ -310,8 +310,8 @@ class RecordingAvailableNotificationTest extends TestCase
             ->toMail($author)
             ->render();
 
-        $this->assertStringContainsString('Laadi alla', $html);
-        $this->assertStringContainsString('mitu gigabaiti', $html);
+        $this->assertStringContainsString(__('emails.recording_available.download'), $html);
+        $this->assertStringContainsString(__('emails.recording_available.large_file'), $html);
     }
 
     public function test_the_house_letter_offers_both_buttons(): void
@@ -323,8 +323,8 @@ class RecordingAvailableNotificationTest extends TestCase
             ->toMail($author)
             ->render();
 
-        $this->assertStringContainsString('Vaata Jellyfinis', $html);
-        $this->assertStringContainsString('Laadi alla', $html);
+        $this->assertStringContainsString(__('emails.recording_available.watch'), $html);
+        $this->assertStringContainsString(__('emails.recording_available.download'), $html);
     }
 
     public function test_somebody_on_stage_on_an_outside_address_gets_a_letter_of_their_own(): void
@@ -672,10 +672,10 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $html = (string) (new PerformanceRecordingAvailable($recording))->toMail($author)->render();
 
-        $this->assertStringContainsString('Etenduses käsitletavad teemad', $html);
+        $this->assertStringContainsString(__('emails.recording_available.topics'), $html);
         $this->assertStringContainsString('kosmos', $html);
         $this->assertStringContainsString('reis', $html);
-        $this->assertStringContainsString('tuvastatud tehisaru abil', $html);
+        $this->assertStringContainsString(__('emails.recording_available.topics_generated'), $html);
         $this->assertStringNotContainsString('Sisukokkuvõte', $html);
         $this->assertStringNotContainsString('Trupp lendas kosmoselaevaga Saaremaale.', $html);
     }
@@ -695,10 +695,10 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $html = (string) (new PerformanceRecordingAvailable($recording))->toMail($author)->render();
 
-        $this->assertStringContainsString('Etenduses käsitletavad teemad', $html);
+        $this->assertStringContainsString(__('emails.recording_available.topics'), $html);
         $this->assertStringContainsString('improteater', $html);
         $this->assertStringNotContainsString('Tehniku kirjutatud.', $html);
-        $this->assertStringNotContainsString('tehisaru', $html);
+        $this->assertStringNotContainsString(__('emails.recording_available.topics_generated'), $html);
     }
 
     public function test_a_letter_without_topics_leaves_the_section_out(): void
@@ -714,8 +714,8 @@ class RecordingAvailableNotificationTest extends TestCase
 
         $html = (string) (new PerformanceRecordingAvailable($recording))->toMail($author)->render();
 
-        $this->assertStringNotContainsString('Etenduses käsitletavad teemad', $html);
-        $this->assertStringNotContainsString('tehisaru', $html);
+        $this->assertStringNotContainsString(__('emails.recording_available.topics'), $html);
+        $this->assertStringNotContainsString(__('emails.recording_available.topics_generated'), $html);
     }
 
     /**

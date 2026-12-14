@@ -1,0 +1,149 @@
+{
+    "eyebrow": "Haldus",
+    "addMember": {
+        "title": "Lisa liige",
+        "description": "Lisa kasutaja e-posti järgi. Kui tal pole veel kontot, luuakse see ja talle saadetakse sisselogimislink.",
+        "added": "Liige lisatud.",
+        "failed": "Liikme lisamine ebaõnnestus. Proovi uuesti."
+    },
+    "removeMember": {
+        "removed": "Liige eemaldatud.",
+        "failed": "Eemaldamine ebaõnnestus. Proovi uuesti."
+    },
+    "createTeam": {
+        "description": "Loo tiim ja lisa sellele hiljem liikmeid. Tiimi omanik oled sina.",
+        "submit": "Lisa tiim",
+        "created": "Tiim loodud.",
+        "failed": "Tiimi loomine ebaõnnestus. Proovi uuesti."
+    },
+    "deleteTeam": {
+        "deleted": "Tiim kustutatud.",
+        "confirm": "Kas kustutada tiim „{team}“? See kaob nimekirjast, kuid jääb andmebaasi alles.",
+        "warning": "{members} liiget kaotavad ligipääsu ja viiakse üle mõnda teise oma tiimi, kui neil see on. {formats} formaati jäävad alles, kuid ilma haldava tiimita."
+    },
+    "createUser": {
+        "title": "Uus kasutaja",
+        "description": "Kontoks piisab e-posti aadressist. See jääb kinnitamata, kuni kasutaja esimest korda lingiga sisse logib.",
+        "submit": "Loo konto",
+        "createdWithWelcome": "Konto loodud. Sisselogimislink saadeti aadressile {email}.",
+        "createdWithoutWelcome": "Konto loodud. Tervituskirja ei saadetud.",
+        "failed": "Konto loomine ebaõnnestus. Proovi uuesti.",
+        "sendWelcome": "Saada tervituskiri",
+        "sendWelcomeHint": "Kirjas on ühekordne link, mis kehtib kolm päeva. Ilma selleta saab kasutaja lingi ise küsida sisselogimislehelt."
+    },
+    "auditLog": {
+        "lead": "Siin on kirjas kontode, formaatide, etenduste, tiimide ja tehnikaplaanide loomine ning olulised muudatused. Uuemad kirjed on eespool.",
+        "searchPlaceholder": "Otsi viimaste kirjete seast…",
+        "noMatches": "Viimaste kirjete seas pole otsingule vastavaid.",
+        "empty": "Tegevuslogis pole veel ühtegi kirjet.",
+        "error": "Tegevuslogi laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "system": "Süsteem",
+        "columns": {
+            "time": "Aeg",
+            "event": "Sündmus",
+            "description": "Kirjeldus",
+            "subject": "Objekt",
+            "causer": "Tegija",
+            "origin": "Päritolu"
+        },
+        "events": {
+            "created": "Loodud",
+            "updated": "Muudetud",
+            "deleted": "Kustutatud",
+            "restored": "Taastatud",
+            "submitted": "Esitatud",
+            "status_changed": "Oleku muutus",
+            "mail_sent": "E-kiri saadetud",
+            "role_granted": "Roll antud",
+            "role_revoked": "Roll eemaldatud",
+            "staff_added": "Meeskonda lisatud",
+            "staff_removed": "Meeskonnast eemaldatud",
+            "staff_synced": "Meeskond Plankast",
+            "commented": "Kommenteeritud",
+            "comment_deleted": "Kommentaar kustutatud",
+            "planka_reimport_requested": "Planka import",
+            "copied": "Kopeeritud",
+            "plot_summary_generated": "Sisukokkuvõte kirjutatud",
+            "plot_summary_edited": "Sisukokkuvõte muudetud",
+            "plot_summary_abandoned": "Sisukokkuvõttest loobutud",
+            "plot_summary_failed": "Sisukokkuvõte ebaõnnestus",
+            "plot_summary_regeneration_requested": "Uus sisukokkuvõte tellitud",
+            "password_changed": "Parool muudetud",
+            "password_reset": "Parool lähtestatud",
+            "two_factor_enabled": "2FA sisse lülitatud",
+            "two_factor_confirmed": "2FA kinnitatud",
+            "two_factor_disabled": "2FA välja lülitatud",
+            "recovery_codes_regenerated": "Taastekoodid uuendatud",
+            "passkey_added": "Pääsuvõti lisatud",
+            "passkey_removed": "Pääsuvõti eemaldatud"
+        }
+    },
+    "performances": {
+        "leadEditable": "Kõik etendused, olenemata formaadist ja tiimist. Arhiveeritud etendused on vaikimisi peidus. Muutmiseks ava etendus.",
+        "leadReadOnly": "Kõik etendused, olenemata formaadist ja tiimist. Arhiveeritud etendused on vaikimisi peidus. Muuta saab neid oma tiimi formaadi alt.",
+        "allArchived": "Kõik etendused on arhiveeritud ja peidetud.",
+        "empty": "Ühtegi etendust pole veel sisestatud.",
+        "searchPlaceholder": "Otsi formaati, tiimi, kohta või tehnikut…",
+        "noMatches": "Otsingule vastavaid etendusi pole.",
+        "error": "Etenduste laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "planSent": "Esitatud",
+        "planMissing": "Puudu",
+        "columns": {
+            "startsAt": "Algus",
+            "format": "Formaat",
+            "act": "Etteaste",
+            "technician": "Tehnik",
+            "status": "Olek",
+            "plan": "Tehnikaplaan"
+        }
+    },
+    "teams": {
+        "lead": "Kõik tiimid. Ava tiim, et muuta selle nime või liikmeid.",
+        "searchPlaceholder": "Otsi tiimi…",
+        "noMatches": "Otsingule vastavaid tiime pole.",
+        "empty": "Ühtegi tiimi pole veel loodud. Lisa esimene nupuga „Uus tiim“.",
+        "loadFailed": "Tiimi laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "saved": "Tiim salvestatud.",
+        "roleChanged": "Roll muudetud.",
+        "roleChangeFailed": "Rolli muutmine ebaõnnestus. Proovi uuesti.",
+        "columns": {
+            "members": "Liikmeid",
+            "formats": "Formaate"
+        }
+    },
+    "users": {
+        "user": "Kasutaja",
+        "lead": "Kõik kontod. Ava konto, et muuta selle andmeid või rolle.",
+        "editLead": "Muuda konto andmeid ja seda, milliseid rolle see kannab.",
+        "searchPlaceholder": "Otsi nime, e-posti või rolli…",
+        "noMatches": "Otsingule vastavaid kontosid pole.",
+        "empty": "Ühtegi kontot pole veel loodud.",
+        "listLoadFailed": "Kasutajate laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "loadFailed": "Kasutaja laadimine ebaõnnestus. Proovi lehte värskendada.",
+        "saved": "Kasutaja salvestatud.",
+        "roleGranted": "Roll antud.",
+        "roleRevoked": "Roll eemaldatud.",
+        "namePlaceholder": "Kasutaja nimi",
+        "emailHint": "Aadressi muutmine tühistab selle kinnituse. Kasutaja peab uue aadressi uuesti kinnitama.",
+        "emailUnverified": "E-post kinnitamata",
+        "verified": "Kinnitatud",
+        "unverified": "Kinnitamata",
+        "joined": "Liitus",
+        "signupSource": "Registreerus",
+        "columns": {
+            "teams": "Tiime",
+            "joined": "Liitunud"
+        },
+        "impersonate": {
+            "title": "Kasutajana sisselogimine",
+            "lead": "Näed ja teed kõike nii, nagu see kasutaja ise. Algus ja lõpp jäävad tegevuslogisse.",
+            "button": "Logi sisse selle kasutajana"
+        },
+        "roles": {
+            "title": "Rollid",
+            "lead": "Roll annab õigused kogu Plaanis. Oma konto rolle muuta ei saa. Seda teeb teine tehnik.",
+            "grant": "Anna roll",
+            "empty": "Ühtegi rolli pole loodud."
+        }
+    }
+}

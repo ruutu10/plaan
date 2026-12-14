@@ -30,13 +30,10 @@ const keepDeleted = defineModel<boolean>({ required: true });
             <span
                 class="font-r10-body text-xs font-bold tracking-[0.12em] text-r10-ink uppercase"
             >
-                Kustuta ja ära Plankast uuesti impordi
+                {{ $t('plankaImport.keepDeleted.label') }}
             </span>
             <span class="text-xs text-r10-grey-500">
-                Linnukesega jääb kirje andmebaasi peidetuks ja järgmised Planka
-                impordid ei loo seda uuesti. Ilma linnukeseta kustutatakse kirje
-                jäädavalt ning Planka import võib selle sama kaardi pealt uuesti
-                luua.
+                {{ $t('plankaImport.keepDeleted.hint') }}
             </span>
         </span>
     </label>

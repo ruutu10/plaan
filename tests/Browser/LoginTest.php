@@ -30,7 +30,7 @@ class LoginTest extends DuskTestCase
                 ->type('password', 'salasona-123')
                 ->click('@login-button')
                 ->waitForLocation('/admin/dashboard')
-                ->assertTitleContains('Töölaud')
+                ->assertTitleContains($this->uiText('nav.dashboard'))
                 ->assertAuthenticatedAs($user);
         });
     }

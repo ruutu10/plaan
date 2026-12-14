@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -38,6 +39,30 @@ class AppServiceProvider extends ServiceProvider
         $this->configureStaffAccess();
         $this->configureSecureUrls();
         $this->configureMagicLinkRateLimit();
+        $this->configureTranslations();
+    }
+
+    /**
+     * The app's own text is written in Estonian only, in lang/et/*.php. A key
+     * looked up under another locale — a queued mail, a test, a stray
+     * `setLocale()` — is answered from there rather than shown as the bare
+     * key. The framework's own messages still fall back to English as before.
+     *
+     * See docs/adr/0008-user-facing-text-in-language-files.md.
+     */
+    protected function configureTranslations(): void
+    {
+        Lang::handleMissingKeysUsing(function (string $key, array $replace, ?string $locale): ?string {
+            if ($locale === 'et') {
+                return null;
+            }
+
+            $line = Lang::get($key, [], 'et', false);
+
+            // A key naming a whole group answers with an array; only a
+            // single message can stand in for the one asked for.
+            return is_string($line) && $line !== $key ? $line : null;
+        });
     }
 
     /**

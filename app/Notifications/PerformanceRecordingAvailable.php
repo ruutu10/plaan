@@ -67,7 +67,7 @@ class PerformanceRecordingAvailable extends Notification implements AboutRecord,
         $downloadLink = $this->downloadLink($notifiable);
 
         return (new MailMessage)
-            ->subject('Etenduse salvestus · '.$this->label())
+            ->subject(__('notifications.recording_available.subject', ['performance' => $this->label()]))
             ->view('emails.performance-recording-available', [
                 'formatName' => $performance?->displayName(),
                 'details' => PerformanceDetails::make($performance)->resolve(),

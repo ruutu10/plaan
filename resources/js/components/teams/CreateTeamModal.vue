@@ -38,26 +38,25 @@ watch(open, (value) => {
                     <DialogTitle
                         class="font-r10-display text-xl font-bold tracking-[0.02em] text-r10-ink uppercase"
                     >
-                        Uus tiim
+                        {{ $t('teams.create.title') }}
                     </DialogTitle>
                     <DialogDescription class="text-[15px] text-r10-grey-500">
-                        Loo tiim, millega koos formaate hallata. Tiimi omanik
-                        oled sina.
+                        {{ $t('teams.create.description') }}
                     </DialogDescription>
                 </DialogHeader>
 
                 <R10Input
                     name="name"
-                    label="Tiimi nimi"
+                    :label="$t('teams.fields.name')"
                     required
-                    placeholder="Minu tiim"
+                    :placeholder="$t('teams.create.namePlaceholder')"
                     data-test="create-team-name"
                     :error="errors.name"
                 />
 
                 <div class="flex items-center justify-end gap-3">
                     <R10Button variant="outline" @click="open = false">
-                        Loobu
+                        {{ $t('common.actions.cancel') }}
                     </R10Button>
 
                     <R10Button
@@ -65,7 +64,7 @@ watch(open, (value) => {
                         data-test="create-team-submit"
                         :disabled="processing"
                     >
-                        Loo tiim
+                        {{ $t('teams.create.submit') }}
                     </R10Button>
                 </div>
             </Form>

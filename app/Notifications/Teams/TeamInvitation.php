@@ -54,11 +54,11 @@ class TeamInvitation extends Notification implements AboutRecord, ShouldQueue
         $inviter = $this->invitation->inviter;
 
         return (new MailMessage)
-            ->subject('Kutse liituda tiimiga '.$team->name)
-            ->line('Plaan on Ruutu10 improteatri tehnikaplaneerimise süsteem, kus esinevad trupid kirjeldavad oma etenduste valgus- ja helivajadused ning tehnikatiim kogub need plaanid kokku ja juhib nende järgi õhtut.')
-            ->line($inviter->name.' kutsus sind Plaanis tiimiga '.$team->name.' liituma.')
-            ->line('Logi sisse ja mine oma töölauale, et kutse vastu võtta või tagasi lükata.')
-            ->action('Logi sisse', $this->loginUrl);
+            ->subject(__('notifications.team_invitation.subject', ['team' => $team->name]))
+            ->line(__('notifications.about_plaan'))
+            ->line(__('notifications.team_invitation.invited', ['inviter' => $inviter->name, 'team' => $team->name]))
+            ->line(__('notifications.team_invitation.respond'))
+            ->action(__('notifications.log_in'), $this->loginUrl);
     }
 
     /**

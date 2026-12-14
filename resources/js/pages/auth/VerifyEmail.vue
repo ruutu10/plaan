@@ -4,14 +4,14 @@ import TextLink from '@/components/common/TextLink.vue';
 import R10Button from '@/components/r10/R10Button.vue';
 import R10Notice from '@/components/r10/R10Notice.vue';
 import { Spinner } from '@/components/ui/spinner';
+import { t } from '@/lib/i18n';
 import { logout } from '@/routes';
 import { send } from '@/routes/verification';
 
 defineOptions({
     layout: {
-        title: 'Kinnita e-post',
-        description:
-            'Saatsime sulle kinnituslingi. Ava e-kiri ja klõpsa lingil.',
+        title: t('auth.verifyEmail.title'),
+        description: t('auth.verifyEmail.description'),
     },
 });
 
@@ -21,15 +21,14 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Kinnita e-post" />
+    <Head :title="$t('auth.verifyEmail.title')" />
 
     <R10Notice
         v-if="status === 'verification-link-sent'"
         tone="success"
         class="mb-4"
     >
-        Uus kinnituslink on saadetud e-posti aadressile, mille registreerimisel
-        sisestasid.
+        {{ $t('auth.verifyEmail.sent') }}
     </R10Notice>
 
     <Form
@@ -39,11 +38,11 @@ defineProps<{
     >
         <R10Button type="submit" variant="outline" :disabled="processing">
             <Spinner v-if="processing" />
-            Saada kinnituskiri uuesti
+            {{ $t('auth.verifyEmail.resend') }}
         </R10Button>
 
         <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
-            Logi välja
+            {{ $t('nav.logout') }}
         </TextLink>
     </Form>
 </template>

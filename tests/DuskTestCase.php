@@ -105,6 +105,36 @@ abstract class DuskTestCase extends BaseTestCase
     }
 
     /**
+     * A message from the interface's own text in resources/js/locales/et, by
+     * the same dotted key the Vue page passes to `$t()`, with `{name}`
+     * placeholders filled in. The browser shows this text, not lang/et.
+     *
+     * @param  array<string, string|int>  $replace
+     */
+    protected function uiText(string $key, array $replace = []): string
+    {
+        [$file, $path] = explode('.', $key, 2);
+
+        $messages = json_decode(
+            (string) file_get_contents(dirname(__DIR__)."/resources/js/locales/et/{$file}.json"),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+
+        $message = data_get($messages, $path);
+
+        if (! is_string($message)) {
+            throw new RuntimeException("No interface text for {$key}.");
+        }
+
+        foreach ($replace as $name => $value) {
+            $message = str_replace('{'.$name.'}', (string) $value, $message);
+        }
+
+        return $message;
+    }
+
+    /**
      * With `npm run dev` running, the page asks a Vite server on the host's
      * localhost for its scripts. The browser in the Selenium container cannot
      * reach that, so every page would come up blank and every test would fail

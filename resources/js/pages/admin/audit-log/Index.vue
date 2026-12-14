@@ -8,6 +8,7 @@ import StepHeader from '@/components/r10/StepHeader.vue';
 import type { ListingColumn } from '@/composables/useListingTable';
 import { instantSortValue } from '@/composables/useListingTable';
 import { formatLocalTimestamp } from '@/lib/date';
+import { t, te } from '@/lib/i18n';
 import { index } from '@/routes/admin/audit-log';
 import type { AuditLogEntry } from '@/types';
 
@@ -17,69 +18,63 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Tegevuslogi',
+                title: t('nav.auditLog'),
                 href: index(),
             },
         ],
     },
 });
 
-/** How an event reads in Estonian, and how much it should stand out. */
-const EVENT_LABELS: Record<
-    string,
-    { label: string; tone: 'muted' | 'neutral' | 'accent' | 'navy' }
-> = {
-    created: { label: 'Loodud', tone: 'navy' },
-    updated: { label: 'Muudetud', tone: 'neutral' },
-    deleted: { label: 'Kustutatud', tone: 'accent' },
-    restored: { label: 'Taastatud', tone: 'neutral' },
-    submitted: { label: 'Esitatud', tone: 'navy' },
-    status_changed: { label: 'Oleku muutus', tone: 'neutral' },
-    mail_sent: { label: 'E-kiri saadetud', tone: 'muted' },
-    role_granted: { label: 'Roll antud', tone: 'navy' },
-    role_revoked: { label: 'Roll eemaldatud', tone: 'accent' },
-    staff_added: { label: 'Koosseisu lisatud', tone: 'neutral' },
-    staff_removed: { label: 'Koosseisust eemaldatud', tone: 'neutral' },
-    staff_synced: { label: 'Koosseis Plankast', tone: 'muted' },
-    commented: { label: 'Kommenteeritud', tone: 'muted' },
-    comment_deleted: { label: 'Kommentaar kustutatud', tone: 'neutral' },
-    planka_reimport_requested: { label: 'Planka import', tone: 'muted' },
-    copied: { label: 'Kopeeritud', tone: 'muted' },
-    plot_summary_generated: {
-        label: 'Sisukokkuvõte kirjutatud',
-        tone: 'muted',
-    },
-    plot_summary_edited: { label: 'Sisukokkuvõte muudetud', tone: 'neutral' },
-    plot_summary_abandoned: {
-        label: 'Sisukokkuvõttest loobutud',
-        tone: 'muted',
-    },
-    plot_summary_failed: { label: 'Sisukokkuvõte ebaõnnestus', tone: 'accent' },
-    plot_summary_regeneration_requested: {
-        label: 'Uus sisukokkuvõte tellitud',
-        tone: 'muted',
-    },
-    password_changed: { label: 'Parool muudetud', tone: 'accent' },
-    password_reset: { label: 'Parool lähtestatud', tone: 'accent' },
-    two_factor_enabled: { label: '2FA sisse lülitatud', tone: 'neutral' },
-    two_factor_confirmed: { label: '2FA kinnitatud', tone: 'neutral' },
-    two_factor_disabled: { label: '2FA välja lülitatud', tone: 'accent' },
-    recovery_codes_regenerated: {
-        label: 'Taastekoodid uuendatud',
-        tone: 'neutral',
-    },
-    passkey_added: { label: 'Pääsuvõti lisatud', tone: 'neutral' },
-    passkey_removed: { label: 'Pääsuvõti eemaldatud', tone: 'accent' },
+type EventTone = 'muted' | 'neutral' | 'accent' | 'navy';
+
+/**
+ * How much an event should stand out. Its wording is under
+ * `admin.auditLog.events.<event>`.
+ */
+const EVENT_TONES: Record<string, EventTone> = {
+    created: 'navy',
+    updated: 'neutral',
+    deleted: 'accent',
+    restored: 'neutral',
+    submitted: 'navy',
+    status_changed: 'neutral',
+    mail_sent: 'muted',
+    role_granted: 'navy',
+    role_revoked: 'accent',
+    staff_added: 'neutral',
+    staff_removed: 'neutral',
+    staff_synced: 'muted',
+    commented: 'muted',
+    comment_deleted: 'neutral',
+    planka_reimport_requested: 'muted',
+    copied: 'muted',
+    plot_summary_generated: 'muted',
+    plot_summary_edited: 'neutral',
+    plot_summary_abandoned: 'muted',
+    plot_summary_failed: 'accent',
+    plot_summary_regeneration_requested: 'muted',
+    password_changed: 'accent',
+    password_reset: 'accent',
+    two_factor_enabled: 'neutral',
+    two_factor_confirmed: 'neutral',
+    two_factor_disabled: 'accent',
+    recovery_codes_regenerated: 'neutral',
+    passkey_added: 'neutral',
+    passkey_removed: 'accent',
 };
 
 function eventLabel(event: string | null): string {
-    return event ? (EVENT_LABELS[event]?.label ?? event) : '—';
+    if (!event) {
+        return '—';
+    }
+
+    const key = `admin.auditLog.events.${event}`;
+
+    return te(key) ? t(key) : event;
 }
 
-function eventTone(
-    event: string | null,
-): 'muted' | 'neutral' | 'accent' | 'navy' {
-    return (event && EVENT_LABELS[event]?.tone) || 'muted';
+function eventTone(event: string | null): EventTone {
+    return (event && EVENT_TONES[event]) || 'muted';
 }
 
 /**
@@ -94,7 +89,7 @@ function subjectName(entry: AuditLogEntry): string {
 }
 
 function causerLabel(entry: AuditLogEntry): string {
-    return entry.causerName ?? 'Süsteem';
+    return entry.causerName ?? t('admin.auditLog.system');
 }
 
 /**
@@ -104,25 +99,25 @@ function causerLabel(entry: AuditLogEntry): string {
 const columns: ListingColumn<AuditLogEntry>[] = [
     {
         id: 'createdAt',
-        label: 'Aeg',
+        label: t('admin.auditLog.columns.time'),
         sortBy: (entry) => instantSortValue(entry.createdAt),
         sortDescFirst: true,
     },
     {
         id: 'event',
-        label: 'Sündmus',
+        label: t('admin.auditLog.columns.event'),
         sortBy: (entry) => eventLabel(entry.event),
         searchBy: (entry) => eventLabel(entry.event),
         filterBy: (entry) => eventLabel(entry.event),
     },
     {
         id: 'description',
-        label: 'Kirjeldus',
+        label: t('admin.auditLog.columns.description'),
         searchBy: (entry) => entry.description,
     },
     {
         id: 'subject',
-        label: 'Objekt',
+        label: t('admin.auditLog.columns.subject'),
         sortBy: (entry) => entry.subjectType,
         searchBy: (entry) =>
             entry.subjectType ? [subjectName(entry), entry.subjectType] : null,
@@ -130,37 +125,37 @@ const columns: ListingColumn<AuditLogEntry>[] = [
     },
     {
         id: 'causer',
-        label: 'Tegija',
+        label: t('admin.auditLog.columns.causer'),
         sortBy: causerLabel,
         searchBy: causerLabel,
         filterBy: causerLabel,
     },
     {
         id: 'origin',
-        label: 'Päritolu',
+        label: t('admin.auditLog.columns.origin'),
         searchBy: (entry) => entry.ipAddress,
     },
 ];
 </script>
 
 <template>
-    <Head title="Tegevuslogi" />
+    <Head :title="$t('nav.auditLog')" />
 
     <R10Page>
         <StepHeader
-            eyebrow="Haldus"
-            title="Tegevuslogi"
-            lead="Maja tegevuslugu: kontode, formaatide, etenduste, tiimide ja tehnikaplaanide loomine ning olulised muudatused. Uuemad kirjed eespool."
+            :eyebrow="$t('admin.eyebrow')"
+            :title="$t('nav.auditLog')"
+            :lead="$t('admin.auditLog.lead')"
         />
 
         <R10Table
             :columns="columns"
             :rows="entries"
-            search-placeholder="Otsi viimaste kirjete seast…"
-            no-matches-text="Viimaste kirjete seas pole otsingule vastavaid."
+            :search-placeholder="$t('admin.auditLog.searchPlaceholder')"
+            :no-matches-text="$t('admin.auditLog.noMatches')"
             row-test-id="audit-log-row"
-            empty-text="Tegevuslogis pole veel ühtegi kirjet."
-            error-text="Tegevuslogi laadimine ebaõnnestus. Proovi lehte värskendada."
+            :empty-text="$t('admin.auditLog.empty')"
+            :error-text="$t('admin.auditLog.error')"
         >
             <template #row="{ row: entry }">
                 <td
@@ -209,7 +204,7 @@ const columns: ListingColumn<AuditLogEntry>[] = [
                         tone="muted"
                         data-test="audit-log-system-actor"
                     >
-                        Süsteem
+                        {{ $t('admin.auditLog.system') }}
                     </R10Pill>
                 </td>
                 <td class="px-5 py-4 align-top" data-test="audit-log-origin">

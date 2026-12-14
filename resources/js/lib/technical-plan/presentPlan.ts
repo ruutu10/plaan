@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type {
     Plan,
     PlanDocument,
@@ -20,7 +21,7 @@ export { formatFileSize };
 
 /**
  * Turn a plan into the document the reader sees: the em dash for a blank field,
- * "Jah — detail", the smoke wording, file sizes, scene numbering.
+ * "Jah. detail", the smoke wording, file sizes, scene numbering.
  *
  * The mail renders the same document from `App\Http\Resources\PlanDocument`.
  * The wizard cannot reuse that one — its review page renders a plan that has
@@ -77,9 +78,9 @@ export function dash(value: unknown): string {
 
 /**
  * What the plan says about a night nobody has signed on to run yet. Mirrors
- * `PlanDocument::NO_TECHNICIAN`.
+ * `PlanDocument::noTechnician()`.
  */
-export const NO_TECHNICIAN = 'Tehnikut pole veel kinnitatud';
+export const NO_TECHNICIAN = t('technicalPlan.document.noTechnician');
 
 /**
  * Who is running the night, on one line. An em dash would read as a field the
@@ -110,12 +111,14 @@ function names(values: unknown): string[] {
  */
 export function answer(mode: unknown, detail: unknown): string {
     if (mode !== 'yes') {
-        return 'Ei';
+        return t('common.no');
     }
 
     const text = detail == null ? '' : String(detail).trim();
 
-    return text !== '' ? `Jah — ${text}` : 'Jah';
+    return text !== ''
+        ? t('technicalPlan.document.yesWith', { text })
+        : t('common.yes');
 }
 
 /**
@@ -127,34 +130,35 @@ export function answer(mode: unknown, detail: unknown): string {
 export function suggestions(mode: unknown, note: unknown): string {
     const text = note == null ? '' : String(note).trim();
 
-    return (mode === 'yes' ? 'Jah' : 'Ei') + (text !== '' ? ` — ${text}` : '');
+    return (
+        (mode === 'yes' ? t('common.yes') : t('common.no')) +
+        (text !== '' ? `. ${text}` : '')
+    );
 }
 
 export function duration(minutes: number | null | undefined): string {
-    return minutes ? `${minutes} min` : '—';
+    return minutes ? t('common.minutes', { minutes }) : '—';
 }
 
 export function smoke(value: unknown): string {
     if (value === 'no') {
-        return 'Ei tohi';
+        return t('technicalPlan.smoke.no');
     }
 
-    return value === 'yes' ? 'Jah' : 'Jah, kuid minimaalselt';
+    return value === 'yes' ? t('common.yes') : t('technicalPlan.smoke.minimal');
 }
 
-const STATUS_LABELS: Record<string, string> = {
-    draft: 'Mustand',
-    submitted: 'Esitatud',
-    received: 'Tehniku kinnitatud',
-    archived: 'Arhiveeritud',
-};
+const STATUSES = ['draft', 'submitted', 'received', 'archived'];
 
 /**
- * The plan's status in the reader's words. An unknown value falls back to the
- * draft label, which is what an unsaved plan in the wizard is.
+ * The plan's status in the reader's words: `technicalPlan.status.<value>`. An
+ * unknown value falls back to the draft label, which is what an unsaved plan
+ * in the wizard is.
  */
 export function statusLabel(status: string | null | undefined): string {
-    return STATUS_LABELS[status ?? ''] ?? STATUS_LABELS.draft;
+    return t(
+        `technicalPlan.status.${STATUSES.includes(status ?? '') ? status : 'draft'}`,
+    );
 }
 
 /**
@@ -163,8 +167,8 @@ export function statusLabel(status: string | null | undefined): string {
  */
 export function revisionLabel(revision: number | null | undefined): string {
     return typeof revision === 'number'
-        ? `Versioon ${revision}`
-        : 'Salvestamata';
+        ? t('technicalPlan.revision', { revision })
+        : t('technicalPlan.unsaved');
 }
 
 /**

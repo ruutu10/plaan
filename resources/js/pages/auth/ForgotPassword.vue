@@ -5,13 +5,14 @@ import R10Button from '@/components/r10/R10Button.vue';
 import R10Input from '@/components/r10/R10Input.vue';
 import R10Notice from '@/components/r10/R10Notice.vue';
 import { Spinner } from '@/components/ui/spinner';
+import { t } from '@/lib/i18n';
 import { login } from '@/routes';
 import { email } from '@/routes/password';
 
 defineOptions({
     layout: {
-        title: 'Unustasid parooli?',
-        description: 'Sisesta oma e-post, et saada parooli lähtestamise link',
+        title: t('auth.forgotPassword.title'),
+        description: t('auth.forgotPassword.description'),
     },
 });
 
@@ -21,7 +22,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Unustasid parooli?" />
+    <Head :title="$t('auth.forgotPassword.title')" />
 
     <R10Notice v-if="status" tone="success" class="mb-4">
         {{ status }}
@@ -33,10 +34,10 @@ defineProps<{
                 id="email"
                 type="email"
                 name="email"
-                label="E-post"
+                :label="$t('common.fields.email')"
                 autocomplete="off"
                 autofocus
-                placeholder="nimi@näide.ee"
+                :placeholder="$t('common.fields.emailPlaceholder')"
                 :error="errors.email"
             />
 
@@ -49,14 +50,16 @@ defineProps<{
                     data-test="email-password-reset-link-button"
                 >
                     <Spinner v-if="processing" />
-                    Saada parooli lähtestamise link
+                    {{ $t('auth.forgotPassword.submit') }}
                 </R10Button>
             </div>
         </Form>
 
         <div class="space-x-1 text-center text-sm text-r10-grey-500">
-            <span>Või mine tagasi</span>
-            <TextLink :href="login()">sisselogimise juurde</TextLink>
+            <span>{{ $t('auth.forgotPassword.orBack') }}</span>
+            <TextLink :href="login()">{{
+                $t('auth.forgotPassword.toLogin')
+            }}</TextLink>
         </div>
     </div>
 </template>

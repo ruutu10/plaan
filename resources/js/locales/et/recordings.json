@@ -1,0 +1,18 @@
+{
+    "download": {
+        "pageTitle": "Salvestuse allalaadimine",
+        "title": "Etenduse salvestus",
+        "at": " kell ",
+        "topics": "Etenduses käsitletavad teemad",
+        "topicsGenerated": "Teemad on tuvastatud tehisaru abil video subtiitritest.",
+        "file": "Fail",
+        "sentTo": "Link saadeti",
+        "sharedBy": "Lingi jagas",
+        "validUntil": "Kehtib kuni",
+        "start": "Alusta allalaadimist",
+        "started": "Allalaadimine algas.",
+        "failed": "Allalaadimist ei õnnestunud alustada. Proovi mõne aja pärast uuesti.",
+        "unavailable": "Salvestus pole praegu saadaval.",
+        "shareWarning": "Link töötab ilma sisselogimiseta. Jaga seda ainult esinejatega."
+    }
+}

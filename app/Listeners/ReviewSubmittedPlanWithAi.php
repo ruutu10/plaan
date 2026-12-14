@@ -173,11 +173,14 @@ class ReviewSubmittedPlanWithAi implements ShouldQueue
      * plan, not the conversations around it, and should weigh what it says
      * rather than take it as the crew's instruction.
      */
-    public const DISCLAIMER = '_See on automaatne kommentaar tehisarult. Tehisaru ei tea kogu etenduse konteksti ja võib eksida. Tagasiside on mõeldud enesekontrolliks, ja ei ole kohustus plaani sisu muuta._';
+    public static function disclaimer(): string
+    {
+        return '_'.__('plans.ai_comment.disclaimer').'_';
+    }
 
     /**
      * The remark as it appears on the plan: a line saying why it is there, the
-     * findings themselves as a list, then the {@see DISCLAIMER}.
+     * findings themselves as a list, then the {@see disclaimer()}.
      *
      * Written as markdown, which is what the thread renders. Cut to the length
      * a comment may run — a second pass that produces two thousand characters
@@ -189,8 +192,8 @@ class ReviewSubmittedPlanWithAi implements ShouldQueue
      */
     private function composeBody(array $findings): string
     {
-        $intro = 'Vaatasin plaani üle ja tekkisid küsimused. Palun täpsusta plaanis:';
-        $footer = "\n\n".self::DISCLAIMER;
+        $intro = __('plans.ai_comment.intro');
+        $footer = "\n\n".self::disclaimer();
 
         $body = $intro."\n\n".collect($findings)
             ->map(fn (string $finding): string => '- '.$finding)

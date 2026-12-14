@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import R10Notice from '@/components/r10/R10Notice.vue';
+import { t } from '@/lib/i18n';
 
 type Props = {
     errors: string[];
@@ -8,7 +9,7 @@ type Props = {
 };
 
 const props = withDefaults(defineProps<Props>(), {
-    title: 'Midagi läks valesti.',
+    title: t('common.errors.generic'),
 });
 
 const uniqueErrors = computed(() => Array.from(new Set(props.errors)));

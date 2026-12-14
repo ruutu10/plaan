@@ -59,7 +59,7 @@ class TechnicalPlanReceived extends Notification implements AboutRecord, ShouldQ
         $recipientEmail = $notifiable instanceof User ? $notifiable->email : null;
 
         $mail = (new MailMessage)
-            ->subject('Tehnikaplaan kätte saadud · '.$this->planLabel())
+            ->subject(__('notifications.technical_plan_received.subject', ['plan' => $this->planLabel()]))
             ->view('emails.technical-plan-received', [
                 'formatName' => $this->formatName($performance),
                 'details' => PerformanceDetails::make($performance)->withFallbackName($this->plan->token)->resolve(),

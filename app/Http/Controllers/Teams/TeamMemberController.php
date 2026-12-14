@@ -30,7 +30,7 @@ class TeamMemberController extends Controller
 
         // The owner is the one member who cannot be demoted — a team with
         // nobody left who may manage it cannot be put right from the screens.
-        abort_if($membership->role === TeamRole::Owner, 403, __('The team owner\'s role cannot be changed.'));
+        abort_if($membership->role === TeamRole::Owner, 403, __('teams.owner_role_locked'));
 
         $previousRole = $membership->role;
 
@@ -46,7 +46,7 @@ class TeamMemberController extends Controller
             'changed_by' => $request->user()->id,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Member role updated.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.role_updated')]);
 
         return to_route('teams.edit', ['team' => $team->slug]);
     }
@@ -58,7 +58,7 @@ class TeamMemberController extends Controller
     {
         Gate::authorize('removeMember', $team);
 
-        abort_if($team->owner()?->is($user), 403, __('The team owner cannot be removed.'));
+        abort_if($team->owner()?->is($user), 403, __('teams.owner_not_removable'));
 
         // Each membership deleted as a model rather than in one statement, so
         // the removal goes on the audit trail — see LogsModelActivity.
@@ -76,7 +76,7 @@ class TeamMemberController extends Controller
             'moved_to_team_id' => $home?->id,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Member removed.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('teams.toasts.member_removed')]);
 
         return to_route('teams.edit', ['team' => $team->slug]);
     }

@@ -3,6 +3,7 @@ import { useForm } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
 import R10FormDialog from '@/components/r10/R10FormDialog.vue';
 import R10Select from '@/components/r10/R10Select.vue';
+import { t } from '@/lib/i18n';
 import { updatePerformance } from '@/routes/technical-plans';
 import type { PerformanceOption } from '@/types/technicalPlan';
 
@@ -44,13 +45,13 @@ function save(): void {
         onSuccess: () => {
             open.value = false;
 
-            toast.success('Plaan tõsteti teise etenduse alla.');
+            toast.success(t('technicalPlan.changePerformance.moved'));
         },
         onError: () => {
             // A refused move leaves its field error on the form; anything else
             // is shown as a plain failure rather than passing silently.
             if (!form.errors.performance_id) {
-                toast.error('Etenduse muutmine ebaõnnestus. Proovi uuesti.');
+                toast.error(t('technicalPlan.changePerformance.failed'));
             }
         },
     });
@@ -60,9 +61,9 @@ function save(): void {
 <template>
     <R10FormDialog
         v-model:open="open"
-        title="Muuda etendust"
-        description="Vali etendus, mille alla see tehnikaplaan kuulub. Nimekirjas on tulevased etendused ja viimane kuu."
-        submit-label="Salvesta"
+        :title="$t('performances.form.editTitle')"
+        :description="$t('technicalPlan.changePerformance.description')"
+        :submit-label="$t('common.actions.save')"
         :processing="form.processing"
         test-id-prefix="plan-performance"
         @opened="selectTheCurrentNight"
@@ -70,7 +71,7 @@ function save(): void {
     >
         <R10Select
             v-model="form.performance_id"
-            label="Etendus"
+            :label="$t('performances.performance')"
             required
             :options="performances"
             :error="form.errors.performance_id"

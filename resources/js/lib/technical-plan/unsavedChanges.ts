@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import type { Plan } from '@/types/technicalPlan';
 
 /**
@@ -49,8 +50,7 @@ export function hasUnsavedChanges(state: {
 }
 
 /** What the editor is asked before a visit takes them off the plan. */
-export const LEAVE_PROMPT =
-    'Plaanis on salvestamata muudatusi. Kui lahkud, lähevad need kaotsi. Kas lahkuda?';
+export const LEAVE_PROMPT = t('technicalPlan.wizard.unsaved.leavePrompt');
 
 /**
  * Whether an in-app visit takes the editor off the plan they are on. A

@@ -81,7 +81,7 @@ class AllowedAttachment implements ValidationRule
         $extension = strtolower($value->getClientOriginalExtension());
 
         if ($allowed !== [] && ! in_array($extension, $allowed, true)) {
-            $fail('Seda failitüüpi ei saa üles laadida.');
+            $fail(__('attachments.type_not_allowed'));
 
             return;
         }
@@ -101,7 +101,7 @@ class AllowedAttachment implements ValidationRule
         }
 
         if (! in_array($value->getMimeType(), $allowedMimeTypes, true)) {
-            $fail('Faili sisu ei vasta lubatud failitüübile.');
+            $fail(__('attachments.content_mismatch'));
         }
     }
 }

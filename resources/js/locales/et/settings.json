@@ -1,0 +1,42 @@
+{
+    "title": "Seaded",
+    "description": "Halda oma profiili ja konto seadeid",
+    "nav": {
+        "profile": "Profiil",
+        "security": "Turvalisus",
+        "teams": "Tiimid",
+        "roles": "Rollid ja õigused",
+        "appearance": "Välimus"
+    },
+    "appearance": {
+        "title": "Välimuse seaded",
+        "description": "Vali hele, tume või süsteemne teema"
+    },
+    "profile": {
+        "pageTitle": "Profiili seaded",
+        "title": "Profiil",
+        "description": "Muuda oma nime ja e-posti aadressi",
+        "emailPlaceholder": "E-posti aadress",
+        "unverified": "Sinu e-posti aadress on kinnitamata.",
+        "resendVerification": "Klõpsa siin, et saata kinnituskiri uuesti.",
+        "verificationSent": "Uus kinnituslink on saadetud sinu e-posti aadressile."
+    },
+    "roles": {
+        "pageTitle": "Rollid ja õigused",
+        "title": "Minu rollid ja õigused",
+        "description": "Vaata, millised rollid ja õigused on sinu kontoga seotud",
+        "roles": "Rollid",
+        "noRoles": "Sul pole ühtegi rolli määratud.",
+        "permissions": "Õigused",
+        "noPermissions": "Sul pole ühtegi eriõigust.",
+        "teamRoles": "Rollid tiimides",
+        "noTeams": "Sa ei kuulu veel ühtegi tiimi."
+    },
+    "security": {
+        "pageTitle": "Turvalisuse seaded",
+        "title": "Muuda parooli",
+        "description": "Turvalisuse huvides kasuta pikka ja juhuslikku parooli",
+        "currentPassword": "Praegune parool",
+        "newPassword": "Uus parool"
+    }
+}

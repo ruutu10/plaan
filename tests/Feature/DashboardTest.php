@@ -511,7 +511,7 @@ class DashboardTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->has('today.0.plans', 1)
                 ->where('today.0.plans.0.visible', false)
-                ->where('today.0.plans.0.statusLabel', 'Esitatud, peidetud')
+                ->where('today.0.plans.0.statusLabel', __('plans.hidden_status'))
                 ->where('today.0.plans.0.token', null)
                 ->where('today.0.plans.0.url', null)
                 ->where('today.0.plans.0.submittedBy', null));

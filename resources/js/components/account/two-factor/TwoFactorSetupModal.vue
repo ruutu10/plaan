@@ -21,6 +21,7 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { useAppearance } from '@/composables/useAppearance';
 import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
+import { t } from '@/lib/i18n';
 import { confirm } from '@/routes/two-factor';
 import type { TwoFactorConfigContent } from '@/types';
 
@@ -46,26 +47,24 @@ const pinInputContainerRef = useTemplateRef('pinInputContainerRef');
 const modalConfig = computed<TwoFactorConfigContent>(() => {
     if (props.twoFactorEnabled) {
         return {
-            title: 'Kaheastmeline autentimine on lubatud',
-            description:
-                'Skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.',
-            buttonText: 'Sulge',
+            title: t('account.twoFactor.setup.enabledTitle'),
+            description: t('account.twoFactor.setup.enabledDescription'),
+            buttonText: t('common.actions.close'),
         };
     }
 
     if (showVerificationStep.value) {
         return {
-            title: 'Kinnita autentimiskood',
-            description: 'Sisesta 6-kohaline kood oma autentimisrakendusest',
-            buttonText: 'Jätka',
+            title: t('account.twoFactor.setup.verifyTitle'),
+            description: t('account.twoFactor.setup.verifyDescription'),
+            buttonText: t('common.actions.continue'),
         };
     }
 
     return {
-        title: 'Luba kaheastmeline autentimine',
-        description:
-            'Lõpetamiseks skaneeri QR-kood või sisesta seadistusvõti oma autentimisrakendusse.',
-        buttonText: 'Jätka',
+        title: t('account.twoFactor.setup.title'),
+        description: t('account.twoFactor.setup.description'),
+        buttonText: t('common.actions.continue'),
     };
 });
 
@@ -211,7 +210,9 @@ watch(
                             />
                             <span
                                 class="relative bg-r10-paper px-2 py-1 text-sm text-r10-grey-500"
-                                >või sisesta kood käsitsi</span
+                                >{{
+                                    $t('account.twoFactor.setup.manual')
+                                }}</span
                             >
                         </div>
 
@@ -293,14 +294,14 @@ watch(
                                     @click="showVerificationStep = false"
                                     :disabled="processing"
                                 >
-                                    Tagasi
+                                    {{ $t('common.actions.back') }}
                                 </R10Button>
                                 <R10Button
                                     type="submit"
                                     class="w-auto flex-1"
                                     :disabled="processing || code.length < 6"
                                 >
-                                    Kinnita
+                                    {{ $t('common.actions.confirm') }}
                                 </R10Button>
                             </div>
                         </div>

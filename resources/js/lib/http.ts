@@ -4,6 +4,8 @@
  * visit — so it needs the CSRF token and the JSON headers on its own.
  */
 
+import { t } from '@/lib/i18n';
+
 /** The session's CSRF token, as Laravel leaves it in a cookie. */
 export function csrfToken(): string {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -81,11 +83,11 @@ export function failureMessage(
     fallback: string,
 ): string {
     if (status === 0) {
-        return 'Ühendus serveriga katkes. Kontrolli internetiühendust ja proovi uuesti.';
+        return t('common.errors.connection');
     }
 
     if (status === 401 || status === 419) {
-        return 'Sessioon aegus. Laadi leht uuesti ja logi sisse — plaan on siin mustandina alles.';
+        return t('common.errors.sessionExpiredDraftKept');
     }
 
     const message = (data.message as string) ?? fallback;
