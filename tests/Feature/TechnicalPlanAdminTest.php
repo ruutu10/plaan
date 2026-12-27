@@ -960,6 +960,21 @@ class TechnicalPlanAdminTest extends TestCase
         );
     }
 
+    public function test_a_technician_confirming_their_own_plan_is_not_mailed_about_it(): void
+    {
+        Notification::fake();
+
+        $technician = $this->technician();
+        $plan = TechnicalPlan::factory()->submitted()->create(['user_id' => $technician->id]);
+
+        $this->actingAs($technician)
+            ->postJson(route('technical-plan.confirm', $plan))
+            ->assertOk();
+
+        $this->assertSame(TechnicalPlanStatus::Received, $plan->fresh()->status);
+        Notification::assertNothingSent();
+    }
+
     public function test_confirming_an_already_confirmed_plan_changes_nothing_and_mails_no_one(): void
     {
         Event::fake([TechnicalPlanStatusChanged::class]);

@@ -498,8 +498,9 @@ detailivaates lihtsalt sildina.
 
 Ainus üleminek, millel on tagajärg, on **Esitatud → Tehniku kinnitatud**: plaani
 autorile saadetakse kiri, et tehnikatiim on selle üles võtnud. Plaanil, mille
-autor on vahepeal eemaldatud, pole lihtsalt kellelegi teatada. Iga staatuse
-muutus logitakse koos muutjaga.
+autor on vahepeal eemaldatud, pole lihtsalt kellelegi teatada. Kirja ei saadeta
+ka siis, kui tehnik kinnitab iseenda plaani. Iga staatuse muutus logitakse koos
+muutjaga.
 
 ### 5.3 Plaani etenduse muutmine
 

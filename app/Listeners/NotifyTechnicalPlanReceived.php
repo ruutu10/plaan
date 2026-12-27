@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\Log;
  * transition, submitted to received, that earns a letter. Every other
  * transition a plan passes through is not this listener's concern. A plan
  * with no author — filled in ahead of any account, or one whose author has
- * since been removed — has nobody to tell.
+ * since been removed — has nobody to tell, and an author who picked up their
+ * own plan already knows.
  */
 class NotifyTechnicalPlanReceived
 {
@@ -27,6 +28,15 @@ class NotifyTechnicalPlanReceived
         if ($plan->user === null) {
             Log::info('A plan was marked received but has no author to notify', [
                 'plan_id' => $plan->id,
+            ]);
+
+            return;
+        }
+
+        if ($plan->user->is($event->changedBy)) {
+            Log::info('A plan was marked received by its own author, who needs no letter about it', [
+                'plan_id' => $plan->id,
+                'confirmed_by' => $event->changedBy->id,
             ]);
 
             return;
